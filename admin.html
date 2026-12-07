@@ -303,6 +303,15 @@ const ui = {q: "", brand: "", cat: "", f: "all", open: new Set()};
 /* ---------- github settings ---------- */
 const GH = (() => { try { return JSON.parse(localStorage.getItem("kat-gh") || "{}"); } catch (e) { return {}; } })();
 const ghReady = () => GH.owner && GH.repo && GH.token;
+// GitHub's English errors -> what to do
+function ghErr(e) {
+  const m = String(e && e.message || e);
+  if (/^403/.test(m) && /personal access token/i.test(m)) return "Tokenda yozish ruxsati yo'q. GitHub'da tokenni oching → Permissions → Contents ni \"Read and write\" qiling → Update. Tokenni qayta kiritish shart emas";
+  if (/^401/.test(m)) return "Token noto'g'ri yoki muddati tugagan. Yangi token yarating va qayta kiriting";
+  if (/^404/.test(m)) return "Repozitoriy topilmadi: nomini tekshiring yoki tokenda shu repozitoriy tanlanganini tekshiring";
+  if (/Failed to fetch|NetworkError/i.test(m)) return "Internet aloqasi yo'q";
+  return m;
+}
 function gh(path, opt = {}) {
   return fetch(`https://api.github.com/repos/${encodeURIComponent(GH.owner)}/${encodeURIComponent(GH.repo)}${path}`, {
     ...opt, headers: {Authorization: `Bearer ${GH.token}`, Accept: opt.raw ? "application/vnd.github.raw+json" : "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(opt.body ? {"Content-Type": "application/json"} : {})}
@@ -318,9 +327,11 @@ $("#gSave").addEventListener("click", async () => {
   try {
     const r = await gh(""); if (!r.permissions || !r.permissions.push) throw new Error("Tokenda yozish ruxsati yo'q (Contents: Read and write).");
     await gh(`/git/ref/heads/${encodeURIComponent(GH.branch)}`);
+    // a loose blob is never part of the site; it only proves the token may write
+    await gh(`/git/blobs`, {method: "POST", body: JSON.stringify({content: "ok", encoding: "utf-8"})});
     $("#gState").innerHTML = `<b style="color:#13803a">Ulandi.</b> ${esc(r.full_name)}, branch ${esc(GH.branch)}.`;
     $("#gTok").value = "••••••••••"; srcInfo();
-  } catch (e) { $("#gState").innerHTML = `<b style="color:var(--red)">Ulanmadi:</b> ${esc(e.message)}`; }
+  } catch (e) { $("#gState").innerHTML = `<b style="color:var(--red)">Ulanmadi:</b> ${esc(ghErr(e))}.`; }
 });
 $("#gForget").addEventListener("click", async () => {
   if (!(await ask({title: "Ulanishni o'chirish", text: "Token va ulanish sozlamalari bu qurilmadan o'chiriladi. Keyin narxlarni saqlash uchun tokenni qaytadan kiritish kerak bo'ladi.", ok: "O'chirish", danger: true}))) return;
@@ -723,7 +734,7 @@ async function save(auto) {
     watchLive(json);
     return;
   } catch (e) {
-    $("#svT").textContent = "Saqlanmadi"; $("#svMsg").textContent = e.message + ". O'zgarishlar shu sahifada turibdi — qayta urinib ko'ring.";
+    $("#svT").textContent = "Saqlanmadi"; $("#svMsg").textContent = ghErr(e) + ". O'zgarishlar shu sahifada turibdi: tuzatgach yana \"Saytga saqlash\" ni bosing.";
   }
   $("#svClose").hidden = false;
 }
