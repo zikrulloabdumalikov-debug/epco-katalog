@@ -1,0 +1,2480 @@
+{
+ "config": {
+  "company": "EPCO",
+  "tagline": "Motor moylari, filtrlar va antifrizlar — rasmiy distribyutor",
+  "phone": "+998 71 200 10 04",
+  "telegram": "",
+  "logo": "img/logo.png",
+  "updated": "2026-12-07",
+  "newDays": 30,
+  "rate": 12650,
+  "currency": "USD",
+  "invoicePrefix": "N"
+ },
+ "products": [
+  {
+   "id": "enoc-flex-energy-0w20",
+   "brand": "ENOC",
+   "cat": "car",
+   "name": "Protec Flex Energy 0W-20",
+   "spec": [
+    "API SP",
+    "ILSAC GF-6A"
+   ],
+   "fits": [],
+   "img": "img/p/enoc-flex-energy-0w20.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EN-110.001",
+     "size": "1 L",
+     "pack": null,
+     "line": "",
+     "price": 12.86,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "EN-110.004",
+     "size": "4 L",
+     "pack": null,
+     "line": "",
+     "price": 51.44,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "enoc-flex-energy-5w30",
+   "brand": "ENOC",
+   "cat": "car",
+   "name": "Protec Flex Energy 5W-30",
+   "spec": [
+    "API SP",
+    "ILSAC GF-6A"
+   ],
+   "fits": [],
+   "img": "img/p/enoc-flex-energy-5w30.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EN-101.001",
+     "size": "1 L",
+     "pack": null,
+     "line": "",
+     "price": 11.85,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "EN-101.004",
+     "size": "4 L",
+     "pack": null,
+     "line": "",
+     "price": 47.4,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "enoc-premium-5w30",
+   "brand": "ENOC",
+   "cat": "car",
+   "name": "Protec Premium 5W-30",
+   "spec": [
+    "API SP"
+   ],
+   "fits": [],
+   "img": "img/p/enoc-premium-5w30.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EN-140.004",
+     "size": "4 L",
+     "pack": 4,
+     "line": "",
+     "price": 36.28,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "enoc-ultra-10w40",
+   "brand": "ENOC",
+   "cat": "car",
+   "name": "Protec Ultra 10W-40",
+   "spec": [
+    "API SP"
+   ],
+   "fits": [],
+   "img": "img/p/enoc-ultra-10w40.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EN-171.003",
+     "size": "3 L",
+     "pack": null,
+     "line": "",
+     "price": 29.19,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "EN-171.004",
+     "size": "4 L",
+     "pack": null,
+     "line": "",
+     "price": 38.92,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "EN-171.209",
+     "size": "209 L",
+     "pack": null,
+     "line": "",
+     "price": 6.99,
+     "old": null,
+     "perL": true,
+     "litres": 209
+    }
+   ]
+  },
+  {
+   "id": "enoc-vulcan-990x-exld",
+   "brand": "ENOC",
+   "cat": "diesel",
+   "name": "Vulcan 990X EXLD 10W-40",
+   "spec": [
+    "API CK-4",
+    "MAN M3477"
+   ],
+   "fits": [],
+   "img": "img/p/enoc-vulcan-990x-exld.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EN-330.020",
+     "size": "20 L",
+     "pack": null,
+     "line": "",
+     "price": 246.2,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "EN-330.209",
+     "size": "209 L",
+     "pack": null,
+     "line": "",
+     "price": 8.21,
+     "old": null,
+     "perL": true,
+     "litres": 209
+    }
+   ]
+  },
+  {
+   "id": "enoc-vulcan-990x-syntech",
+   "brand": "ENOC",
+   "cat": "diesel",
+   "name": "Vulcan 990X Syntech 10W-40",
+   "spec": [],
+   "fits": [],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EN-331.020",
+     "size": "20 L",
+     "pack": null,
+     "line": "",
+     "price": 237.0,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "enoc-vulcan-770x",
+   "brand": "ENOC",
+   "cat": "diesel",
+   "name": "Vulcan 770X 15W-40",
+   "spec": [
+    "API CI-4/SL",
+    "MAN M3275"
+   ],
+   "fits": [],
+   "img": "img/p/enoc-vulcan-770x.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EN-320.008",
+     "size": "8 L",
+     "pack": null,
+     "line": "",
+     "price": 54.96,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "EN-320.020",
+     "size": "20 L",
+     "pack": null,
+     "line": "",
+     "price": 188.6,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "EN-320.209",
+     "size": "209 L",
+     "pack": null,
+     "line": "",
+     "price": 9.42,
+     "old": null,
+     "perL": true,
+     "litres": 209
+    }
+   ]
+  },
+  {
+   "id": "enoc-active-syn-oem",
+   "brand": "ENOC",
+   "cat": "trans",
+   "name": "Active Syn OEM Dexron VI",
+   "spec": [
+    "Dexron VI",
+    "ATF"
+   ],
+   "fits": [],
+   "img": "img/p/enoc-active-syn-oem.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EN-010.001",
+     "size": "1 L",
+     "pack": null,
+     "line": "",
+     "price": 11.96,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "EN-010.004",
+     "size": "4 L",
+     "pack": null,
+     "line": "",
+     "price": 45.04,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "enoc-zenon-75w85",
+   "brand": "ENOC",
+   "cat": "trans",
+   "name": "Zenon Premium Plus 75W-85",
+   "spec": [
+    "API GL-4",
+    "Sintetik"
+   ],
+   "fits": [],
+   "img": "img/p/enoc-zenon-75w85.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EN-340.001",
+     "size": "1 L",
+     "pack": null,
+     "line": "",
+     "price": 15.31,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "enoc-zenon-80w90",
+   "brand": "ENOC",
+   "cat": "trans",
+   "name": "Zenon Ultra Plus 80W-90",
+   "spec": [
+    "API GL-5"
+   ],
+   "fits": [],
+   "img": "img/p/enoc-zenon-80w90.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EN-350.001",
+     "size": "1 L",
+     "pack": null,
+     "line": "",
+     "price": 9.54,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "EN-350.020",
+     "size": "20 L",
+     "pack": null,
+     "line": "",
+     "price": 192.6,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-neotec-10w40",
+   "brand": "EPSENT",
+   "cat": "car",
+   "name": "Neotec 10W-40",
+   "spec": [
+    "API SN/CJ-4"
+   ],
+   "fits": [],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-OIL-AG-100.003",
+     "size": "3 L",
+     "pack": 6,
+     "line": "AG",
+     "price": 26.4,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "EP-OIL-AG-100.004",
+     "size": "4 L",
+     "pack": 4,
+     "line": "AG",
+     "price": 35.52,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "EP-OIL-GB-100.012",
+     "size": "3 L",
+     "pack": 4,
+     "line": "GB",
+     "price": 22.05,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "EP-OIL-GB-100.004",
+     "size": "4 L",
+     "pack": 4,
+     "line": "GB",
+     "price": 29.4,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "EP-OIL-GB-100.060",
+     "size": "60 L",
+     "pack": null,
+     "line": "GB",
+     "price": 6.68,
+     "old": null,
+     "perL": true,
+     "litres": 60
+    }
+   ]
+  },
+  {
+   "id": "epsent-neotec-dx1-5w30",
+   "brand": "EPSENT",
+   "cat": "car",
+   "name": "Neotec-DX1 5W-30",
+   "spec": [
+    "API SP",
+    "dexos1"
+   ],
+   "fits": [],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-OIL-AG-110.004",
+     "size": "4 L",
+     "pack": 4,
+     "line": "AG",
+     "price": 40.24,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "EP-OIL-GB-110.004",
+     "size": "4 L",
+     "pack": 4,
+     "line": "GB",
+     "price": 35.36,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "EP-OIL-AG-110.060",
+     "size": "60 L",
+     "pack": null,
+     "line": "AG",
+     "price": 6.82,
+     "old": null,
+     "perL": true,
+     "litres": 60
+    },
+    {
+     "code": "EP-OIL-GB-110.060",
+     "size": "60 L",
+     "pack": null,
+     "line": "GB",
+     "price": 8.3,
+     "old": null,
+     "perL": true,
+     "litres": 60
+    },
+    {
+     "code": "EP-OIL-AG-110.209",
+     "size": "209 L",
+     "pack": null,
+     "line": "AG",
+     "price": 6.82,
+     "old": null,
+     "perL": true,
+     "litres": 209
+    }
+   ]
+  },
+  {
+   "id": "epsent-neotec-5w30",
+   "brand": "EPSENT",
+   "cat": "car",
+   "name": "Neotec 5W-30",
+   "spec": [
+    "API SN/CJ-4"
+   ],
+   "fits": [],
+   "img": "img/p/epsent-neotec-5w30.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-OIL-AG-120.004",
+     "size": "4 L",
+     "pack": 4,
+     "line": "AG",
+     "price": 37.36,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-neotec-5w40",
+   "brand": "EPSENT",
+   "cat": "car",
+   "name": "Neotec 5W-40",
+   "spec": [
+    "API SN/CJ-4"
+   ],
+   "fits": [],
+   "img": "img/p/epsent-neotec-5w40.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-OIL-AG-130.004",
+     "size": "4 L",
+     "pack": 4,
+     "line": "AG",
+     "price": 40.12,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-pluton-0w20",
+   "brand": "EPSENT",
+   "cat": "car",
+   "name": "Pluton 0W-20",
+   "spec": [
+    "API SP",
+    "PAO"
+   ],
+   "fits": [],
+   "img": "img/p/epsent-pluton-0w20.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-OIL-AG-150.001",
+     "size": "1 L",
+     "pack": 12,
+     "line": "AG",
+     "price": 13.3,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-immunity-10w40",
+   "brand": "EPSENT",
+   "cat": "car",
+   "name": "Immunity 10W-40",
+   "spec": [
+    "API SN/CF",
+    "ACEA A3/B3"
+   ],
+   "fits": [],
+   "img": "img/p/epsent-immunity-10w40.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-OIL-AG-090.003",
+     "size": "3 L",
+     "pack": 6,
+     "line": "AG",
+     "price": 21.9,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "EP-OIL-GB-090.012",
+     "size": "3 L",
+     "pack": 4,
+     "line": "GB",
+     "price": 21.33,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "EP-OIL-AG-090.004",
+     "size": "4 L",
+     "pack": 4,
+     "line": "AG",
+     "price": 32.36,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "EP-OIL-GB-090.004",
+     "size": "4 L",
+     "pack": 4,
+     "line": "GB",
+     "price": 28.44,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "EP-OIL-AG-090.060",
+     "size": "60 L",
+     "pack": null,
+     "line": "AG",
+     "price": 8.16,
+     "old": null,
+     "perL": true,
+     "litres": 60
+    },
+    {
+     "code": "EP-OIL-GB-090.060",
+     "size": "60 L",
+     "pack": null,
+     "line": "GB",
+     "price": 6.45,
+     "old": null,
+     "perL": true,
+     "litres": 60
+    },
+    {
+     "code": "EP-OIL-AG-090.209",
+     "size": "209 L",
+     "pack": null,
+     "line": "AG",
+     "price": 5.99,
+     "old": null,
+     "perL": true,
+     "litres": 209
+    }
+   ]
+  },
+  {
+   "id": "epsent-deo-exld-10w40",
+   "brand": "EPSENT",
+   "cat": "diesel",
+   "name": "DEO-EXLD 10W-40",
+   "spec": [
+    "API CI-4",
+    "Sintetik"
+   ],
+   "fits": [],
+   "img": "img/p/epsent-deo-exld-10w40.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-OIL-AG-050.020",
+     "size": "20 L",
+     "pack": null,
+     "line": "AG",
+     "price": 147.4,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "EP-OIL-GB-050.020",
+     "size": "20 L",
+     "pack": null,
+     "line": "GB",
+     "price": 136.4,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-deo-stable-aft-15w40",
+   "brand": "EPSENT",
+   "cat": "diesel",
+   "name": "DEO-Stable AFT 15W-40",
+   "spec": [
+    "API CI-4/SL"
+   ],
+   "fits": [],
+   "img": "img/p/epsent-deo-stable-aft-15w40.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-OIL-AG-080.020",
+     "size": "20 L",
+     "pack": null,
+     "line": "AG",
+     "price": 147.4,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "EP-OIL-GB-080.020",
+     "size": "20 L",
+     "pack": null,
+     "line": "GB",
+     "price": 116.4,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "EP-OIL-AG-080.209",
+     "size": "209 L",
+     "pack": null,
+     "line": "AG",
+     "price": 7.01,
+     "old": null,
+     "perL": true,
+     "litres": 209
+    }
+   ]
+  },
+  {
+   "id": "epsent-redline-dexron6",
+   "brand": "EPSENT",
+   "cat": "trans",
+   "name": "Redline Syn-OEM Dexron VI",
+   "spec": [
+    "Dexron VI",
+    "ATF"
+   ],
+   "fits": [],
+   "img": "img/p/epsent-redline-dexron6.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-OIL-AG-190.001",
+     "size": "1 L",
+     "pack": 12,
+     "line": "AG",
+     "price": 10.58,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "EP-OIL-GB-190.001",
+     "size": "1 L",
+     "pack": 12,
+     "line": "GB",
+     "price": 9.41,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "EP-OIL-AG-190.060",
+     "size": "60 L",
+     "pack": null,
+     "line": "AG",
+     "price": 8.03,
+     "old": null,
+     "perL": true,
+     "litres": 60
+    },
+    {
+     "code": "EP-OIL-GB-190.060",
+     "size": "60 L",
+     "pack": null,
+     "line": "GB",
+     "price": 0.0,
+     "old": null,
+     "perL": true,
+     "litres": 60
+    }
+   ]
+  },
+  {
+   "id": "epsent-freedom-4t-10w40",
+   "brand": "EPSENT",
+   "cat": "moto",
+   "name": "Freedom-4T 10W-40",
+   "spec": [
+    "API SN",
+    "JASO MA2"
+   ],
+   "fits": [],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-OIL-AG-273.001",
+     "size": "1 L",
+     "pack": 12,
+     "line": "AG",
+     "price": 9.21,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-freedom-4t-15w40",
+   "brand": "EPSENT",
+   "cat": "moto",
+   "name": "Freedom-4T 15W-40",
+   "spec": [
+    "API SN"
+   ],
+   "fits": [],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "",
+     "size": "1 L",
+     "pack": 12,
+     "line": "AG",
+     "price": 0.0,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-freedom-4t-20w50",
+   "brand": "EPSENT",
+   "cat": "moto",
+   "name": "Freedom-4T 20W-50",
+   "spec": [
+    "API SN"
+   ],
+   "fits": [],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "",
+     "size": "1 L",
+     "pack": 12,
+     "line": "AG",
+     "price": 0.0,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-plugear-75w90",
+   "brand": "EPSENT",
+   "cat": "trans",
+   "name": "Plugear 75W-90",
+   "spec": [
+    "API GL-4/5",
+    "MT-1"
+   ],
+   "fits": [],
+   "img": "img/p/epsent-plugear-75w90.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-OIL-AG-140.001",
+     "size": "1 L",
+     "pack": 12,
+     "line": "AG",
+     "price": 12.62,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "lubrent-radeon-46",
+   "brand": "Lubrent",
+   "cat": "ind",
+   "name": "Hydraulic Radeon HLP 46",
+   "spec": [
+    "ISO VG 46",
+    "HLP"
+   ],
+   "fits": [],
+   "img": "img/p/lubrent-radeon-46.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "LB-SD-004.020",
+     "size": "20 L",
+     "pack": null,
+     "line": "",
+     "price": 61.6,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "lubrent-atlon-10w40",
+   "brand": "Lubrent",
+   "cat": "car",
+   "name": "Spector Atlon 10W-40",
+   "spec": [
+    "API SG"
+   ],
+   "fits": [],
+   "img": "img/p/lubrent-atlon-10w40.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "LB-SD-001.003",
+     "size": "3 L",
+     "pack": 6,
+     "line": "",
+     "price": 15.52,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "LB-SD-001.004",
+     "size": "4 L",
+     "pack": 4,
+     "line": "",
+     "price": 18.56,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "lubrent-unity-10w40",
+   "brand": "Lubrent",
+   "cat": "car",
+   "name": "Spector Unity 10W-40 SL/CF",
+   "spec": [
+    "API SL/CF"
+   ],
+   "fits": [],
+   "img": "img/p/lubrent-unity-10w40.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "LB-SD-003.003",
+     "size": "3 L",
+     "pack": 6,
+     "line": "",
+     "price": 12.66,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "LB-SD-003.004",
+     "size": "4 L",
+     "pack": 4,
+     "line": "",
+     "price": 19.92,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "lubrent-atlon-15w40",
+   "brand": "Lubrent",
+   "cat": "diesel",
+   "name": "Spector Atlon 15W-40",
+   "spec": [
+    "API SG"
+   ],
+   "fits": [],
+   "img": "img/p/lubrent-atlon-15w40.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "LB-SD-002.004",
+     "size": "4 L",
+     "pack": 4,
+     "line": "",
+     "price": 14.04,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "LB-SD-002.020",
+     "size": "20 L",
+     "pack": null,
+     "line": "",
+     "price": 63.8,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "lubrent-dmo-optimal-15w40",
+   "brand": "Lubrent",
+   "cat": "diesel",
+   "name": "DMO Optimal 15W-40",
+   "spec": [
+    "API CI-4/SL"
+   ],
+   "fits": [],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "LB-SD-060.020",
+     "size": "20 L",
+     "pack": null,
+     "line": "",
+     "price": 87.8,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "lubrent-dmo-present-20w50",
+   "brand": "Lubrent",
+   "cat": "diesel",
+   "name": "DMO Present 20W-50",
+   "spec": [
+    "API CF-4/SG"
+   ],
+   "fits": [],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "LB-SD-091.020",
+     "size": "20 L",
+     "pack": null,
+     "line": "",
+     "price": 69.2,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "lubrent-blaze-5w30",
+   "brand": "Lubrent",
+   "cat": "car",
+   "name": "Spector Blaze 5W-30",
+   "spec": [
+    "API SP",
+    "PAO"
+   ],
+   "fits": [],
+   "img": "img/p/lubrent-blaze-5w30.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "LB-GO-005.004",
+     "size": "4 L",
+     "pack": 4,
+     "line": "",
+     "price": 33.48,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "lubrent-blaze-0w20",
+   "brand": "Lubrent",
+   "cat": "car",
+   "name": "Spector Blaze 0W-20",
+   "spec": [
+    "API SP"
+   ],
+   "fits": [],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "",
+     "size": "4 L",
+     "pack": 4,
+     "line": "",
+     "price": 0.0,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "lubrent-unity-10w40-sp",
+   "brand": "Lubrent",
+   "cat": "car",
+   "name": "Spector Unity 10W-40 SP",
+   "spec": [
+    "API SP"
+   ],
+   "fits": [],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "LB-GO-003.004",
+     "size": "4 L",
+     "pack": 4,
+     "line": "",
+     "price": 27.8,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "lubrent-atf-pro",
+   "brand": "Lubrent",
+   "cat": "trans",
+   "name": "ATF Pro Dexron VI",
+   "spec": [
+    "Dexron VI",
+    "ATF"
+   ],
+   "fits": [],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "LB-GO-101.001",
+     "size": "1 L",
+     "pack": 12,
+     "line": "",
+     "price": 9.45,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "LB-GO-101.004",
+     "size": "4 L",
+     "pack": 4,
+     "line": "",
+     "price": 38.4,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "kb-antifreeze-g11",
+   "brand": "KB",
+   "cat": "anti",
+   "name": "Antifriz G-11 −40°C, ko'k",
+   "spec": [
+    "G-11",
+    "−40°C"
+   ],
+   "fits": [],
+   "img": "img/p/kb-antifreeze-g11.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "KB001.001",
+     "size": "1 kg",
+     "pack": 12,
+     "line": "",
+     "price": 2.52,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "KB001.005",
+     "size": "5 kg",
+     "pack": 3,
+     "line": "",
+     "price": 9.85,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "KB001.010",
+     "size": "10 kg",
+     "pack": null,
+     "line": "",
+     "price": 17.6,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "KB001.020",
+     "size": "20 kg",
+     "pack": null,
+     "line": "",
+     "price": 34.6,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "kb-antifreeze-g12",
+   "brand": "KB",
+   "cat": "anti",
+   "name": "Antifriz G-12 −40°C, qizil",
+   "spec": [
+    "G-12",
+    "−40°C"
+   ],
+   "fits": [],
+   "img": "img/p/kb-antifreeze-g12.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "KB002.001",
+     "size": "1 kg",
+     "pack": 12,
+     "line": "",
+     "price": 2.55,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "KB002.005",
+     "size": "5 kg",
+     "pack": 3,
+     "line": "",
+     "price": 9.9,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "KB002.010",
+     "size": "10 kg",
+     "pack": null,
+     "line": "",
+     "price": 17.7,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "KB002.020",
+     "size": "20 kg",
+     "pack": null,
+     "line": "",
+     "price": 35.0,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-df557",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Moy filtri DF557 Silver",
+   "spec": [
+    "Moy filtri"
+   ],
+   "fits": [
+    "Malibu 2",
+    "Captiva 3"
+   ],
+   "img": "img/p/epsent-df557.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-OF-557",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 2.06,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-df581",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Moy filtri DF581 Silver",
+   "spec": [
+    "Moy filtri"
+   ],
+   "fits": [
+    "Spark",
+    "Cobalt",
+    "Gentra"
+   ],
+   "img": "img/p/epsent-df581.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-OF-581",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 1.19,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-df582",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Moy filtri DF582 Premium",
+   "spec": [
+    "Moy filtri"
+   ],
+   "fits": [
+    "Spark",
+    "Cobalt",
+    "Gentra"
+   ],
+   "img": "img/p/epsent-df582.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-OF-582",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 1.19,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-df690",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Moy filtri DF690 Silver",
+   "spec": [
+    "Moy filtri"
+   ],
+   "fits": [
+    "Equinox 2"
+   ],
+   "img": "img/p/epsent-df690.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-OF-690",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 3.09,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-df732",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Moy filtri DF732 Silver",
+   "spec": [
+    "Moy filtri"
+   ],
+   "fits": [
+    "Lacetti",
+    "Gentra DOHC",
+    "Tacuma"
+   ],
+   "img": "img/p/epsent-df732.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-OF-732",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 1.24,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-df733",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Moy filtri DF733 Premium",
+   "spec": [
+    "Moy filtri"
+   ],
+   "fits": [
+    "Lacetti",
+    "Gentra DOHC",
+    "Tacuma"
+   ],
+   "img": "img/p/epsent-df733.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-OF-733",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 1.24,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-df874",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Moy filtri DF874 Silver",
+   "spec": [
+    "Moy filtri"
+   ],
+   "fits": [
+    "Damas",
+    "Tico",
+    "Matiz"
+   ],
+   "img": "img/p/epsent-df874.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-OF-874",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 1.19,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-df875",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Moy filtri DF875 Premium",
+   "spec": [
+    "Moy filtri"
+   ],
+   "fits": [
+    "Damas",
+    "Tico",
+    "Matiz"
+   ],
+   "img": "img/p/epsent-df875.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-OF-875",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 1.19,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-df828",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Moy filtri DF828",
+   "spec": [
+    "Moy filtri"
+   ],
+   "fits": [
+    "BYD Champion Hybrid",
+    "BYD Chazor"
+   ],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-OF-828",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 3.0,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-df827",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Moy filtri DF827 Silver",
+   "spec": [
+    "Moy filtri"
+   ],
+   "fits": [
+    "BYD Song Plus AWD"
+   ],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-OF-827",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 3.0,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-df814",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Moy filtri DF814 Silver",
+   "spec": [
+    "Moy filtri"
+   ],
+   "fits": [
+    "Lixiang L6–L9"
+   ],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-OF-814",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 4.2,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-af122",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Havo filtri AF122",
+   "spec": [
+    "Havo filtri"
+   ],
+   "fits": [
+    "Malibu 2"
+   ],
+   "img": "img/p/epsent-af122.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-AF-122",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 4.23,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-af172",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Havo filtri AF172",
+   "spec": [
+    "Havo filtri"
+   ],
+   "fits": [
+    "Malibu 1"
+   ],
+   "img": "img/p/epsent-af172.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-AF-172",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 3.97,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-af310",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Havo filtri AF310",
+   "spec": [
+    "Havo filtri"
+   ],
+   "fits": [
+    "Tracker 2",
+    "Onix"
+   ],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-AF-310",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 1.91,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-af311",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Havo filtri AF311",
+   "spec": [
+    "Havo filtri"
+   ],
+   "fits": [
+    "Tracker 2",
+    "Onix"
+   ],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-AF-311",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 2.37,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-af440",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Havo filtri AF440",
+   "spec": [
+    "Havo filtri"
+   ],
+   "fits": [
+    "Nexia 3"
+   ],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-AF-440",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 2.12,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-af600",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Havo filtri AF600",
+   "spec": [
+    "Havo filtri"
+   ],
+   "fits": [
+    "Spark 1.0"
+   ],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-AF-600",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 1.86,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-af601",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Havo filtri AF601",
+   "spec": [
+    "Havo filtri"
+   ],
+   "fits": [
+    "Spark 1.25"
+   ],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-AF-601",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 1.91,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-af605",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Havo filtri AF605",
+   "spec": [
+    "Havo filtri"
+   ],
+   "fits": [
+    "Nexia 1"
+   ],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-AF-605",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 1.6,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-af701",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Havo filtri AF701",
+   "spec": [
+    "Havo filtri"
+   ],
+   "fits": [
+    "Lacetti"
+   ],
+   "img": "img/p/epsent-af701.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-AF-701",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 2.43,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-af715",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Havo filtri AF715",
+   "spec": [
+    "Havo filtri"
+   ],
+   "fits": [
+    "Cobalt"
+   ],
+   "img": "img/p/epsent-af715.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-AF-715",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 1.91,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-af859",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Havo filtri AF859",
+   "spec": [
+    "Havo filtri"
+   ],
+   "fits": [
+    "Matiz"
+   ],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-AF-859",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 1.65,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-af951",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Havo filtri AF951",
+   "spec": [
+    "Havo filtri"
+   ],
+   "fits": [
+    "Damas"
+   ],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-AF-951",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 2.32,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-af815",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Havo filtri AF815",
+   "spec": [
+    "Havo filtri"
+   ],
+   "fits": [
+    "BYD Chazor",
+    "BYD Champion"
+   ],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-AF-815",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 2.9,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-af830",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Havo filtri AF830 Premium",
+   "spec": [
+    "Havo filtri"
+   ],
+   "fits": [
+    "Leapmotor C11–C16"
+   ],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-AF-830",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 4.2,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-af829",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Havo filtri AF829 Premium",
+   "spec": [
+    "Havo filtri"
+   ],
+   "fits": [
+    "Leapmotor C01–C10"
+   ],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-AF-829",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 4.2,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-af834",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Havo filtri AF834 Premium",
+   "spec": [
+    "Havo filtri"
+   ],
+   "fits": [
+    "Voyah Free"
+   ],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-AF-834",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 4.2,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-af818",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Havo filtri AF818 Premium",
+   "spec": [
+    "Havo filtri"
+   ],
+   "fits": [
+    "BYD Song Plus AWD"
+   ],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-AF-818",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 2.7,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-af813",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Havo filtri AF813 Premium",
+   "spec": [
+    "Havo filtri"
+   ],
+   "fits": [
+    "Lixiang L6–L9"
+   ],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-AF-813",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 3.5,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-cf840",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Salon filtri CF840",
+   "spec": [
+    "Salon filtri"
+   ],
+   "fits": [
+    "Tracker",
+    "Onix"
+   ],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-CF-840",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 2.0,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-cf822",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Salon filtri CF822",
+   "spec": [
+    "Salon filtri"
+   ],
+   "fits": [
+    "BYD Chazor",
+    "BYD Qin Plus"
+   ],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-CF-822",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 2.7,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-cf841",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Salon filtri CF841",
+   "spec": [
+    "Salon filtri"
+   ],
+   "fits": [
+    "Equinox",
+    "Malibu 2"
+   ],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-CF-841",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 2.0,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-cf835",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Salon filtri CF835 Premium",
+   "spec": [
+    "Salon filtri"
+   ],
+   "fits": [
+    "Voyah Free"
+   ],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-CF-835",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 2.0,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-cf819",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Salon filtri CF819",
+   "spec": [
+    "Salon filtri"
+   ],
+   "fits": [
+    "BYD Song Pro",
+    "BYD Song Plus"
+   ],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-CF-819",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 2.5,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-cf810",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Salon filtri CF810 Premium",
+   "spec": [
+    "Salon filtri"
+   ],
+   "fits": [
+    "Lixiang L8",
+    "Lixiang L9"
+   ],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-CF-810",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 3.5,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-cf825",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Salon filtri CF825",
+   "spec": [
+    "Salon filtri"
+   ],
+   "fits": [
+    "BYD Yuan Up",
+    "BYD Yuan Plus",
+    "BYD E2"
+   ],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-CF-825",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 2.5,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-cf831",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Salon filtri CF831 Premium",
+   "spec": [
+    "Salon filtri"
+   ],
+   "fits": [
+    "Leapmotor C11–C16"
+   ],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-CF-831",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 3.5,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-cf823",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Salon filtri CF823",
+   "spec": [
+    "Salon filtri"
+   ],
+   "fits": [
+    "BYD Song Plus",
+    "BYD Song Pro",
+    "BYD Song EV"
+   ],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-CF-823",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 2.5,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-cf808",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Salon filtri CF808 Premium",
+   "spec": [
+    "Salon filtri"
+   ],
+   "fits": [
+    "Lixiang L6",
+    "Lixiang L7"
+   ],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-CF-808",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 3.5,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  },
+  {
+   "id": "epsent-cf839",
+   "brand": "EPSENT",
+   "cat": "filter",
+   "name": "Salon filtri CF839",
+   "spec": [
+    "Salon filtri"
+   ],
+   "fits": [
+    "Cobalt",
+    "Spark"
+   ],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-CF-839",
+     "size": "1 dona",
+     "pack": null,
+     "line": "",
+     "price": 1.85,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ]
+  }
+ ]
+}
