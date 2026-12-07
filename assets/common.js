@@ -46,5 +46,22 @@ window.KAT = (() => {
     requestAnimationFrame(() => n.classList.add("on"));
     clearTimeout(nt); nt = setTimeout(() => n.classList.remove("on"), Math.min(7000, 2600 + text.length * 40));
   }
-  return {esc, norm, CATS, BADGES, fmtDate, isNew, discount, ask, note};
+  // where a product is made: small drawn flags (emoji flags show as letters on Windows)
+  const star = (cx, cy, r, rot = -90) => Array.from({length: 10}, (_, i) => {
+    const a = (rot + i * 36) * Math.PI / 180, q = i % 2 ? r * .4 : r;
+    return (cx + q * Math.cos(a)).toFixed(2) + "," + (cy + q * Math.sin(a)).toFixed(2);
+  }).join(" ");
+  const COUNTRIES = {
+    AE: {name: "Dubay", full: "BAA (Dubay)", svg: '<rect width="30" height="20" fill="#fff"/><rect width="30" height="6.7" fill="#00732f"/><rect y="13.3" width="30" height="6.7" fill="#000"/><rect width="8" height="20" fill="#ff0000"/>'},
+    KR: {name: "Koreya", full: "Janubiy Koreya", svg: '<rect width="30" height="20" fill="#fff"/><path d="M10.4 7a5 5 0 0 1 9.2 6 2.5 2.5 0 0 0-4.6-2 2.5 2.5 0 0 1-4.6-4z" fill="#cd2e3a"/><path d="M19.6 13a5 5 0 0 1-9.2-6 2.5 2.5 0 0 0 4.6 2 2.5 2.5 0 0 1 4.6 4z" fill="#0047a0"/><g fill="#000"><rect x="3.4" y="2.6" width="5" height="1.1" transform="rotate(34 5.9 3.15)"/><rect x="21.6" y="2.6" width="5" height="1.1" transform="rotate(-34 24.1 3.15)"/><rect x="3.4" y="16.3" width="5" height="1.1" transform="rotate(-34 5.9 16.85)"/><rect x="21.6" y="16.3" width="5" height="1.1" transform="rotate(34 24.1 16.85)"/></g>'},
+    CN: {name: "Xitoy", full: "Xitoy", svg: '<rect width="30" height="20" fill="#de2910"/><polygon fill="#ffde00" points="' + star(5, 5, 3) + '"/><polygon fill="#ffde00" points="' + star(10, 2, 1) + '"/><polygon fill="#ffde00" points="' + star(12, 4, 1) + '"/><polygon fill="#ffde00" points="' + star(12, 7, 1) + '"/><polygon fill="#ffde00" points="' + star(10, 9, 1) + '"/>'},
+    UZ: {name: "O'zbekiston", full: "O'zbekiston", svg: '<rect width="30" height="20" fill="#fff"/><rect width="30" height="6.4" fill="#0099b5"/><rect y="13.6" width="30" height="6.4" fill="#1eb53a"/><rect y="6.4" width="30" height=".6" fill="#ce1126"/><rect y="13" width="30" height=".6" fill="#ce1126"/><circle cx="5" cy="3.2" r="2.2" fill="#fff"/><circle cx="5.9" cy="3.2" r="2" fill="#0099b5"/><g fill="#fff"><circle cx="10" cy="4.6" r=".5"/><circle cx="12" cy="4.6" r=".5"/><circle cx="14" cy="4.6" r=".5"/><circle cx="12" cy="2.6" r=".5"/><circle cx="14" cy="2.6" r=".5"/><circle cx="14" cy=".9" r=".5"/></g>'},
+    TR: {name: "Turkiya", full: "Turkiya", svg: '<rect width="30" height="20" fill="#e30a17"/><circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.3" cy="10" r="4" fill="#e30a17"/><polygon fill="#fff" points="' + star(17.6, 10, 2.4, 180) + '"/>'},
+    RU: {name: "Rossiya", full: "Rossiya", svg: '<rect width="30" height="20" fill="#fff"/><rect y="6.7" width="30" height="6.6" fill="#0039a6"/><rect y="13.3" width="30" height="6.7" fill="#d52b1e"/>'},
+    DE: {name: "Germaniya", full: "Germaniya", svg: '<rect width="30" height="20" fill="#000"/><rect y="6.7" width="30" height="6.6" fill="#dd0000"/><rect y="13.3" width="30" height="6.7" fill="#ffce00"/>'},
+    JP: {name: "Yaponiya", full: "Yaponiya", svg: '<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="5.4" fill="#bc002d"/>'},
+    KZ: {name: "Qozog'iston", full: "Qozog'iston", svg: '<rect width="30" height="20" fill="#00afca"/><circle cx="15" cy="9" r="3.6" fill="#fec50c"/><path d="M10 15.5q5 2.5 10 0" stroke="#fec50c" stroke-width="1.2" fill="none"/>'}
+  };
+  const flag = code => COUNTRIES[code] ? `<svg class="flag" viewBox="0 0 30 20" aria-hidden="true">${COUNTRIES[code].svg}</svg>` : "";
+  return {esc, norm, CATS, BADGES, fmtDate, isNew, discount, ask, note, COUNTRIES, flag};
 })();

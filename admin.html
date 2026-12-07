@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/base.css?v=20261207d">
+<link rel="stylesheet" href="assets/base.css?v=20261207e">
 <style>
 body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 .top{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;padding-top:env(safe-area-inset-top)}
@@ -48,6 +48,7 @@ body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 .ph svg{width:26px;height:26px;display:block;margin:0 auto 4px}
 .ph-act{display:flex;gap:4px;margin-top:6px}
 .ph-act button{flex:1;height:34px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:700;cursor:pointer}
+.pe-h small .flag{display:inline-block;width:18px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px;box-shadow:0 0 0 1px rgba(17,19,24,.12)}
 .pe-h small{display:block;font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.05em}
 .pe-h b{display:block;font-weight:800;font-stretch:115%;font-size:17px;line-height:1.2}
 .state{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:12.5px;font-weight:700;padding:3px 8px;border-radius:6px}
@@ -288,11 +289,11 @@ body.locked{overflow:hidden}
 
 
 <script>document.getElementById("logout").addEventListener("click", () => { try { localStorage.removeItem("kat-auth"); } catch (e) {} location.reload(); });</script>
-<script src="assets/common.js?v=20261207d"></script>
+<script src="assets/common.js?v=20261207e"></script>
 <script>
 (() => {
 const $ = s => document.querySelector(s);
-const {esc, norm, CATS, BADGES, ask, note} = window.KAT;
+const {esc, norm, CATS, BADGES, ask, note, COUNTRIES, flag} = window.KAT;
 const today = () => new Date().toISOString().slice(0, 10);
 const clone = o => JSON.parse(JSON.stringify(o));
 
@@ -412,7 +413,7 @@ function peHTML(p) {
         ${p.img ? `<div class="ph-act"><button type="button" data-up="${p.id}">Almashtirish</button><button type="button" data-rmimg="${p.id}" aria-label="Rasmni olib tashlash">✕</button></div>` : ""}
       </div>
       <div>
-        <div class="pe-h"><small>${esc(p.brand)} · ${CATS[p.cat]?.name || p.cat}</small><b>${esc(p.name)}${p.line ? ` <span style="color:var(--red)">${esc(p.line)}</span>` : ""}</b></div>
+        <div class="pe-h"><small>${flag(p.origin)}${esc(p.brand)} · ${CATS[p.cat]?.name || p.cat}${COUNTRIES[p.origin] ? " · " + esc(COUNTRIES[p.origin].name) : ""}</small><b>${esc(p.name)}${p.line ? ` <span style="color:var(--red)">${esc(p.line)}</span>` : ""}</b></div>
         <span class="state s-${st}"><i></i>${stTxt}</span>
         <div class="badges" style="margin-top:10px">${Object.entries(BADGES).map(([k, t]) => `<button type="button" class="bt${p.badges.includes(k) ? " on" : ""}" data-b="${k}" data-id="${p.id}">${t}</button>`).join("")}</div>
       </div>
@@ -425,6 +426,7 @@ function peHTML(p) {
     ${open ? `<div class="det">
       <div class="field full"><label>Nomi</label><input data-f="name" data-id="${p.id}" value="${esc(p.name)}"></div>
       <div class="field"><label>Seriya (AG, GB, GO, SD…)</label><input data-f="line" data-id="${p.id}" value="${esc(p.line || "")}" maxlength="8" autocapitalize="characters"></div>
+      <div class="field"><label>Ishlab chiqarilgan davlat (bayroq)</label><select data-f="origin" data-id="${p.id}"><option value="">— ko'rsatilmasin —</option>${Object.entries(COUNTRIES).map(([k, c]) => `<option value="${k}"${k === p.origin ? " selected" : ""}>${esc(c.full)}</option>`).join("")}</select></div>
       <div class="field"><label>Brend</label><input data-f="brand" data-id="${p.id}" value="${esc(p.brand)}" list="brandList"></div>
       <div class="field"><label>Turkum</label><select data-f="cat" data-id="${p.id}">${Object.entries(CATS).map(([k, c]) => `<option value="${k}"${k === p.cat ? " selected" : ""}>${c.name}</option>`).join("")}</select></div>
       <div class="field full"><label>Standartlar / turi (vergul bilan)</label><input data-f="spec" data-id="${p.id}" value="${esc(p.spec.join(", "))}"></div>

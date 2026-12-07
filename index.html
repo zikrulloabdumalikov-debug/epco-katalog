@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/base.css?v=20261207d">
+<link rel="stylesheet" href="assets/base.css?v=20261207e">
 <style>
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 
@@ -179,6 +179,8 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .card{background:var(--card);border-radius:12px 48px 12px 12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(17,19,24,.06);container-type:inline-size}
 .c-head{padding:14px 18px 0}
 .c-top{display:flex;align-items:center;gap:6px;min-height:22px;flex-wrap:wrap;padding-right:30px}
+.c-org{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:var(--muted);margin-right:4px;white-space:nowrap}
+.flag{width:21px;height:14px;border-radius:2.5px;flex:none;box-shadow:0 0 0 1px rgba(17,19,24,.12);display:block}
 .c-brand{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.06em;margin-right:4px}
 .bdg{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:5px;font-size:12px;font-weight:800;font-stretch:112%;line-height:1}
 .b-new{background:#1fa64a;color:#fff}
@@ -224,6 +226,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 @container (max-width:329px){
   .c-head{padding:11px 12px 0}
   .c-top{padding-right:0;min-height:20px;gap:4px}
+  .c-org span{display:none}
   .c-brand{font-size:11px}
   .bdg{height:19px;padding:0 6px;font-size:10.5px}
   .card h3{font-size:15px;padding-right:0;margin-top:3px}
@@ -462,11 +465,11 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 
 
 
-<script src="assets/common.js?v=20261207d"></script>
+<script src="assets/common.js?v=20261207e"></script>
 <script>
 (() => {
 const $ = s => document.querySelector(s);
-const {esc, norm, CATS, BADGES, fmtDate, isNew, discount, ask, note} = window.KAT;
+const {esc, norm, CATS, BADGES, fmtDate, isNew, discount, ask, note, COUNTRIES, flag} = window.KAT;
 let CFG = {}, ALL = [], VIS = [];
 const st = {brand: "all", cat: "all", car: "", visc: "", q: "", cur: "USD", lit: false};
 let cart = {};
@@ -608,7 +611,7 @@ function catMatch(p, c) {
 }
 
 function buildFilters() {
-  ALL.forEach(p => p._s = norm([p.brand, p.name, p.line, p.spec.join(" "), p.fits.join(" "), p.v.map(v => v.code + " " + v.size).join(" "), (CATS[p.cat] || {}).name].join(" ")));
+  ALL.forEach(p => p._s = norm([p.brand, p.name, p.line, p.spec.join(" "), p.fits.join(" "), p.v.map(v => v.code + " " + v.size).join(" "), (CATS[p.cat] || {}).name, (COUNTRIES[p.origin] || {}).full].join(" ")));
   const cars = [...new Set(ALL.flatMap(p => p.fits))].sort((a, b) => a.localeCompare(b));
   if (st.car && !cars.includes(st.car)) st.car = "";
   $("#car").innerHTML = `<option value="">Mashina</option>` + cars.map(c => `<option${c === st.car ? " selected" : ""}>${esc(c)}</option>`).join("");
@@ -661,7 +664,7 @@ function rowHTML(p, v, i, best) {
 function cardHTML(p) {
   const fits = p.fits.length;
   return `<article class="card" id="p-${p.id}">
-    <div class="c-head"><div class="c-top"><span class="c-brand">${esc(p.brand)}</span>${badgesHTML(p)}</div><h3>${hi(p.name)}${p.line ? `<span class="ln-tag">${esc(p.line)}</span>` : ""}</h3></div>
+    <div class="c-head"><div class="c-top"><span class="c-brand">${esc(p.brand)}</span>${COUNTRIES[p.origin] ? `<span class="c-org" title="Ishlab chiqarilgan: ${esc(COUNTRIES[p.origin].full)}">${flag(p.origin)}<span>${esc(COUNTRIES[p.origin].name)}</span></span>` : ""}${badgesHTML(p)}</div><h3>${hi(p.name)}${p.line ? `<span class="ln-tag">${esc(p.line)}</span>` : ""}</h3></div>
     <div class="c-mid">
       <div class="c-specs">${p.spec.length ? `<small>${p.cat === "filter" ? "Turi" : "Standartlar"}</small><ul>${p.spec.map(s => `<li>${hi(s)}</li>`).join("")}</ul>` : ""}
       ${fits ? `<small>Mos mashinalar</small><ul class="fits">${p.fits.map(f => `<li>${hi(f)}</li>`).join("")}${fits > 4 ? `<li class="mo">+${fits - 4}</li>` : ""}</ul>` : ""}</div>
