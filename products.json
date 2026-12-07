@@ -24,7 +24,9 @@
    "fits": [],
    "img": "img/p/enoc-flex-energy-0w20.jpg",
    "added": "2026-01-01",
-   "badges": [],
+   "badges": [
+    "top"
+   ],
    "hidden": false,
    "v": [
     {
@@ -217,7 +219,7 @@
      "size": "20 L",
      "pack": null,
      "line": "",
-     "price": 237.0,
+     "price": 237,
      "old": null,
      "perL": false,
      "litres": null
@@ -922,7 +924,7 @@
      "size": "60 L",
      "pack": null,
      "line": "GB",
-     "price": 0.0,
+     "price": 0,
      "old": null,
      "perL": true,
      "litres": 60
@@ -977,7 +979,7 @@
      "size": "1 L",
      "pack": 12,
      "line": "AG",
-     "price": 0.0,
+     "price": 0,
      "old": null,
      "perL": false,
      "litres": null
@@ -1004,7 +1006,7 @@
      "size": "1 L",
      "pack": 12,
      "line": "AG",
-     "price": 0.0,
+     "price": 0,
      "old": null,
      "perL": false,
      "litres": null
@@ -1280,7 +1282,7 @@
      "size": "4 L",
      "pack": 4,
      "line": "",
-     "price": 0.0,
+     "price": 0,
      "old": null,
      "perL": false,
      "litres": null
@@ -1461,7 +1463,7 @@
      "size": "20 kg",
      "pack": null,
      "line": "",
-     "price": 35.0,
+     "price": 35,
      "old": null,
      "perL": false,
      "litres": null
@@ -1736,7 +1738,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 3.0,
+     "price": 3,
      "old": null,
      "perL": false,
      "litres": null
@@ -1765,7 +1767,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 3.0,
+     "price": 3,
      "old": null,
      "perL": false,
      "litres": null
@@ -2349,7 +2351,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 2.0,
+     "price": 2,
      "old": null,
      "perL": false,
      "litres": null
@@ -2409,7 +2411,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 2.0,
+     "price": 2,
      "old": null,
      "perL": false,
      "litres": null
@@ -2438,7 +2440,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 2.0,
+     "price": 2,
      "old": null,
      "perL": false,
      "litres": null
