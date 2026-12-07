@@ -52,7 +52,6 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .ibtn.call svg{width:19px;height:19px}
 .ibtn.call span{display:none}
 @media(min-width:1180px){.ibtn.call{width:auto;padding:0 14px;gap:8px;display:flex;align-items:center;font-weight:700;font-size:14.5px;color:var(--ink)}.ibtn.call svg{color:#13803a}.ibtn.call span{display:inline}}
-@media(max-width:519px){.ibtn.call{display:none!important}}
 .call-c{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;background:#e6f6eb;color:#13803a;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
 .call-c svg{width:16px;height:16px}
 .call-c[hidden],.ibtn[hidden]{display:none!important}
@@ -63,15 +62,18 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .lit{width:auto;padding:0 10px;gap:5px;display:flex;align-items:center;font-weight:800;font-stretch:112%;font-size:14.5px;white-space:nowrap}
 .lit svg{width:17px;height:17px}
 .lit[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-@media(max-width:419px){#litBtn span{font-size:0}#litBtn span::before{content:"1 L";font-size:14px}}
-@media(max-width:419px){#pdfBtn span{display:none}#pdfBtn{width:44px;padding:0}}
-@media(max-width:359px){.hbtns{gap:4px}.ibtn{width:40px}}
+/* header squeeze levels, set by fitHeader() when the row would overflow */
+.h1row.t1 #pdfBtn span{display:none}.h1row.t1 #pdfBtn{width:44px;padding:0;justify-content:center}
+.h1row.t2 #litBtn span{font-size:0}.h1row.t2 #litBtn span::before{content:"1 L";font-size:14px}
+.h1row.t3 .ibtn.call{display:none!important}
+.h1row.t4 .hbtns{gap:4px}.h1row.t4 .ibtn{width:40px;height:42px}.h1row.t4 .cur,.h1row.t4 .lit{padding:0 8px}
+.h1row.t5 .upd-m span{display:none}
+.h1row.t6 .logo-w{height:28px}
 .org-l{display:flex;flex-direction:column;align-items:flex-start;gap:3px;flex:none}
 .upd-m{overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .upd-m{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.2;color:var(--muted);white-space:nowrap}
 .upd-m i{width:7px;height:7px;border-radius:50%;background:#1fa64a}
 .upd-m b{color:var(--ink)}
-@media(max-width:359px){.upd-m span{display:none}}
 @media(min-width:860px){.upd-m{display:none}}
 
 .f-row{display:flex;gap:8px;align-items:center;padding-bottom:10px;flex-wrap:wrap}
@@ -171,7 +173,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .group{padding-top:22px}
 .group h2{display:flex;align-items:baseline;gap:10px;font-weight:800;font-stretch:125%;font-size:22px;line-height:1.15;margin-bottom:12px}
 .group h2 span{font-stretch:100%;font-weight:500;font-size:14px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
 @media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
 @media(min-width:1040px){.grid{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}}
 .card{background:var(--card);border-radius:12px 48px 12px 12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(17,19,24,.06);container-type:inline-size}
@@ -187,7 +189,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .b-soon{background:var(--soft);color:var(--muted)}
 .ln-tag{display:inline-block;margin-left:6px;padding:1px 5px;border:1.5px solid var(--red);border-radius:5px;color:var(--red);font-size:.66em;font-stretch:105%;line-height:1.1;vertical-align:.16em}
 .card h3{font-weight:800;font-stretch:118%;font-size:18.5px;line-height:1.15;margin-top:4px;padding-right:26px}
-.c-mid{display:grid;grid-template-columns:1fr 124px;gap:10px;padding:8px 18px 12px;flex:1;align-items:start}
+.c-mid{display:grid;grid-template-columns:1fr 124px;gap:10px;padding:8px 18px 12px;align-items:start}
 .c-specs small{display:block;font-size:12.5px;color:var(--muted);margin:4px 0 4px}
 .c-specs ul{list-style:none;font-size:13.5px;line-height:1.4;font-stretch:92%}
 .c-specs li{position:relative;padding-left:11px}
@@ -577,6 +579,7 @@ function applyCfg() {
   const cb = $("#curBtn");
   cb.hidden = !(CFG.rate > 0);
   cb.textContent = st.cur === "USD" ? "$" : "so'm";
+  requestAnimationFrame(fitHeader);
   const lb = $("#litBtn");
   lb.hidden = !ALL.some(p => p.v.some(v => amount(v) && !v.perL));
   lb.setAttribute("aria-pressed", st.lit);
@@ -719,6 +722,17 @@ $("#q").addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropa
 $("#q").addEventListener("blur", () => setTimeout(() => { if (!$("#q").value && document.activeElement !== $("#q")) sOpen(false); }, 150));
 $("#qClr").addEventListener("click", () => { $("#q").value = ""; st.q = ""; render(); sOpen(false); $("#qBtn").focus(); });
 
+/* ---------- header: drop labels one by one only while the row does not fit ---------- */
+const h1row = document.querySelector(".h1row"), orgEl = document.querySelector(".org");
+function fitHeader() {
+  const L = ["t1", "t2", "t3", "t4", "t5", "t6"];
+  h1row.classList.remove(...L);
+  const over = () => orgEl.scrollWidth > orgEl.clientWidth + 1 || h1row.scrollWidth > h1row.clientWidth + 1;
+  for (const c of L) { if (!over()) break; h1row.classList.add(c); }
+}
+new ResizeObserver(() => requestAnimationFrame(fitHeader)).observe(h1row);
+document.fonts && document.fonts.ready.then(fitHeader);
+
 /* ---------- dropdowns: our own list, the <select> stays as the source of truth ---------- */
 const DD_TITLE = {cat: "Turkum", visc: "Qovushqoqlik", car: "Mashina"};
 const ddBg = document.createElement("div"); ddBg.className = "dd-bg"; ddBg.hidden = true; document.body.appendChild(ddBg);
@@ -739,7 +753,7 @@ document.querySelectorAll(".sel-row select").forEach(sel => {
   const b = w.querySelector(".dd-b");
   const sync = () => {
     const o = sel.options[sel.selectedIndex]; const [n, c] = splitN(o ? o.text : "");
-    b.querySelector("span").textContent = n; b.querySelector("em").textContent = c;
+    b.querySelector("span").textContent = n; b.querySelector("em").textContent = sel.selectedIndex > 0 ? c : "";
     b.setAttribute("aria-label", sel.selectedIndex > 0 ? (DD_TITLE[sel.id] || "") + ": " + n : n);
     w.classList.toggle("on", sel.selectedIndex > 0); w.hidden = sel.hidden;
   };
