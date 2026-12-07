@@ -24,6 +24,9 @@ body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 .tab.on{color:var(--ink);border-color:var(--red)}
 .tab span{display:inline-block;min-width:22px;padding:0 6px;border-radius:999px;background:var(--soft);font-size:12.5px;margin-left:4px;color:var(--ink)}
 .pane{padding:16px 0}
+.warn-l{all:unset;cursor:pointer;color:var(--red);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.prog.wait i{width:100%!important;animation:pw 1.2s ease-in-out infinite alternate}
+@keyframes pw{from{opacity:.35}to{opacity:1}}
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .bar .search{flex:1 1 240px;height:46px;border-radius:10px;border:1px solid #cfd3d8;padding:0 14px;font-size:16px;outline:none;background:#fff}
 .bar select{height:46px;border-radius:10px;border:1px solid #cfd3d8;padding:0 10px;font-size:15px;font-weight:600;background:#fff;flex:0 1 auto;min-width:0}
@@ -223,8 +226,8 @@ body.locked{overflow:hidden}
     <div class="help">
       <b>Token qanday olinadi</b>
       <ol>
-        <li>GitHub → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token.</li>
-        <li>Repository access: <b>Only select repositories</b> → katalog repozitoriysi.</li>
+        <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener"><b>Yangi token sahifasini ochish</b></a> (GitHub → Settings → Developer settings → Fine-grained tokens).</li>
+        <li>Repository access: <b>Only select repositories</b> → katalog repozitoriysi (masalan <b>epco-katalog</b>).</li>
         <li>Permissions → Repository → <b>Contents: Read and write</b>. Boshqa hech narsa kerak emas.</li>
         <li>Muddatini belgilang (masalan 1 yil), tokenni nusxalab shu yerga qo'ying.</li>
       </ol>
@@ -305,7 +308,8 @@ function gh(path, opt = {}) {
     ...opt, headers: {Authorization: `Bearer ${GH.token}`, Accept: opt.raw ? "application/vnd.github.raw+json" : "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(opt.body ? {"Content-Type": "application/json"} : {})}
   }).then(async r => { if (!r.ok) { const t = await r.text(); throw new Error(r.status + " " + (t.match(/"message":"([^"]+)/)?.[1] || t.slice(0, 120))); } return opt.raw ? r.text() : r.json(); });
 }
-$("#gOwner").value = GH.owner || ""; $("#gRepo").value = GH.repo || ""; $("#gBranch").value = GH.branch || "main"; $("#gTok").value = GH.token ? "••••••••••" : "";
+const PG = location.hostname.endsWith(".github.io") ? {owner: location.hostname.split(".")[0], repo: location.pathname.split("/")[1] || ""} : {};
+$("#gOwner").value = GH.owner || PG.owner || ""; $("#gRepo").value = GH.repo || PG.repo || ""; $("#gBranch").value = GH.branch || "main"; $("#gTok").value = GH.token ? "••••••••••" : "";
 $("#gSave").addEventListener("click", async () => {
   GH.owner = $("#gOwner").value.trim(); GH.repo = $("#gRepo").value.trim(); GH.branch = $("#gBranch").value.trim() || "main";
   const t = $("#gTok").value.trim(); if (t && !t.startsWith("•")) GH.token = t;
@@ -324,7 +328,12 @@ $("#gForget").addEventListener("click", async () => {
   try { localStorage.removeItem("kat-gh"); } catch (e) {}
   ["gOwner", "gRepo", "gTok"].forEach(id => $("#" + id).value = ""); $("#gBranch").value = "main"; $("#gState").textContent = ""; srcInfo();
 });
-function srcInfo() { $("#srcInfo").textContent = ghReady() ? `GitHub: ${GH.owner}/${GH.repo}` : "GitHub ulanmagan — Saqlash fayl yuklab beradi"; }
+function srcInfo() {
+  const el = $("#srcInfo");
+  el.innerHTML = ghReady() ? `Saqlash to'g'ridan-to'g'ri saytga chiqadi · ${esc(GH.owner)}/${esc(GH.repo)}` : `<button type="button" class="warn-l">GitHub ulanmagan: o'zgarishlar saytga chiqmaydi. Ulash →</button>`;
+  el.querySelector("button")?.addEventListener("click", goGh);
+}
+function goGh() { document.querySelector('.tab[data-t="gh"]').click(); window.scrollTo(0, 0); }
 
 /* ---------- load ---------- */
 async function load() {
@@ -660,7 +669,7 @@ function dirtyUI() {
   $("#saveInfo").innerHTML = c.any
     ? `<b>${[c.n && c.n + " ta mahsulot", c.cfg && "sozlamalar", c.imgs && c.imgs + " ta rasm"].filter(Boolean).join(", ")} o'zgardi</b>Hali saqlanmagan`
     : `<b>O'zgarish yo'q</b>Hammasi saqlangan`;
-  $("#saveBtn").textContent = ghReady() ? "Saqlash" : "Faylga saqlash";
+  $("#saveBtn").textContent = "Saytga saqlash";
 }
 window.addEventListener("beforeunload", e => { if (changes().any) { e.preventDefault(); e.returnValue = ""; } });
 $("#undoBtn").addEventListener("click", async () => {
@@ -674,8 +683,7 @@ async function save(auto) {
   if (priceChanged() && DATA.config.updated !== today() && (auto || await ask({title: "Narxlar sanasi", text: `Narxlar o'zgardi. Katalogdagi "Narxlar … holatiga" sanasini bugungi kunga qo'yaymi?`, ok: "Ha, bugungi sana", cancel: "Yo'q"}))) { DATA.config.updated = today(); fillSettings(); }
   const json = JSON.stringify(DATA, null, 1) + "\n";
   if (!ghReady()) {
-    download("products.json", json);
-    toast(pending.size ? "products.json yuklandi. Yangi rasmlar uchun GitHub ulanishini sozlang." : "products.json yuklab olindi", !!pending.size);
+    if (await ask({title: "Sayt hali ulanmagan", text: "O'zgarishlar katalog saytiga chiqishi uchun admin panelni bir marta GitHub'ga ulash kerak. Hozircha o'zgarishlar faqat shu sahifada turibdi.", ok: "GitHub'ni ulash", cancel: "Keyinroq"})) goGh();
     return;
   }
   const dlg = $("#dSave"), prog = $("#svProg"); $("#svT").textContent = "Saqlanmoqda…"; $("#svClose").hidden = true; prog.style.width = "5%"; dlg.showModal();
@@ -709,16 +717,41 @@ async function save(auto) {
     await gh(`/git/refs/heads/${br}`, {method: "PATCH", body: JSON.stringify({sha: nc.sha})});
     prog.style.width = "100%";
     BASE = JSON.parse(json); DATA = clone(BASE); pending.clear(); removed.clear();
-    $("#svT").textContent = "Saqlandi"; $("#svMsg").textContent = "O'zgarishlar 1–2 daqiqada katalog saytida ko'rinadi.";
+    $("#svT").textContent = "Saqlandi"; $("#svMsg").textContent = "Katalog saytida yangilanmoqda… (odatda 30–60 soniya)";
     render(); dirtyUI();
+    $("#svClose").hidden = false;
+    watchLive(json);
+    return;
   } catch (e) {
     $("#svT").textContent = "Saqlanmadi"; $("#svMsg").textContent = e.message + ". O'zgarishlar shu sahifada turibdi — qayta urinib ko'ring.";
   }
   $("#svClose").hidden = false;
 }
 $("#svClose").addEventListener("click", () => $("#dSave").close());
+// polls the published products.json until it matches what was just saved
+async function watchLive(json) {
+  const want = JSON.stringify(JSON.parse(json)), t0 = Date.now(), prog = $("#svProg");
+  prog.parentElement.classList.add("wait");
+  while (Date.now() - t0 < 300000) {
+    await new Promise(r => setTimeout(r, 5000));
+    try {
+      const r = await fetch("products.json?t=" + Date.now(), {cache: "no-store"});
+      if (r.ok && JSON.stringify(await r.json()) === want) {
+        prog.parentElement.classList.remove("wait");
+        $("#svT").textContent = "Katalogda yangilandi";
+        $("#svMsg").textContent = "O'zgarishlar endi hamma mijozlarda ko'rinadi. Ochiq turgan katalogda sahifani yangilang.";
+        if (!$("#dSave").open) toast("Katalogda yangilandi: o'zgarishlar saytda");
+        return;
+      }
+    } catch (e) {}
+    const s = Math.round((Date.now() - t0) / 1000);
+    if ($("#dSave").open) $("#svMsg").textContent = `Katalog saytida yangilanmoqda… ${s} soniya`;
+  }
+  prog.parentElement.classList.remove("wait");
+  $("#svMsg").textContent = "Saqlandi, lekin sayt hali yangilanmadi. Bir necha daqiqadan keyin katalogni tekshiring.";
+}
 
-const toast = (m, err) => note(m, err ? "err" : /yuklab olindi|qo'yildi|almashtirildi|tiklandi/.test(m) ? "ok" : "info");
+const toast = (m, err) => note(m, err ? "err" : /yuklab olindi|qo'yildi|almashtirildi|tiklandi|yangilandi/.test(m) ? "ok" : "info");
 })();
 </script>
 </body>
