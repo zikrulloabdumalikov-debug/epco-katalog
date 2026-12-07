@@ -471,7 +471,8 @@ let CFG = {}, ALL = [], VIS = [];
 const st = {brand: "all", cat: "all", car: "", visc: "", q: "", cur: "USD", lit: false};
 let cart = {};
 try { cart = JSON.parse(localStorage.getItem("kat-cart") || "{}"); } catch (e) {}
-try { st.cur = localStorage.getItem("kat-cur") || "USD"; st.lit = localStorage.getItem("kat-lit") === "1"; } catch (e) {}
+// the catalog always opens in dollars; so'm is a per-visit switch
+try { st.lit = localStorage.getItem("kat-lit") === "1"; localStorage.removeItem("kat-cur"); } catch (e) {}
 // prices seen when each line was put in the cart, to tell the client when they change
 let cartP = {};
 try { cartP = JSON.parse(localStorage.getItem("kat-cartp") || "{}"); } catch (e) {}
@@ -792,7 +793,6 @@ $("#list").addEventListener("click", e => {
 });
 $("#curBtn").addEventListener("click", () => {
   st.cur = st.cur === "USD" ? "UZS" : "USD";
-  try { localStorage.setItem("kat-cur", st.cur); } catch (e) {}
   applyCfg(); render(); updateBar();
 });
 
