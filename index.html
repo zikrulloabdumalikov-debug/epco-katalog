@@ -43,7 +43,8 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .lit svg{width:17px;height:17px}
 .lit[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 @media(max-width:359px){.lit span{display:none}.hbtns{gap:4px}.ibtn{width:42px}}
-.upd-m{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);padding:0 0 8px}
+.org-l{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;max-width:100%;overflow:hidden}
+.upd-m{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.2;color:var(--muted);white-space:nowrap}
 .upd-m i{width:7px;height:7px;border-radius:50%;background:#1fa64a}
 .upd-m b{color:var(--ink)}
 @media(min-width:860px){.upd-m{display:none}}
@@ -58,9 +59,11 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .seg::-webkit-scrollbar{display:none}
 .seg button{height:40px;padding:0 14px;border:0;border-radius:8px;background:transparent;font-weight:700;font-stretch:112%;font-size:14.5px;cursor:pointer;white-space:nowrap;flex:none}
 .seg button.on{background:var(--ink);color:#fff}
-@media(max-width:640px){.f-row .seg{flex:1 1 100%}.search{flex-basis:100%}}
-.cats-row{display:flex;gap:6px;align-items:flex-start}
-.cats-row .cats{flex:1;min-width:0}
+@media(max-width:640px){.f-row .seg{flex:1 1 100%}.search{flex-basis:100%}.search input{height:44px}.seg button{flex:1 1 auto;height:38px;padding:0 8px;font-size:14px}}
+.cats-row{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;padding-bottom:10px}
+.cats-row::-webkit-scrollbar{display:none}
+.cats-row .cats{flex:none;overflow:visible;padding:0}
+#visc{max-width:none}
 .car{flex:none;height:38px;max-width:150px;border-radius:999px;border:1px solid #d4d7db;background:#fff;padding:0 28px 0 12px;font-size:14.5px;font-weight:600;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111318' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;background-size:14px;text-overflow:ellipsis}
 .car.on{background-color:var(--ink);color:#fff;border-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
 .cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 0 10px}
@@ -71,6 +74,8 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .chip.on span{color:#ffd3d4}
 .chip.sp{border-style:dashed}
 .chip.sp.on{border-style:solid}
+.err-f input{border-color:var(--red)!important;background:#fff6f6}
+.f-err{color:var(--red);font-weight:700;font-size:13.5px;margin-top:8px;min-height:1px}
 
 @media(max-width:419px){.wrap{padding:0 10px}}
 @media(max-width:1039px){.card{border-radius:12px 30px 12px 12px}}
@@ -94,6 +99,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .b-hit{background:#ffb400;color:var(--ink)}
 .b-few{background:#fff1d6;color:#8a5a00}
 .b-soon{background:var(--soft);color:var(--muted)}
+.ln-tag{display:inline-block;margin-left:6px;padding:1px 5px;border:1.5px solid var(--red);border-radius:5px;color:var(--red);font-size:.66em;font-stretch:105%;line-height:1.1;vertical-align:.16em}
 .card h3{font-weight:800;font-stretch:118%;font-size:18.5px;line-height:1.15;margin-top:4px;padding-right:26px}
 .c-mid{display:grid;grid-template-columns:1fr 124px;gap:10px;padding:8px 18px 12px;flex:1;align-items:start}
 .c-specs small{display:block;font-size:12.5px;color:var(--muted);margin:4px 0 4px}
@@ -282,18 +288,17 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   <div class="wrap">
     <div class="h1row">
       <div class="org">
-        <div class="mark" id="mark"></div>
+        <div class="org-l"><div class="mark" id="mark"></div><div class="upd-m" id="updM"></div></div>
         <div class="org-t"><b id="company">&nbsp;</b><span id="tagline">&nbsp;</span></div>
       </div>
       <div class="upd" id="upd"></div>
       <div class="hbtns">
         <button class="ibtn cur" id="curBtn" type="button" title="Valyutani almashtirish: $ / so'm" hidden></button>
         <button class="ibtn lit" id="litBtn" type="button" aria-pressed="false" title="Har bir qadoqning 1 litr narxini ko'rsatish" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v3.5L6.5 11v8.5A1.5 1.5 0 0 0 8 21h8a1.5 1.5 0 0 0 1.5-1.5V11L14 6.5V3"/><path d="M6.5 14h11"/></svg><span>1 L</span></button>
-        <button class="ibtn" id="pdfBtn" type="button" title="PDF saqlash yoki chop etish" aria-label="PDF saqlash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></button>
+        <button class="ibtn" id="pdfBtn" type="button" title="Katalogni PDF qilib yuklab olish" aria-label="Katalogni PDF qilib yuklab olish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></button>
         <button class="ibtn" id="shareBtn" type="button" title="Katalogni ulashish" aria-label="Katalogni ulashish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 3-9.5 9.5"/><path d="M21 3 14.5 21l-3-8.5L3 9.5 21 3Z"/></svg></button>
       </div>
     </div>
-    <div class="upd-m" id="updM"></div>
     <div class="f-row">
       <label class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -302,7 +307,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
       </label>
       <div class="seg" id="brands" role="tablist" aria-label="Brend"></div>
     </div>
-    <div class="cats-row"><select class="car" id="car" aria-label="Mashina bo'yicha"></select><nav class="cats" id="cats" aria-label="Turkumlar"></nav></div>
+    <div class="cats-row"><select class="car" id="visc" aria-label="Qovushqoqlik bo'yicha"></select><select class="car" id="car" aria-label="Mashina bo'yicha"></select><nav class="cats" id="cats" aria-label="Turkumlar"></nav></div>
   </div>
 </header>
 
@@ -326,11 +331,12 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
     <div class="dlg-h"><h2 id="dlgT">Buyurtma</h2><button class="x" type="button" data-close aria-label="Yopish">×</button></div>
     <div class="dlg-b">
       <div class="fgrid">
-        <div class="field full"><label for="cName">Mijoz / do'kon nomi</label><input id="cName" autocomplete="organization" placeholder="Masalan: Avto Moy Chilonzor"></div>
-        <div class="field"><label for="cPhone">Telefon</label><input id="cPhone" type="tel" inputmode="tel" placeholder="+998 __ ___ __ __"></div>
+        <div class="field full"><label for="cName">Mijoz / do'kon nomi *</label><input id="cName" autocomplete="organization" placeholder="Masalan: Avto Moy Chilonzor"></div>
+        <div class="field"><label for="cPhone">Telefon *</label><input id="cPhone" type="tel" inputmode="tel" placeholder="+998 __ ___ __ __"></div>
         <div class="field"><label for="cAddr">Manzil</label><input id="cAddr" placeholder="Shahar, ko'cha"></div>
         <div class="field full"><label for="cNote">Izoh</label><input id="cNote" placeholder="Yetkazish vaqti, to'lov turi…"></div>
       </div>
+      <div class="f-err" id="fErr" role="alert"></div>
       <ul class="lines" id="lines"></ul>
       <div class="tot"><span>Jami</span><span id="dTot"></span></div>
     </div>
@@ -344,8 +350,8 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 <section class="inv" id="inv" hidden>
   <div class="inv-bar"><div class="wrap">
     <h2>Nakladnoy</h2>
-    <button class="btn" id="invShare" type="button">Telegram</button>
-    <button class="btn btn-red" id="invPrint" type="button">PDF / Chop etish</button>
+    <button class="btn" id="invPdf" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>PDF</button>
+    <button class="btn btn-red" id="invShare" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.6 1.1 12c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3Z"/></svg>Telegram</button>
     <button class="ibtn" id="invClose" type="button" aria-label="Yopish">✕</button>
   </div></div>
   <div class="paper" id="paper"></div>
@@ -372,11 +378,23 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 const $ = s => document.querySelector(s);
 const {esc, norm, CATS, BADGES, fmtDate, isNew, discount} = window.KAT;
 let CFG = {}, ALL = [], VIS = [];
-const st = {brand: "all", cat: "all", car: "", q: "", cur: "USD", lit: false};
+const st = {brand: "all", cat: "all", car: "", visc: "", q: "", cur: "USD", lit: false};
 let cart = {};
 try { cart = JSON.parse(localStorage.getItem("kat-cart") || "{}"); } catch (e) {}
 try { st.cur = localStorage.getItem("kat-cur") || "USD"; st.lit = localStorage.getItem("kat-lit") === "1"; } catch (e) {}
-const saveCart = () => { try { localStorage.setItem("kat-cart", JSON.stringify(cart)); } catch (e) {} };
+// prices seen when each line was put in the cart, to tell the client when they change
+let cartP = {};
+try { cartP = JSON.parse(localStorage.getItem("kat-cartp") || "{}"); } catch (e) {}
+const saveCart = () => { try { localStorage.setItem("kat-cart", JSON.stringify(cart)); localStorage.setItem("kat-cartp", JSON.stringify(cartP)); } catch (e) {} };
+// cart key = product id + SKU code (stable even if sizes are reordered or products split)
+const vkey = (p, v, i) => p.id + "|" + (v.code || "#" + i);
+function findKey(k) {
+  const j = k.indexOf("|"), id = k.slice(0, j), c = k.slice(j + 1), p = ALL.find(x => x.id === id);
+  if (!p) return null;
+  const i = c.startsWith("#") ? +c.slice(1) : p.v.findIndex(v => v.code === c);
+  return p.v[i] && vkey(p, p.v[i], i) === k ? {p, v: p.v[i], i} : null;
+}
+const USD = usd => money(usd, "USD");
 
 /* ---------- money ---------- */
 const nb = s => s.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
@@ -410,18 +428,42 @@ function bestIdx(p) {
 }
 
 /* ---------- load ---------- */
-fetch("products.json", {cache: "no-store"}).then(r => r.json()).then(init).catch(() => {
+// always the latest prices: bypass the browser and CDN copies of products.json
+const getData = () => fetch("products.json?t=" + Date.now(), {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+let stamp = "";
+getData().then(init).catch(() => {
   $("#list").innerHTML = '<div class="empty"><b>Katalogni yuklab bo\'lmadi</b>Internetni tekshirib, sahifani yangilang.</div>';
 });
+// a client who comes back to an open tab gets fresh prices too
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible" || !stamp) return;
+  getData().then(d => { if (JSON.stringify(d) !== stamp) init(d, true); }).catch(() => {});
+});
 
-function init(data) {
+function init(data, refresh) {
+  stamp = JSON.stringify(data);
   CFG = data.config || {};
   ALL = (data.products || []).filter(p => p.img && !p.hidden);
-  // drop cart lines for items that no longer exist
-  for (const k of Object.keys(cart)) { const [id, i] = k.split("|"); const p = ALL.find(x => x.id === id); if (!p || !p.v[i] || !(p.v[i].price > 0)) delete cart[k]; }
+  ALL.forEach(p => { p.line = p.line || ""; p._visc = visc(p.name); });
+  // drop cart lines for items that are gone; note lines whose price changed
+  let gone = 0, changed = 0;
+  for (const k of Object.keys(cart)) {
+    const f = findKey(k);
+    if (!f || !(f.v.price > 0)) { delete cart[k]; delete cartP[k]; gone++; continue; }
+    if (cartP[k] != null && cartP[k] !== f.v.price) changed++;
+    cartP[k] = f.v.price;
+  }
+  for (const k of Object.keys(cartP)) if (!cart[k]) delete cartP[k];
+  saveCart();
   if (!(CFG.rate > 0)) st.cur = "USD";
+  if (!ALL.some(p => p.brand === st.brand)) st.brand = "all";
   brandUI(); applyCfg(); buildFilters(); render(); updateBar();
+  if (changed || gone) toast([changed && `Savatdagi ${changed} ta mahsulot narxi yangilandi`, gone && `${gone} ta mahsulot savatdan olindi (sotuvda yo'q)`].filter(Boolean).join(". "));
+  else if (refresh) toast("Narxlar yangilandi");
 }
+// SAE grade from the product name, e.g. "5W-30", "75W-90"
+function visc(name) { const m = /\b(\d{1,2})W-?(\d{2,3})\b/i.exec(name || ""); return m ? m[1] + "W-" + m[2] : ""; }
+const viscRank = v => { const m = /^(\d+)W-(\d+)$/.exec(v); return m ? (+m[1]) * 1000 + (+m[2]) : 1e9; };
 
 function applyCfg() {
   const name = CFG.company || "Narxlar katalogi";
@@ -429,11 +471,11 @@ function applyCfg() {
   $("#company").textContent = name; $("#pCompany").textContent = name;
   $("#tagline").textContent = CFG.tagline || "";
   $("#mark").innerHTML = CFG.logo ? `<img src="${esc(CFG.logo)}" alt="${esc(name)}">` : esc(name.trim()[0] || "K");
-  $("#mark").className = CFG.logo ? "logo-w" : "mark"; $("#mark").parentElement.classList.toggle("has-logo", !!CFG.logo);
+  $("#mark").className = CFG.logo ? "logo-w" : "mark"; $("#mark").closest(".org").classList.toggle("has-logo", !!CFG.logo);
   $("#pCompany").innerHTML = CFG.logo ? `<img src="${esc(CFG.logo)}" alt="${esc(name)}" style="height:30px">` : esc(name);
   const d = fmtDate(CFG.updated);
   $("#upd").innerHTML = `<i></i>Narxlar <b>${d}</b> holatiga`;
-  $("#updM").innerHTML = `<i></i>Narxlar <b>${d}</b> holatiga`;
+  $("#updM").innerHTML = `<i></i>Narxlar: <b>${d}</b>`;
   $("#pDate").textContent = "Narxlar " + d + " holatiga" + (CFG.phone ? " · " + CFG.phone : "");
   $("#foot").innerHTML = `<div>Narxlar <b>${d}</b> holatiga, ${st.cur === "UZS" ? "so'mda (kurs: 1$ = " + nb(String(CFG.rate)) + " so'm)" : "AQSh dollarida"}.</div>` +
     `<div>Bochka (60 L, 209 L) narxi 1 litr uchun ko'rsatilgan.</div>` +
@@ -457,6 +499,7 @@ function pool(skip) {
   return ALL.filter(p =>
     (skip === "brand" || st.brand === "all" || p.brand === st.brand) &&
     (skip === "car" || !st.car || p.fits.includes(st.car)) &&
+    (skip === "visc" || !st.visc || p._visc === st.visc) &&
     (!st.q || p._s.includes(st.q)));
 }
 function catMatch(p, c) {
@@ -467,10 +510,15 @@ function catMatch(p, c) {
 }
 
 function buildFilters() {
-  ALL.forEach(p => p._s = norm([p.brand, p.name, p.spec.join(" "), p.fits.join(" "), p.v.map(v => v.code + " " + v.size).join(" "), (CATS[p.cat] || {}).name].join(" ")));
+  ALL.forEach(p => p._s = norm([p.brand, p.name, p.line, p.spec.join(" "), p.fits.join(" "), p.v.map(v => v.code + " " + v.size).join(" "), (CATS[p.cat] || {}).name].join(" ")));
   const cars = [...new Set(ALL.flatMap(p => p.fits))].sort((a, b) => a.localeCompare(b));
-  $("#car").innerHTML = `<option value="">🚗 Mashina</option>` + cars.map(c => `<option>${esc(c)}</option>`).join("");
-  $("#car").hidden = !cars.length;
+  if (st.car && !cars.includes(st.car)) st.car = "";
+  $("#car").innerHTML = `<option value="">🚗 Mashina</option>` + cars.map(c => `<option${c === st.car ? " selected" : ""}>${esc(c)}</option>`).join("");
+  $("#car").hidden = !cars.length; $("#car").classList.toggle("on", !!st.car);
+  const vs = [...new Set(ALL.map(p => p._visc).filter(Boolean))].sort((a, b) => viscRank(a) - viscRank(b));
+  if (st.visc && !vs.includes(st.visc)) st.visc = "";
+  $("#visc").innerHTML = `<option value="">🛢 Qovushqoqlik</option>` + vs.map(v => `<option value="${v}"${v === st.visc ? " selected" : ""}>${v} (${ALL.filter(p => p._visc === v).length})</option>`).join("");
+  $("#visc").hidden = !vs.length; $("#visc").classList.toggle("on", !!st.visc);
 }
 
 function catsUI() {
@@ -498,8 +546,8 @@ function badgesHTML(p) {
   return out.map(b => BADGES[b] ? `<span class="bdg b-${b}">${BADGES[b]}</span>` : "").join("");
 }
 function rowHTML(p, v, i, best) {
-  const k = p.id + "|" + i, q = cart[k] || 0, d = discount(v), a = amount(v);
-  const sub = [v.pack ? `${v.pack}× karobka` : "", v.line].filter(Boolean).join(" · ");
+  const k = vkey(p, v, i), q = cart[k] || 0, d = discount(v), a = amount(v);
+  const sub = v.pack ? `${v.pack}× karobka` : "";
   let price;
   if (!(v.price > 0)) price = `<b class="ask">Narxini so'rang</b>`;
   else if (st.lit && a && !v.perL) price = (d ? `<s>${money(perUnit(v, v.old))}</s><em>−${d}%</em>` : "") +
@@ -514,7 +562,7 @@ function rowHTML(p, v, i, best) {
 function cardHTML(p) {
   const fits = p.fits.length;
   return `<article class="card" id="p-${p.id}">
-    <div class="c-head"><div class="c-top"><span class="c-brand">${esc(p.brand)}</span>${badgesHTML(p)}</div><h3>${hi(p.name)}</h3></div>
+    <div class="c-head"><div class="c-top"><span class="c-brand">${esc(p.brand)}</span>${badgesHTML(p)}</div><h3>${hi(p.name)}${p.line ? `<span class="ln-tag">${esc(p.line)}</span>` : ""}</h3></div>
     <div class="c-mid">
       <div class="c-specs">${p.spec.length ? `<small>${p.cat === "filter" ? "Turi" : "Standartlar"}</small><ul>${p.spec.map(s => `<li>${hi(s)}</li>`).join("")}</ul>` : ""}
       ${fits ? `<small>Mos mashinalar</small><ul class="fits">${p.fits.map(f => `<li>${hi(f)}</li>`).join("")}${fits > 4 ? `<li class="mo">+${fits - 4}</li>` : ""}</ul>` : ""}</div>
@@ -533,7 +581,7 @@ function render() {
   }
   let html = "";
   for (const [k, c] of Object.entries(CATS)) {
-    const g = VIS.filter(p => p.cat === k);
+    const g = VIS.filter(p => p.cat === k).sort((a, b) => viscRank(a._visc) - viscRank(b._visc));
     if (!g.length) continue;
     html += `<section class="group"><h2>${c.name} <span>${g.length}</span></h2><div class="grid">${g.map(cardHTML).join("")}</div></section>`;
   }
@@ -544,11 +592,12 @@ function render() {
 $("#brands").addEventListener("click", e => { const b = e.target.closest("[data-b]"); if (!b) return; st.brand = b.dataset.b; brandUI(); render(); });
 $("#cats").addEventListener("click", e => { const c = e.target.closest("[data-c]"); if (!c) return; st.cat = c.dataset.c; render(); c.scrollIntoView && document.querySelector(`[data-c="${st.cat}"]`)?.scrollIntoView({inline: "nearest", block: "nearest"}); });
 $("#car").addEventListener("change", e => { st.car = e.target.value; e.target.classList.toggle("on", !!st.car); render(); });
+$("#visc").addEventListener("change", e => { st.visc = e.target.value; e.target.classList.toggle("on", !!st.visc); render(); });
 let qt;
 $("#q").addEventListener("input", e => { clearTimeout(qt); $("#qClr").hidden = !e.target.value; qt = setTimeout(() => { st.q = norm(e.target.value); render(); }, 120); });
 $("#qClr").addEventListener("click", () => { $("#q").value = ""; $("#qClr").hidden = true; st.q = ""; render(); $("#q").focus(); });
 $("#list").addEventListener("click", e => {
-  if (e.target.id === "reset") { st.brand = "all"; st.cat = "all"; st.car = ""; st.q = ""; $("#q").value = ""; $("#car").value = ""; $("#qClr").hidden = true; brandUI(); render(); }
+  if (e.target.id === "reset") { st.brand = "all"; st.cat = "all"; st.car = ""; st.visc = ""; st.q = ""; $("#q").value = ""; $("#car").value = ""; $("#visc").value = ""; $("#car").classList.remove("on"); $("#visc").classList.remove("on"); $("#qClr").hidden = true; brandUI(); render(); }
 });
 $("#curBtn").addEventListener("click", () => {
   st.cur = st.cur === "USD" ? "UZS" : "USD";
@@ -566,7 +615,7 @@ $("#litBtn").addEventListener("click", () => {
 /* ---------- cart ---------- */
 function setQty(k, n) {
   n = Math.max(0, Math.min(9999, n | 0));
-  if (n) cart[k] = n; else delete cart[k];
+  if (n) { cart[k] = n; const f = findKey(k); if (f) cartP[k] = f.v.price; } else { delete cart[k]; delete cartP[k]; }
   saveCart();
   document.querySelectorAll(`input[data-k="${CSS.escape(k)}"]`).forEach(inp => { inp.value = n || ""; inp.closest(".pv").classList.toggle("sel", !!n); });
   updateBar();
@@ -580,9 +629,8 @@ $("#list").addEventListener("focusin", e => { if (e.target.matches("input[data-k
 
 function cartLines() {
   return Object.entries(cart).map(([k, q]) => {
-    const [id, i] = k.split("|"); const p = ALL.find(x => x.id === id); if (!p) return null;
-    const v = p.v[i]; if (!v) return null;
-    return {k, p, v, q, sum: unit(v) * q};
+    const f = findKey(k); if (!f) return null;
+    return {k, p: f.p, v: f.v, q, sum: unit(f.v) * q};
   }).filter(Boolean);
 }
 function updateBar() {
@@ -591,15 +639,16 @@ function updateBar() {
   $("#oInfo").textContent = L.length ? `${L.length} xil · ${n} dona` : "Savat bo'sh";
   $("#oSum").textContent = money(s);
 }
-$("#oClear").addEventListener("click", () => { if (!confirm("Savatni tozalaysizmi?")) return; Object.keys(cart).forEach(k => delete cart[k]); saveCart(); render(); updateBar(); });
+$("#oClear").addEventListener("click", () => { if (!confirm("Savatni tozalaysizmi?")) return; Object.keys(cart).forEach(k => delete cart[k]); cartP = {}; saveCart(); render(); updateBar(); });
 
 /* ---------- order dialog ---------- */
 const dlg = $("#dlg");
 const cust = () => ({name: $("#cName").value.trim(), phone: $("#cPhone").value.trim(), addr: $("#cAddr").value.trim(), note: $("#cNote").value.trim()});
 try { const c = JSON.parse(localStorage.getItem("kat-cust") || "{}"); $("#cName").value = c.name || ""; $("#cPhone").value = c.phone || ""; $("#cAddr").value = c.addr || ""; } catch (e) {}
 ["cName", "cPhone", "cAddr"].forEach(id => $("#" + id).addEventListener("change", () => { try { localStorage.setItem("kat-cust", JSON.stringify(cust())); } catch (e) {} }));
-const lineName = l => `${l.p.brand} ${l.p.name}`;
-const lineSize = l => [l.v.size, l.v.pack ? l.v.pack + "× karobka" : "", l.v.line].filter(Boolean).join(" · ");
+$("#cNote").value = "";
+const lineName = l => `${l.p.brand} ${l.p.name}${l.p.line ? " " + l.p.line : ""}`;
+const lineSize = l => [l.v.size, l.v.pack ? l.v.pack + "× karobka" : ""].filter(Boolean).join(" · ");
 function fillDlg() {
   const L = cartLines();
   $("#lines").innerHTML = L.map(l => `<li><b>${esc(lineName(l))}</b><small>${esc(lineSize(l))} · ${l.q} × ${money(unit(l.v))}</small><span class="t">${money(l.sum)}</span><button class="rm" type="button" data-rm="${l.k}">Olib tashlash</button></li>`).join("");
@@ -607,41 +656,208 @@ function fillDlg() {
   $("#dTot").innerHTML = money(s) + (st.cur === "USD" && CFG.rate > 0 ? `<small>≈ ${money(s, "UZS")}</small>` : "");
   if (!L.length) dlg.close();
 }
-$("#oOpen").addEventListener("click", () => { fillDlg(); dlg.showModal(); });
+$("#oOpen").addEventListener("click", () => { fillDlg(); $("#fErr").textContent = ""; dlg.showModal(); });
 dlg.addEventListener("click", e => {
   if (e.target === dlg || e.target.closest("[data-close]")) dlg.close();
   const rm = e.target.closest("[data-rm]"); if (rm) { setQty(rm.dataset.rm, 0); fillDlg(); }
 });
 
-function orderText(no) {
+/* ---------- order text (always in $) ---------- */
+const pad2 = n => String(n).padStart(2, "0");
+const fmtDT = d => `${pad2(d.getDate())}.${pad2(d.getMonth() + 1)}.${d.getFullYear()}, ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+const fileStamp = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}_${pad2(d.getHours())}-${pad2(d.getMinutes())}`;
+function orderText(d) {
   const c = cust(), L = cartLines(), s = L.reduce((a, l) => a + l.sum, 0);
-  return [`${no ? "Nakladnoy " + no : "Buyurtma"} — ${CFG.company || ""}`,
+  return [`Buyurtma — ${CFG.company || ""}`, fmtDT(d || new Date()),
     c.name && "Mijoz: " + c.name, c.phone && "Tel: " + c.phone, c.addr && "Manzil: " + c.addr, c.note && "Izoh: " + c.note, "",
-    ...L.map((l, i) => `${i + 1}) ${lineName(l)}, ${lineSize(l)}${l.v.code ? " [" + l.v.code + "]" : ""}\n    ${l.q} × ${money(unit(l.v))} = ${money(l.sum)}`),
-    "", "Jami: " + money(s) + (st.cur === "USD" && CFG.rate > 0 ? ` (≈ ${money(s, "UZS")})` : ""),
-    `Narxlar ${fmtDate(CFG.updated)} holatiga`].filter(x => x !== false && x !== "").join("\n").replace("\n\n\n", "\n\n");
+    ...L.map((l, i) => `${i + 1}) ${lineName(l)}, ${lineSize(l)}${l.v.code ? " [" + l.v.code + "]" : ""}\n    ${l.q} × ${USD(unit(l.v))} = ${USD(l.sum)}`),
+    "", "Jami: " + USD(s),
+    `Narxlar ${fmtDate(CFG.updated)} holatiga`].filter(x => x !== false && x !== "").join("\n");
 }
-function toTelegram(text) {
-  const user = (CFG.telegram || "").replace(/^@|https?:\/\/t\.me\//g, "").trim();
-  const url = user ? `https://t.me/${encodeURIComponent(user)}?text=${encodeURIComponent(text)}` : `https://t.me/share/url?url=${encodeURIComponent(location.href.split("#")[0])}&text=${encodeURIComponent(text)}`;
-  window.open(url, "_blank", "noopener");
+function validate() {
+  const bad = [["cName", "mijoz nomi"], ["cPhone", "telefon"]].filter(([id]) => !$("#" + id).value.trim());
+  ["cName", "cPhone"].forEach(id => $("#" + id).parentElement.classList.toggle("err-f", bad.some(b => b[0] === id)));
+  if ((($("#cPhone").value.match(/\d/g) || []).length) && ($("#cPhone").value.match(/\d/g) || []).length < 9) {
+    $("#cPhone").parentElement.classList.add("err-f"); $("#fErr").textContent = "Telefon raqami to'liq emas"; $("#cPhone").focus(); return false;
+  }
+  $("#fErr").textContent = bad.length ? "Iltimos, " + bad.map(b => b[1]).join(" va ") + "ni yozing" : "";
+  if (bad.length) { $("#" + bad[0][0]).focus(); return false; }
+  try { localStorage.setItem("kat-cust", JSON.stringify(cust())); } catch (e) {}
+  return true;
 }
-$("#tgBtn").addEventListener("click", () => toTelegram(orderText()));
+["cName", "cPhone"].forEach(id => $("#" + id).addEventListener("input", () => { $("#" + id).parentElement.classList.remove("err-f"); $("#fErr").textContent = ""; }));
 
-/* ---------- invoice (nakladnoy) ---------- */
-let invNo = "";
-function nextInvNo() {
-  const d = new Date(), ymd = String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
-  let n = 1; try { const s = JSON.parse(localStorage.getItem("kat-inv") || "{}"); n = s.d === ymd ? s.n + 1 : 1; localStorage.setItem("kat-inv", JSON.stringify({d: ymd, n})); } catch (e) {}
-  return `${CFG.invoicePrefix || "N"}-${ymd}-${String(n).padStart(2, "0")}`;
+/* ---------- files: download, share, PDF ---------- */
+function saveBlob(blob, name) {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
+// phones: system share sheet with the picture (pick Telegram); computers: download + copy to clipboard
+async function shareFile(blob, name, text) {
+  const file = new File([blob], name, {type: blob.type});
+  if (navigator.canShare && navigator.canShare({files: [file]})) {
+    try { await navigator.share({files: [file], text}); return; } catch (e) { if (e.name === "AbortError") return; }
+  }
+  saveBlob(blob, name);
+  try {
+    if (blob.type === "image/png" && navigator.clipboard && window.ClipboardItem) {
+      await navigator.clipboard.write([new ClipboardItem({"image/png": blob})]);
+      toast("Rasm yuklab olindi va nusxalandi. Telegram chatida Ctrl+V bosing."); return;
+    }
+  } catch (e) {}
+  toast("Rasm yuklab olindi. Uni Telegram chatiga yuboring.");
+}
+const toBlob = (c, type, q) => new Promise(r => c.toBlob(r, type, q));
+// minimal PDF: one full-page JPEG per A4 page
+async function makePdf(pages) {
+  const enc = new TextEncoder(), parts = [], offs = []; let len = 0;
+  const push = x => { const b = typeof x === "string" ? enc.encode(x) : x; parts.push(b); len += b.length; };
+  push("%PDF-1.4\n"); push(new Uint8Array([37, 226, 227, 207, 211, 10]));
+  const n = pages.length, kids = pages.map((_, i) => `${3 + i * 3} 0 R`).join(" ");
+  offs[1] = len; push("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+  offs[2] = len; push(`2 0 obj\n<< /Type /Pages /Kids [${kids}] /Count ${n} >>\nendobj\n`);
+  for (let i = 0; i < n; i++) {
+    const c = pages[i], o = 3 + i * 3, jpg = new Uint8Array(await (await toBlob(c, "image/jpeg", 0.9)).arrayBuffer());
+    const cs = "q 595.28 0 0 841.89 0 0 cm /Im0 Do Q";
+    offs[o] = len; push(`${o} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ${o + 2} 0 R >> >> /Contents ${o + 1} 0 R >>\nendobj\n`);
+    offs[o + 1] = len; push(`${o + 1} 0 obj\n<< /Length ${cs.length} >>\nstream\n${cs}\nendstream\nendobj\n`);
+    offs[o + 2] = len; push(`${o + 2} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${c.width} /Height ${c.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`);
+    push(jpg); push("\nendstream\nendobj\n");
+  }
+  const total = 3 + n * 3, xref = len;
+  push(`xref\n0 ${total}\n0000000000 65535 f \n` + offs.slice(1, total).map(x => String(x).padStart(10, "0") + " 00000 n \n").join(""));
+  push(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(parts, {type: "application/pdf"});
+}
+
+/* ---------- canvas drawing helpers ---------- */
+const PW = 1240, PH = 1754;                       // A4 at 150 dpi
+const F = (w, px) => `${w} ${px}px Saira, system-ui, sans-serif`;
+const fontsReady = () => Promise.all(["400", "600", "700", "800"].map(w => document.fonts.load(F(w, 24)))).catch(() => {});
+const imgCache = new Map();
+function loadImg(src) {
+  if (!src) return Promise.resolve(null);
+  if (!imgCache.has(src)) imgCache.set(src, new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; }));
+  return imgCache.get(src);
+}
+function page() {
+  const c = document.createElement("canvas"); c.width = PW; c.height = PH;
+  const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, PW, PH); x.textBaseline = "alphabetic";
+  return {c, x};
+}
+function wrapText(x, text, w, max = 9) {
+  const words = String(text).split(/\s+/), out = []; let cur = "";
+  for (const wd of words) {
+    const t = cur ? cur + " " + wd : wd;
+    if (x.measureText(t).width <= w || !cur) cur = t; else { out.push(cur); cur = wd; }
+  }
+  if (cur) out.push(cur);
+  if (out.length > max) { out.length = max; out[max - 1] = out[max - 1].replace(/.?$/, "…"); }
+  return out;
+}
+function fitImg(x, im, bx, by, bw, bh) {
+  if (!im) return;
+  const k = Math.min(bw / im.naturalWidth, bh / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k;
+  x.drawImage(im, bx + (bw - w) / 2, by + (bh - h) / 2, w, h);
+}
+const INK = "#111318", MUTED = "#646a73", LINE = "#e2e4e7", RED = "#e31e24";
+
+/* ---------- invoice (nakladnoy): always in $, dated, no number ---------- */
+let invAt = new Date();
+async function invoicePages() {
+  await fontsReady();
+  const logo = await loadImg(CFG.logo), c = cust(), L = cartLines(), s = L.reduce((a, l) => a + l.sum, 0), M = 80;
+  const pages = []; let P, y;
+  const COL = {n: M, name: M + 56, qty: PW - M - 340, price: PW - M - 180, sum: PW - M};
+  const head = () => {
+    P.x.font = F(600, 20); P.x.fillStyle = MUTED;
+    P.x.textAlign = "left"; P.x.fillText("№", COL.n, y); P.x.fillText("Mahsulot", COL.name, y);
+    P.x.textAlign = "right"; P.x.fillText("Soni", COL.qty, y); P.x.fillText("Narxi", COL.price, y); P.x.fillText("Summa", COL.sum, y);
+    y += 14; P.x.fillStyle = INK; P.x.fillRect(M, y, PW - 2 * M, 2); y += 34;
+  };
+  const newPage = first => {
+    P = page(); pages.push(P); y = M;
+    const x = P.x;
+    if (first) {
+      if (logo) fitImg(x, logo, M, y, 260, 80); else { x.font = F(800, 40); x.fillStyle = INK; x.fillText(CFG.company || "", M, y + 50); }
+      x.font = F(400, 22); x.fillStyle = MUTED; x.textAlign = "left";
+      if (CFG.phone) x.fillText("Tel: " + CFG.phone, M, y + 116);
+      x.textAlign = "right"; x.fillStyle = INK; x.font = F(800, 50); x.fillText("NAKLADNOY", PW - M, y + 46);
+      x.font = F(600, 24); x.fillStyle = MUTED; x.fillText(fmtDT(invAt), PW - M, y + 84);
+      y += 140; x.fillStyle = RED; x.fillRect(M, y, PW - 2 * M, 6); y += 50;
+      const meta = [["Mijoz", c.name], ["Telefon", c.phone], ["Manzil", c.addr], ["Izoh", c.note]];
+      for (let r = 0; r < 2; r++) {
+        let h = 0;
+        for (let k = 0; k < 2; k++) {
+          const [lab, val] = meta[r * 2 + k], bx = M + k * (PW - 2 * M) / 2;
+          x.textAlign = "left"; x.font = F(400, 20); x.fillStyle = MUTED; x.fillText(lab, bx, y);
+          x.font = F(600, 26); x.fillStyle = INK;
+          const ls = wrapText(x, val || "—", (PW - 2 * M) / 2 - 30, 2);
+          ls.forEach((t, j) => x.fillText(t, bx, y + 34 + j * 32)); h = Math.max(h, 34 + ls.length * 32);
+        }
+        y += h + 22;
+      }
+      y += 16;
+    } else {
+      x.textAlign = "left"; x.font = F(700, 24); x.fillStyle = MUTED; x.fillText(`Nakladnoy, ${fmtDT(invAt)} — davomi`, M, y + 10); y += 60;
+    }
+    head();
+  };
+  newPage(true);
+  const nameW = COL.qty - 90 - COL.name;
+  L.forEach((l, i) => {
+    P.x.font = F(600, 24);
+    const ls = wrapText(P.x, lineName(l), nameW, 3);
+    const sub = [lineSize(l), l.v.code, l.v.perL ? USD(l.v.price) + "/L" : ""].filter(Boolean).join(" · ");
+    const h = ls.length * 30 + 30 + 18;
+    if (y + h > PH - M - 30) newPage(false);
+    const x = P.x;
+    x.textAlign = "left"; x.fillStyle = INK; x.font = F(600, 24); x.fillText(String(i + 1), COL.n, y);
+    ls.forEach((t, j) => x.fillText(t, COL.name, y + j * 30));
+    x.font = F(400, 20); x.fillStyle = MUTED; x.fillText(sub, COL.name, y + ls.length * 30);
+    x.textAlign = "right"; x.fillStyle = INK; x.font = F(600, 24);
+    x.fillText(String(l.q), COL.qty, y); x.fillText(USD(unit(l.v)), COL.price, y);
+    x.font = F(700, 24); x.fillText(USD(l.sum), COL.sum, y);
+    y += h - 26; x.fillStyle = LINE; x.fillRect(M, y, PW - 2 * M, 1.5); y += 38;
+  });
+  if (y + 330 > PH - M) newPage(false);
+  const x = P.x; y += 10;
+  x.textAlign = "right"; x.font = F(400, 22); x.fillStyle = MUTED;
+  x.fillText(`${L.length} xil, ${L.reduce((a, l) => a + l.q, 0)} dona`, PW - M, y); y += 22;
+  x.fillStyle = INK; x.fillRect(PW - M - 460, y, 460, 2); y += 52;
+  x.font = F(800, 40); x.fillText(USD(s), PW - M, y);
+  x.textAlign = "left"; x.font = F(800, 30); x.fillText("Jami", PW - M - 460, y);
+  y += 56; x.font = F(400, 20); x.fillStyle = MUTED; x.fillText(`Narxlar ${fmtDate(CFG.updated)} holatidagi katalog bo'yicha, AQSh dollarida.`, M, y);
+  y += 110; x.fillStyle = INK;
+  [["Topshirdi (imzo)", M], ["Qabul qildi (imzo)", PW / 2 + 30]].forEach(([t, bx]) => { x.fillRect(bx, y, PW / 2 - M - 30, 1.5); x.font = F(400, 20); x.fillStyle = MUTED; x.fillText(t, bx, y + 30); x.fillStyle = INK; });
+  P.end = y + 60;
+  if (pages.length > 1) pages.forEach((p, i) => { p.x.textAlign = "right"; p.x.font = F(400, 18); p.x.fillStyle = MUTED; p.x.fillText(`${i + 1} / ${pages.length}`, PW - M, PH - 40); });
+  return pages;
+}
+// one picture of the whole invoice (pages stacked, empty tail cut off)
+function stack(pages) {
+  const hs = pages.map((p, i) => i === pages.length - 1 ? Math.min(PH, (p.end || PH) + 20) : PH);
+  const c = document.createElement("canvas"); c.width = PW; c.height = hs.reduce((a, b) => a + b, 0);
+  const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);
+  let y = 0; pages.forEach((p, i) => { x.drawImage(p.c, 0, 0, PW, hs[i], 0, y, PW, hs[i]); y += hs[i]; if (i < pages.length - 1) { x.fillStyle = LINE; x.fillRect(0, y - 2, PW, 2); } });
+  return c;
+}
+async function busy(btn, fn) {
+  if (btn.disabled) return;
+  const html = btn.innerHTML; btn.disabled = true; btn.textContent = "Tayyorlanmoqda…";
+  try { await fn(); } catch (e) { toast("Xatolik: " + e.message); } finally { btn.disabled = false; btn.innerHTML = html; }
+}
+const invName = ext => `Nakladnoy_${(cust().name || "mijoz").replace(/[^\p{L}\p{N}]+/gu, "-").slice(0, 30)}_${fileStamp(invAt)}.${ext}`;
+async function invPng() { return toBlob(stack(await invoicePages()), "image/png"); }
+async function invPdf() { return makePdf((await invoicePages()).map(p => p.c)); }
+
+/* HTML preview of the same invoice */
 function renderInv() {
-  const c = cust(), L = cartLines(), s = L.reduce((a, l) => a + l.sum, 0), today = new Date();
-  const dd = String(today.getDate()).padStart(2, "0") + "." + String(today.getMonth() + 1).padStart(2, "0") + "." + today.getFullYear();
+  const c = cust(), L = cartLines(), s = L.reduce((a, l) => a + l.sum, 0);
   $("#paper").innerHTML = `
   <div class="p-head">
     <div class="p-org">${CFG.logo ? `<div class="logo-w"><img src="${esc(CFG.logo)}" alt="${esc(CFG.company || "")}"></div><div><span>${esc(CFG.phone || "")}</span></div>` : `<div class="mark">${esc((CFG.company || "K")[0])}</div><div><b>${esc(CFG.company || "")}</b><span>${esc(CFG.phone || "")}</span></div>`}</div>
-    <div class="p-no"><h1>Nakladnoy</h1><div>№ ${esc(invNo)}</div><div>${dd}</div></div>
+    <div class="p-no"><h1>Nakladnoy</h1><div>${fmtDT(invAt)}</div></div>
   </div>
   <div class="p-meta">
     <div><small>Mijoz</small><b>${esc(c.name || "—")}</b></div>
@@ -649,36 +865,109 @@ function renderInv() {
     <div><small>Manzil</small><b>${esc(c.addr || "—")}</b></div>
     <div><small>Izoh</small><b>${esc(c.note || "—")}</b></div>
   </div>
-  <table class="p-tbl"><thead><tr><th>№</th><th class="code">Kod</th><th>Mahsulot</th><th class="r">Soni</th><th class="r">Narxi</th><th class="r">Summa</th></tr></thead><tbody>
-  ${L.map((l, i) => `<tr><td>${i + 1}</td><td class="code">${esc(l.v.code || "")}</td><td>${esc(lineName(l))}<small>${esc(lineSize(l))}${l.v.perL ? " · " + money(l.v.price) + "/L" : ""}</small></td><td class="r">${l.q}</td><td class="r">${money(unit(l.v))}</td><td class="r">${money(l.sum)}</td></tr>`).join("")}
+  <table class="p-tbl"><thead><tr><th>№</th><th>Mahsulot</th><th class="r">Soni</th><th class="r">Narxi</th><th class="r">Summa</th></tr></thead><tbody>
+  ${L.map((l, i) => `<tr><td>${i + 1}</td><td>${esc(lineName(l))}<small>${esc([lineSize(l), l.v.code].filter(Boolean).join(" · "))}${l.v.perL ? " · " + USD(l.v.price) + "/L" : ""}</small></td><td class="r">${l.q}</td><td class="r">${USD(unit(l.v))}</td><td class="r">${USD(l.sum)}</td></tr>`).join("")}
   </tbody></table>
   <div class="p-sum"><table>
     <tr><td>Pozitsiyalar</td><td class="r">${L.length} xil, ${L.reduce((a, l) => a + l.q, 0)} dona</td></tr>
-    <tr class="big"><td>Jami</td><td class="r">${money(s)}</td></tr>
-    ${st.cur === "USD" && CFG.rate > 0 ? `<tr><td>So'mda (1$ = ${nb(String(CFG.rate))})</td><td class="r">${money(s, "UZS")}</td></tr>` : ""}
+    <tr class="big"><td>Jami</td><td class="r">${USD(s)}</td></tr>
   </table></div>
-  <div class="p-words">Narxlar ${fmtDate(CFG.updated)} holatidagi katalog bo'yicha.</div>
+  <div class="p-words">Narxlar ${fmtDate(CFG.updated)} holatidagi katalog bo'yicha, AQSh dollarida.</div>
   <div class="p-sign"><div>Topshirdi (imzo)</div><div>Qabul qildi (imzo)</div></div>`;
 }
 $("#invBtn").addEventListener("click", () => {
-  invNo = nextInvNo(); renderInv(); dlg.close();
+  if (!validate()) return;
+  invAt = new Date(); renderInv(); dlg.close();
   $("#inv").hidden = false; document.body.style.overflow = "hidden"; $("#inv").scrollTop = 0;
 });
 $("#invClose").addEventListener("click", () => { $("#inv").hidden = true; document.body.style.overflow = ""; });
-$("#invPrint").addEventListener("click", () => { document.body.classList.add("p-inv"); const t = document.title; document.title = "Nakladnoy " + invNo; window.print(); document.title = t; });
-window.addEventListener("afterprint", () => document.body.classList.remove("p-inv"));
-$("#invShare").addEventListener("click", () => toTelegram(orderText(invNo)));
+$("#invPdf").addEventListener("click", e => busy(e.currentTarget, async () => { saveBlob(await invPdf(), invName("pdf")); toast("PDF yuklab olindi"); }));
+$("#invShare").addEventListener("click", e => busy(e.currentTarget, async () => shareFile(await invPng(), invName("png"), orderText(invAt))));
+$("#tgBtn").addEventListener("click", e => {
+  if (!validate()) return;
+  invAt = new Date();
+  busy(e.currentTarget, async () => shareFile(await invPng(), invName("png"), orderText(invAt)));
+});
 
-/* ---------- catalog PDF + share ---------- */
-$("#pdfBtn").addEventListener("click", () => window.print());
+/* ---------- catalog PDF (current filters and currency) ---------- */
+async function catalogPages() {
+  await fontsReady();
+  const logo = await loadImg(CFG.logo), M = 60, GAP = 16, CW = (PW - 2 * M - 2 * GAP) / 3;
+  const items = [];
+  for (const [k, c] of Object.entries(CATS)) {
+    const g = VIS.filter(p => p.cat === k).sort((a, b) => viscRank(a._visc) - viscRank(b._visc));
+    if (g.length) items.push({head: c.name, n: g.length}, ...g);
+  }
+  const imgs = new Map(await Promise.all(VIS.map(async p => [p.id, await loadImg(p.img)])));
+  const pages = []; let P, y;
+  const newPage = () => {
+    P = page(); pages.push(P); y = M; const x = P.x;
+    if (logo) fitImg(x, logo, M, y, 200, 60); else { x.font = F(800, 34); x.fillStyle = INK; x.fillText(CFG.company || "", M, y + 44); }
+    x.textAlign = "right"; x.font = F(700, 24); x.fillStyle = INK; x.fillText(`Narxlar ${fmtDate(CFG.updated)} holatiga`, PW - M, y + 26);
+    x.font = F(400, 20); x.fillStyle = MUTED; x.fillText([CFG.phone, st.cur === "UZS" ? "so'mda" : "AQSh dollarida"].filter(Boolean).join(" · "), PW - M, y + 54);
+    y += 78; x.fillStyle = RED; x.fillRect(M, y, PW - 2 * M, 5); y += 26; x.textAlign = "left";
+  };
+  const cardH = p => 196 + p.v.length * 44;
+  const drawCard = (p, bx, by, h) => {
+    const x = P.x;
+    x.fillStyle = "#f2f3f5"; x.beginPath(); x.roundRect(bx, by, CW, h, [10, 26, 10, 10]); x.fill();
+    x.fillStyle = "#fff"; x.beginPath(); x.roundRect(bx + 2, by + 2, CW - 4, h - 4, [9, 25, 9, 9]); x.fill();
+    fitImg(x, imgs.get(p.id), bx + CW - 128, by + 14, 112, 150);
+    x.textAlign = "left"; x.font = F(700, 16); x.fillStyle = MUTED; x.fillText(p.brand.toUpperCase(), bx + 16, by + 34);
+    x.font = F(800, 23); x.fillStyle = INK;
+    const ls = wrapText(x, p.name + (p.line ? " " + p.line : ""), CW - 160, 3); ls.forEach((t, j) => x.fillText(t, bx + 16, by + 64 + j * 27));
+    x.font = F(400, 16); x.fillStyle = MUTED;
+    const specs = wrapText(x, [...p.spec, ...p.fits.slice(0, 6)].join(", "), CW - 160, 3);
+    specs.forEach((t, j) => x.fillText(t, bx + 16, by + 76 + ls.length * 27 + j * 20));
+    let ry = by + h - p.v.length * 44 - 2;
+    x.fillStyle = RED; x.beginPath(); x.roundRect(bx + 2, ry, CW - 4, p.v.length * 44, [0, 0, 9, 9]); x.fill();
+    p.v.forEach((v, i) => {
+      const yy = ry + i * 44 + 29;
+      if (i) { x.fillStyle = "rgba(255,255,255,.3)"; x.fillRect(bx + 2, ry + i * 44, CW - 4, 1); }
+      x.fillStyle = "#fff"; x.textAlign = "left"; x.font = F(700, 19); x.fillText(v.size + (v.pack ? `  ·  ${v.pack}× karobka` : ""), bx + 16, yy);
+      x.textAlign = "right"; x.font = F(800, 22);
+      x.fillText(v.price > 0 ? money(v.price) + (v.perL ? "/L" : "") : "Narxini so'rang", bx + CW - 16, yy);
+    });
+  };
+  newPage();
+  let row = [];
+  const flush = () => {
+    if (!row.length) return;
+    const h = Math.max(...row.map(cardH));
+    if (y + h > PH - M) newPage();
+    row.forEach((p, i) => drawCard(p, M + i * (CW + GAP), y, h)); y += h + GAP; row = [];
+  };
+  for (const it of items) {
+    if (it.head) {
+      flush();
+      if (y + 60 + 260 > PH - M) newPage();
+      P.x.textAlign = "left"; P.x.font = F(800, 30); P.x.fillStyle = INK; P.x.fillText(it.head, M, y + 34); const hw = P.x.measureText(it.head).width;
+      P.x.font = F(400, 20); P.x.fillStyle = MUTED; P.x.fillText(String(it.n), M + hw + 12, y + 34);
+      y += 56; continue;
+    }
+    row.push(it); if (row.length === 3) flush();
+  }
+  flush();
+  pages.forEach((p, i) => { p.x.textAlign = "right"; p.x.font = F(400, 18); p.x.fillStyle = MUTED; p.x.fillText(`${i + 1} / ${pages.length}`, PW - M, PH - 26); });
+  return pages;
+}
+$("#pdfBtn").addEventListener("click", e => {
+  if (!VIS.length) { toast("Katalogda mahsulot yo'q"); return; }
+  const b = e.currentTarget; if (b.disabled) return;
+  b.disabled = true; toast("PDF tayyorlanmoqda…");
+  catalogPages().then(ps => makePdf(ps.map(p => p.c))).then(blob => {
+    const d = new Date(); saveBlob(blob, `${(CFG.company || "Katalog").replace(/\s+/g, "-")}-narxlar-${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}.pdf`);
+    toast("Katalog PDF yuklab olindi");
+  }).catch(err => toast("PDF bo'lmadi: " + err.message)).finally(() => b.disabled = false);
+});
 $("#shareBtn").addEventListener("click", async () => {
-  const url = location.href.split("#")[0], text = `${CFG.company || "Narxlar katalogi"} — narxlar ${fmtDate(CFG.updated)} holatiga`;
+  const url = location.href.split("#")[0].split("?")[0], text = `${CFG.company || "Narxlar katalogi"} — narxlar ${fmtDate(CFG.updated)} holatiga`;
   if (navigator.share) { try { await navigator.share({title: document.title, text, url}); return; } catch (e) { if (e.name === "AbortError") return; } }
   window.open(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`, "_blank", "noopener");
 });
 
 /* ---------- toast ---------- */
-let tt; function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2200); }
+let tt; function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 3600); }
 
 /* ---------- Chrome-style header: hides in step with scroll, returns on scroll up ---------- */
 const hdr = $("#hdr"), main = $("#main");

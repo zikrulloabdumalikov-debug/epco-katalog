@@ -2,7 +2,7 @@
  "config": {
   "company": "EPCO",
   "tagline": "Motor moylari, filtrlar va antifrizlar — rasmiy distribyutor",
-  "phone": "+998 71 200 10 04",
+  "phone": "+998 90 556 90 60",
   "telegram": "",
   "logo": "img/logo.png",
   "updated": "2026-12-07",
@@ -47,7 +47,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "enoc-flex-energy-5w30",
@@ -84,7 +85,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "enoc-premium-5w30",
@@ -110,7 +112,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "enoc-ultra-10w40",
@@ -156,7 +159,8 @@
      "perL": true,
      "litres": 209
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "enoc-vulcan-990x-exld",
@@ -193,7 +197,8 @@
      "perL": true,
      "litres": 209
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "enoc-vulcan-990x-syntech",
@@ -217,7 +222,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "enoc-vulcan-770x",
@@ -264,7 +270,8 @@
      "perL": true,
      "litres": 209
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "enoc-active-syn-oem",
@@ -301,7 +308,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "enoc-zenon-75w85",
@@ -328,7 +336,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "enoc-zenon-80w90",
@@ -364,7 +373,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-neotec-10w40",
@@ -399,7 +409,24 @@
      "old": null,
      "perL": false,
      "litres": null
-    },
+    }
+   ],
+   "line": "AG"
+  },
+  {
+   "id": "epsent-neotec-10w40-gb",
+   "brand": "EPSENT",
+   "cat": "car",
+   "name": "Neotec 10W-40",
+   "spec": [
+    "API SN/CJ-4"
+   ],
+   "fits": [],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
     {
      "code": "EP-OIL-GB-100.012",
      "size": "3 L",
@@ -430,7 +457,8 @@
      "perL": true,
      "litres": 60
     }
-   ]
+   ],
+   "line": "GB"
   },
   {
    "id": "epsent-neotec-dx1-5w30",
@@ -458,31 +486,11 @@
      "litres": null
     },
     {
-     "code": "EP-OIL-GB-110.004",
-     "size": "4 L",
-     "pack": 4,
-     "line": "GB",
-     "price": 35.36,
-     "old": null,
-     "perL": false,
-     "litres": null
-    },
-    {
      "code": "EP-OIL-AG-110.060",
      "size": "60 L",
      "pack": null,
      "line": "AG",
      "price": 6.82,
-     "old": null,
-     "perL": true,
-     "litres": 60
-    },
-    {
-     "code": "EP-OIL-GB-110.060",
-     "size": "60 L",
-     "pack": null,
-     "line": "GB",
-     "price": 8.3,
      "old": null,
      "perL": true,
      "litres": 60
@@ -497,7 +505,46 @@
      "perL": true,
      "litres": 209
     }
-   ]
+   ],
+   "line": "AG"
+  },
+  {
+   "id": "epsent-neotec-dx1-5w30-gb",
+   "brand": "EPSENT",
+   "cat": "car",
+   "name": "Neotec-DX1 5W-30",
+   "spec": [
+    "API SP",
+    "dexos1"
+   ],
+   "fits": [],
+   "img": "",
+   "added": "",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-OIL-GB-110.004",
+     "size": "4 L",
+     "pack": 4,
+     "line": "GB",
+     "price": 35.36,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "EP-OIL-GB-110.060",
+     "size": "60 L",
+     "pack": null,
+     "line": "GB",
+     "price": 8.3,
+     "old": null,
+     "perL": true,
+     "litres": 60
+    }
+   ],
+   "line": "GB"
   },
   {
    "id": "epsent-neotec-5w30",
@@ -523,7 +570,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": "AG"
   },
   {
    "id": "epsent-neotec-5w40",
@@ -549,7 +597,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": "AG"
   },
   {
    "id": "epsent-pluton-0w20",
@@ -576,7 +625,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": "AG"
   },
   {
    "id": "epsent-immunity-10w40",
@@ -604,31 +654,11 @@
      "litres": null
     },
     {
-     "code": "EP-OIL-GB-090.012",
-     "size": "3 L",
-     "pack": 4,
-     "line": "GB",
-     "price": 21.33,
-     "old": null,
-     "perL": false,
-     "litres": null
-    },
-    {
      "code": "EP-OIL-AG-090.004",
      "size": "4 L",
      "pack": 4,
      "line": "AG",
      "price": 32.36,
-     "old": null,
-     "perL": false,
-     "litres": null
-    },
-    {
-     "code": "EP-OIL-GB-090.004",
-     "size": "4 L",
-     "pack": 4,
-     "line": "GB",
-     "price": 28.44,
      "old": null,
      "perL": false,
      "litres": null
@@ -644,16 +674,6 @@
      "litres": 60
     },
     {
-     "code": "EP-OIL-GB-090.060",
-     "size": "60 L",
-     "pack": null,
-     "line": "GB",
-     "price": 6.45,
-     "old": null,
-     "perL": true,
-     "litres": 60
-    },
-    {
      "code": "EP-OIL-AG-090.209",
      "size": "209 L",
      "pack": null,
@@ -663,7 +683,56 @@
      "perL": true,
      "litres": 209
     }
-   ]
+   ],
+   "line": "AG"
+  },
+  {
+   "id": "epsent-immunity-10w40-gb",
+   "brand": "EPSENT",
+   "cat": "car",
+   "name": "Immunity 10W-40",
+   "spec": [
+    "API SN/CF",
+    "ACEA A3/B3"
+   ],
+   "fits": [],
+   "img": "img/p/epsent-immunity-10w40.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-OIL-GB-090.012",
+     "size": "3 L",
+     "pack": 4,
+     "line": "GB",
+     "price": 21.33,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "EP-OIL-GB-090.004",
+     "size": "4 L",
+     "pack": 4,
+     "line": "GB",
+     "price": 28.44,
+     "old": null,
+     "perL": false,
+     "litres": null
+    },
+    {
+     "code": "EP-OIL-GB-090.060",
+     "size": "60 L",
+     "pack": null,
+     "line": "GB",
+     "price": 6.45,
+     "old": null,
+     "perL": true,
+     "litres": 60
+    }
+   ],
+   "line": "GB"
   },
   {
    "id": "epsent-deo-exld-10w40",
@@ -689,7 +758,25 @@
      "old": null,
      "perL": false,
      "litres": null
-    },
+    }
+   ],
+   "line": "AG"
+  },
+  {
+   "id": "epsent-deo-exld-10w40-gb",
+   "brand": "EPSENT",
+   "cat": "diesel",
+   "name": "DEO-EXLD 10W-40",
+   "spec": [
+    "API CI-4",
+    "Sintetik"
+   ],
+   "fits": [],
+   "img": "img/p/epsent-deo-exld-10w40.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
     {
      "code": "EP-OIL-GB-050.020",
      "size": "20 L",
@@ -700,7 +787,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": "GB"
   },
   {
    "id": "epsent-deo-stable-aft-15w40",
@@ -727,16 +815,6 @@
      "litres": null
     },
     {
-     "code": "EP-OIL-GB-080.020",
-     "size": "20 L",
-     "pack": null,
-     "line": "GB",
-     "price": 116.4,
-     "old": null,
-     "perL": false,
-     "litres": null
-    },
-    {
      "code": "EP-OIL-AG-080.209",
      "size": "209 L",
      "pack": null,
@@ -746,7 +824,35 @@
      "perL": true,
      "litres": 209
     }
-   ]
+   ],
+   "line": "AG"
+  },
+  {
+   "id": "epsent-deo-stable-aft-15w40-gb",
+   "brand": "EPSENT",
+   "cat": "diesel",
+   "name": "DEO-Stable AFT 15W-40",
+   "spec": [
+    "API CI-4/SL"
+   ],
+   "fits": [],
+   "img": "img/p/epsent-deo-stable-aft-15w40.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-OIL-GB-080.020",
+     "size": "20 L",
+     "pack": null,
+     "line": "GB",
+     "price": 116.4,
+     "old": null,
+     "perL": false,
+     "litres": null
+    }
+   ],
+   "line": "GB"
   },
   {
    "id": "epsent-redline-dexron6",
@@ -774,16 +880,6 @@
      "litres": null
     },
     {
-     "code": "EP-OIL-GB-190.001",
-     "size": "1 L",
-     "pack": 12,
-     "line": "GB",
-     "price": 9.41,
-     "old": null,
-     "perL": false,
-     "litres": null
-    },
-    {
      "code": "EP-OIL-AG-190.060",
      "size": "60 L",
      "pack": null,
@@ -792,6 +888,34 @@
      "old": null,
      "perL": true,
      "litres": 60
+    }
+   ],
+   "line": "AG"
+  },
+  {
+   "id": "epsent-redline-dexron6-gb",
+   "brand": "EPSENT",
+   "cat": "trans",
+   "name": "Redline Syn-OEM Dexron VI",
+   "spec": [
+    "Dexron VI",
+    "ATF"
+   ],
+   "fits": [],
+   "img": "img/p/epsent-redline-dexron6.jpg",
+   "added": "2026-01-01",
+   "badges": [],
+   "hidden": false,
+   "v": [
+    {
+     "code": "EP-OIL-GB-190.001",
+     "size": "1 L",
+     "pack": 12,
+     "line": "GB",
+     "price": 9.41,
+     "old": null,
+     "perL": false,
+     "litres": null
     },
     {
      "code": "EP-OIL-GB-190.060",
@@ -803,7 +927,8 @@
      "perL": true,
      "litres": 60
     }
-   ]
+   ],
+   "line": "GB"
   },
   {
    "id": "epsent-freedom-4t-10w40",
@@ -830,7 +955,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": "AG"
   },
   {
    "id": "epsent-freedom-4t-15w40",
@@ -856,7 +982,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": "AG"
   },
   {
    "id": "epsent-freedom-4t-20w50",
@@ -882,7 +1009,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": "AG"
   },
   {
    "id": "epsent-plugear-75w90",
@@ -909,7 +1037,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": "AG"
   },
   {
    "id": "lubrent-radeon-46",
@@ -930,13 +1059,14 @@
      "code": "LB-SD-004.020",
      "size": "20 L",
      "pack": null,
-     "line": "",
+     "line": "SD",
      "price": 61.6,
      "old": null,
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": "SD"
   },
   {
    "id": "lubrent-atlon-10w40",
@@ -956,7 +1086,7 @@
      "code": "LB-SD-001.003",
      "size": "3 L",
      "pack": 6,
-     "line": "",
+     "line": "SD",
      "price": 15.52,
      "old": null,
      "perL": false,
@@ -966,13 +1096,14 @@
      "code": "LB-SD-001.004",
      "size": "4 L",
      "pack": 4,
-     "line": "",
+     "line": "SD",
      "price": 18.56,
      "old": null,
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": "SD"
   },
   {
    "id": "lubrent-unity-10w40",
@@ -992,7 +1123,7 @@
      "code": "LB-SD-003.003",
      "size": "3 L",
      "pack": 6,
-     "line": "",
+     "line": "SD",
      "price": 12.66,
      "old": null,
      "perL": false,
@@ -1002,13 +1133,14 @@
      "code": "LB-SD-003.004",
      "size": "4 L",
      "pack": 4,
-     "line": "",
+     "line": "SD",
      "price": 19.92,
      "old": null,
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": "SD"
   },
   {
    "id": "lubrent-atlon-15w40",
@@ -1028,7 +1160,7 @@
      "code": "LB-SD-002.004",
      "size": "4 L",
      "pack": 4,
-     "line": "",
+     "line": "SD",
      "price": 14.04,
      "old": null,
      "perL": false,
@@ -1038,13 +1170,14 @@
      "code": "LB-SD-002.020",
      "size": "20 L",
      "pack": null,
-     "line": "",
+     "line": "SD",
      "price": 63.8,
      "old": null,
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": "SD"
   },
   {
    "id": "lubrent-dmo-optimal-15w40",
@@ -1064,13 +1197,14 @@
      "code": "LB-SD-060.020",
      "size": "20 L",
      "pack": null,
-     "line": "",
+     "line": "SD",
      "price": 87.8,
      "old": null,
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": "SD"
   },
   {
    "id": "lubrent-dmo-present-20w50",
@@ -1090,13 +1224,14 @@
      "code": "LB-SD-091.020",
      "size": "20 L",
      "pack": null,
-     "line": "",
+     "line": "SD",
      "price": 69.2,
      "old": null,
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": "SD"
   },
   {
    "id": "lubrent-blaze-5w30",
@@ -1117,13 +1252,14 @@
      "code": "LB-GO-005.004",
      "size": "4 L",
      "pack": 4,
-     "line": "",
+     "line": "GO",
      "price": 33.48,
      "old": null,
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": "GO"
   },
   {
    "id": "lubrent-blaze-0w20",
@@ -1149,7 +1285,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "lubrent-unity-10w40-sp",
@@ -1169,13 +1306,14 @@
      "code": "LB-GO-003.004",
      "size": "4 L",
      "pack": 4,
-     "line": "",
+     "line": "GO",
      "price": 27.8,
      "old": null,
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": "GO"
   },
   {
    "id": "lubrent-atf-pro",
@@ -1196,7 +1334,7 @@
      "code": "LB-GO-101.001",
      "size": "1 L",
      "pack": 12,
-     "line": "",
+     "line": "GO",
      "price": 9.45,
      "old": null,
      "perL": false,
@@ -1206,13 +1344,14 @@
      "code": "LB-GO-101.004",
      "size": "4 L",
      "pack": 4,
-     "line": "",
+     "line": "GO",
      "price": 38.4,
      "old": null,
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": "GO"
   },
   {
    "id": "kb-antifreeze-g11",
@@ -1269,7 +1408,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "kb-antifreeze-g12",
@@ -1326,7 +1466,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-df557",
@@ -1355,7 +1496,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-df581",
@@ -1385,7 +1527,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-df582",
@@ -1415,7 +1558,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-df690",
@@ -1443,7 +1587,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-df732",
@@ -1473,7 +1618,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-df733",
@@ -1503,7 +1649,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-df874",
@@ -1533,7 +1680,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-df875",
@@ -1563,7 +1711,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-df828",
@@ -1592,7 +1741,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-df827",
@@ -1620,7 +1770,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-df814",
@@ -1648,7 +1799,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-af122",
@@ -1676,7 +1828,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-af172",
@@ -1704,7 +1857,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-af310",
@@ -1733,7 +1887,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-af311",
@@ -1762,7 +1917,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-af440",
@@ -1790,7 +1946,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-af600",
@@ -1818,7 +1975,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-af601",
@@ -1846,7 +2004,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-af605",
@@ -1874,7 +2033,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-af701",
@@ -1902,7 +2062,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-af715",
@@ -1930,7 +2091,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-af859",
@@ -1958,7 +2120,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-af951",
@@ -1986,7 +2149,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-af815",
@@ -2015,7 +2179,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-af830",
@@ -2043,7 +2208,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-af829",
@@ -2071,7 +2237,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-af834",
@@ -2099,7 +2266,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-af818",
@@ -2127,7 +2295,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-af813",
@@ -2155,7 +2324,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-cf840",
@@ -2184,7 +2354,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-cf822",
@@ -2213,7 +2384,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-cf841",
@@ -2242,7 +2414,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-cf835",
@@ -2270,7 +2443,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-cf819",
@@ -2299,7 +2473,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-cf810",
@@ -2328,7 +2503,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-cf825",
@@ -2358,7 +2534,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-cf831",
@@ -2386,7 +2563,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-cf823",
@@ -2416,7 +2594,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-cf808",
@@ -2445,7 +2624,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   },
   {
    "id": "epsent-cf839",
@@ -2474,7 +2654,8 @@
      "perL": false,
      "litres": null
     }
-   ]
+   ],
+   "line": ""
   }
  ]
 }

@@ -105,6 +105,12 @@ body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 .pe,.pe>*{min-width:0}
 .pe-top{grid-template-columns:104px minmax(0,1fr)}
 @media(max-width:480px){.top .btn{height:38px;padding:0 12px;font-size:14px}.pe{padding:12px}.pe-top{grid-template-columns:86px minmax(0,1fr);gap:10px}.pe-top .ph{width:86px;height:104px}.num input{min-width:0;padding-left:18px}.vt td.sz{font-size:13px}.bt{height:36px;padding:0 10px;font-size:13px}.save .btn{padding:0 12px}}
+.xl{list-style:none;margin-top:12px;font-size:14px;display:grid;gap:2px}
+.xl li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.xl li b{font-weight:600}
+.xl li span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.xl li s{color:var(--muted)}
+.xl li.bad{color:var(--red)}
 .gate{position:fixed;inset:0;z-index:200;background:var(--ink);display:grid;place-items:center;padding:20px}
 .gate form{background:#fff;border-radius:18px 40px 18px 18px;padding:26px 22px 22px;width:min(380px,100%);display:grid;gap:14px}
 .gate img{height:40px;width:auto;justify-self:start}
@@ -165,6 +171,8 @@ body.locked{overflow:hidden}
       <select id="fBrand" aria-label="Brend"></select>
       <select id="fCat" aria-label="Turkum"></select>
       <button class="btn" id="bulkBtn" type="button">Narxlarni % o'zgartirish</button>
+      <button class="btn" id="xlsOut" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Excel shablon</button>
+      <button class="btn" id="xlsIn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Exceldan narx yuklash</button>
       <button class="btn btn-ink" id="addBtn" type="button">+ Mahsulot</button>
     </div>
     <div class="plist" id="plist"></div>
@@ -181,8 +189,6 @@ body.locked{overflow:hidden}
       <div class="field"><label for="sCompany">Kompaniya nomi</label><input id="sCompany" data-c="company"></div>
       <div class="field"><label for="sPhone">Telefon</label><input id="sPhone" data-c="phone" type="tel"></div>
       <div class="field full"><label for="sTag">Qisqa tavsif (nom ostida)</label><input id="sTag" data-c="tagline"></div>
-      <div class="field"><label for="sTg">Buyurtma qabul qiluvchi Telegram</label><input id="sTg" data-c="telegram" placeholder="@username — bo'sh bo'lsa, agent o'zi tanlaydi"></div>
-      <div class="field"><label for="sPre">Nakladnoy raqami prefiksi</label><input id="sPre" data-c="invoicePrefix" maxlength="6"></div>
     </div>
     <div class="card2" style="margin-top:14px">
       <h2>Narxlar</h2>
@@ -234,6 +240,13 @@ body.locked{overflow:hidden}
 
 <input type="file" id="file" accept="image/*" hidden>
 <input type="file" id="jsonFile" accept="application/json,.json" hidden>
+<input type="file" id="xlsFile" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+
+<dialog id="dXls"><form class="dlg" method="dialog">
+  <div class="dlg-h"><h2>Exceldan narxlar</h2><button class="x" value="cancel" aria-label="Yopish">×</button></div>
+  <div class="dlg-b"><div id="xSum" style="font-size:15px"></div><ul id="xList" class="xl"></ul></div>
+  <div class="dlg-f" style="display:flex;gap:8px;padding:12px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line)"><button class="btn" value="cancel" style="flex:1">Bekor</button><button class="btn btn-red" value="ok" id="xOk" style="flex:1.4">Qo'llash va saqlash</button></div>
+</form></dialog>
 
 <dialog id="dBulk"><form class="dlg" method="dialog">
   <div class="dlg-h"><h2>Narxlarni o'zgartirish</h2><button class="x" value="cancel" aria-label="Yopish">×</button></div>
@@ -364,7 +377,7 @@ function peHTML(p) {
   const newPhoto = p.img && pending.has(p.img);
   const rows = p.v.map((v, i) => {
     const ob = b.v[i] || {}, d = v.old > v.price && v.price > 0 ? Math.round((1 - v.price / v.old) * 100) : 0;
-    return `<tr><td class="sz">${esc(v.size)}${v.perL ? " <small>1 litr narxi</small>" : ""}<small>${esc([v.pack ? v.pack + "× karobka" : "", v.line, v.code].filter(Boolean).join(" · "))}</small></td>
+    return `<tr><td class="sz">${esc(v.size)}${v.perL ? " <small>1 litr narxi</small>" : ""}<small>${esc([v.pack ? v.pack + "× karobka" : "", v.code].filter(Boolean).join(" · "))}</small></td>
       <td><div class="num"><input type="number" inputmode="decimal" step="0.01" min="0" value="${v.price || ""}" placeholder="0" data-id="${p.id}" data-i="${i}" data-k="price" class="${ob.price !== v.price ? "ch" : ""}" aria-label="Narx"></div></td>
       <td><div class="num old"><input type="number" inputmode="decimal" step="0.01" min="0" value="${v.old || ""}" placeholder="—" data-id="${p.id}" data-i="${i}" data-k="old" class="${(ob.old || null) !== (v.old || null) ? "ch" : ""}" aria-label="Eski narx"></div></td>
       <td class="pct">${d ? "−" + d + "%" : ""}</td></tr>`;
@@ -377,7 +390,7 @@ function peHTML(p) {
         ${p.img ? `<div class="ph-act"><button type="button" data-up="${p.id}">Almashtirish</button><button type="button" data-rmimg="${p.id}" aria-label="Rasmni olib tashlash">✕</button></div>` : ""}
       </div>
       <div>
-        <div class="pe-h"><small>${esc(p.brand)} · ${CATS[p.cat]?.name || p.cat}</small><b>${esc(p.name)}</b></div>
+        <div class="pe-h"><small>${esc(p.brand)} · ${CATS[p.cat]?.name || p.cat}</small><b>${esc(p.name)}${p.line ? ` <span style="color:var(--red)">${esc(p.line)}</span>` : ""}</b></div>
         <span class="state s-${st}"><i></i>${stTxt}</span>
         <div class="badges" style="margin-top:10px">${Object.entries(BADGES).map(([k, t]) => `<button type="button" class="bt${p.badges.includes(k) ? " on" : ""}" data-b="${k}" data-id="${p.id}">${t}</button>`).join("")}</div>
       </div>
@@ -389,6 +402,7 @@ function peHTML(p) {
     </div>
     ${open ? `<div class="det">
       <div class="field full"><label>Nomi</label><input data-f="name" data-id="${p.id}" value="${esc(p.name)}"></div>
+      <div class="field"><label>Seriya (AG, GB, GO, SD…)</label><input data-f="line" data-id="${p.id}" value="${esc(p.line || "")}" maxlength="8" autocapitalize="characters"></div>
       <div class="field"><label>Brend</label><input data-f="brand" data-id="${p.id}" value="${esc(p.brand)}" list="brandList"></div>
       <div class="field"><label>Turkum</label><select data-f="cat" data-id="${p.id}">${Object.entries(CATS).map(([k, c]) => `<option value="${k}"${k === p.cat ? " selected" : ""}>${c.name}</option>`).join("")}</select></div>
       <div class="field full"><label>Standartlar / turi (vergul bilan)</label><input data-f="spec" data-id="${p.id}" value="${esc(p.spec.join(", "))}"></div>
@@ -432,6 +446,7 @@ list.addEventListener("change", e => {
   if (t.dataset.f && p) {
     const f = t.dataset.f;
     if (f === "spec" || f === "fits") p[f] = t.value.split(",").map(s => s.trim()).filter(Boolean);
+    else if (f === "line") { p.line = t.value.trim().toUpperCase(); p.v.forEach(v => v.line = p.line); }
     else p[f] = t.value.trim();
     if (f === "brand") fillSelects();
     rerender(p.id); return;
@@ -446,7 +461,7 @@ list.addEventListener("click", e => {
   else if (t.dataset.more) { ui.open.has(t.dataset.more) ? ui.open.delete(t.dataset.more) : ui.open.add(t.dataset.more); rerender(t.dataset.more); }
   else if (t.dataset.addv) {
     const p = P(t.dataset.addv), inp = $("#nv-" + p.id), size = inp.value.trim(); if (!size) { inp.focus(); return; }
-    p.v.push({code: "", size, pack: null, line: "", price: 0, old: null, perL: false, litres: null}); rerender(p.id);
+    p.v.push({code: "", size, pack: null, line: p.line || "", price: 0, old: null, perL: false, litres: null}); rerender(p.id);
   }
   else if (t.dataset.delv) { const p = P(t.dataset.delv), i = +$("#dv-" + p.id).value; if (confirm(`"${p.v[i].size}" hajmi o'chirilsinmi?`)) { p.v.splice(i, 1); rerender(p.id); } }
   else if (t.dataset.del) { const p = P(t.dataset.del); if (confirm(`"${p.brand} ${p.name}" butunlay o'chirilsinmi?`)) { dropImg(p.img); DATA.products.splice(DATA.products.indexOf(p), 1); render(); dirtyUI(); } }
@@ -543,10 +558,91 @@ $("#dAdd").addEventListener("close", () => {
   if ($("#dAdd").returnValue !== "ok") return;
   const brand = $("#aBrand").value.trim(), name = $("#aName").value.trim(); if (!brand || !name) return;
   let id = norm(brand + "-" + name).replace(/[^a-z0-9]/g, "").slice(0, 40) || "p"; if (P(id)) id += "-" + Date.now().toString(36).slice(-4);
-  DATA.products.unshift({id, brand, cat: $("#aCat").value, name, spec: [], fits: [], img: "", added: "", badges: [], hidden: false,
+  DATA.products.unshift({id, brand, cat: $("#aCat").value, name, line: "", spec: [], fits: [], img: "", added: "", badges: [], hidden: false,
     v: [{code: $("#aCode").value.trim(), size: $("#aSize").value.trim(), pack: null, line: "", price: Math.round((parseFloat($("#aPrice").value) || 0) * 100) / 100, old: null, perL: false, litres: null}]});
   ui.open.add(id); ui.f = "all"; ui.q = ""; $("#q").value = ""; fillSelects(); render(); dirtyUI();
   toast("Qo'shildi. Endi rasm qo'ying — shunda katalogda chiqadi.");
+});
+
+/* ---------- Excel: download a price template, upload it back ---------- */
+let XLSXp = null;
+const xlsx = () => XLSXp || (XLSXp = new Promise((res, rej) => {
+  const sc = document.createElement("script"); sc.src = "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js";
+  sc.onload = () => res(window.XLSX); sc.onerror = () => { XLSXp = null; rej(new Error("Excel moduli yuklanmadi. Internetni tekshiring.")); };
+  document.head.appendChild(sc);
+}));
+const keyOf = (p, i) => `${p.id}#${i}`;
+const stName = p => ({on: "Katalogda", noimg: "Rasm yo'q", hid: "Yashirilgan"})[status(p)];
+$("#xlsOut").addEventListener("click", async () => {
+  try {
+    const X = await xlsx();
+    const rows = [["Kalit (o'zgartirmang)", "Kod", "Brend", "Mahsulot", "Seriya", "Hajm", "Narx ($)", "Eski narx ($)", "Holat"]];
+    DATA.products.forEach(p => p.v.forEach((v, i) => rows.push([keyOf(p, i), v.code || "", p.brand, p.name, p.line || "", v.size + (v.perL ? " (1 litr narxi)" : ""), v.price || 0, v.old || "", stName(p)])));
+    const ws = X.utils.aoa_to_sheet(rows);
+    ws["!cols"] = [{wch: 30}, {wch: 20}, {wch: 10}, {wch: 34}, {wch: 7}, {wch: 18}, {wch: 10}, {wch: 13}, {wch: 12}];
+    ws["!autofilter"] = {ref: "A1:I" + rows.length};
+    const help = X.utils.aoa_to_sheet([["Narxlarni yangilash"], [""],
+      ["1. \"Narxlar\" varag'ida faqat \"Narx ($)\" va \"Eski narx ($)\" ustunlarini o'zgartiring."],
+      ["2. \"Eski narx\" — aksiya uchun: yangi narxdan katta bo'lsa, katalogda chizilgan eski narx va chegirma % chiqadi. Bo'sh qoldirsangiz aksiya olib tashlanadi."],
+      ["3. Narx 0 bo'lsa, katalogda \"Narxini so'rang\" yoziladi."],
+      ["4. \"Kalit\" ustunini o'zgartirmang va qatorlarni o'chirmang — shu bo'yicha mahsulot topiladi."],
+      ["5. Faylni saqlang, admin panelda \"Exceldan narx yuklash\" tugmasini bosib shu faylni tanlang."]]);
+    help["!cols"] = [{wch: 110}];
+    const wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, "Narxlar"); X.utils.book_append_sheet(wb, help, "Yo'riqnoma");
+    X.writeFile(wb, `narxlar-${today()}.xlsx`);
+    toast("Shablon yuklab olindi. Narxlarni o'zgartirib, shu yerga qaytarib yuklang.");
+  } catch (e) { toast(e.message, true); }
+});
+$("#xlsIn").addEventListener("click", () => { $("#xlsFile").value = ""; $("#xlsFile").click(); });
+let xPlan = [];
+const num = x => {
+  if (x === null || x === undefined || String(x).trim() === "") return null;
+  if (typeof x === "number") return x;
+  const n = parseFloat(String(x).replace(/[\s$]/g, "").replace(",", "."));
+  return isNaN(n) ? NaN : n;
+};
+const r2 = n => Math.round(n * 100) / 100;
+const usd = n => n == null ? "—" : "$" + n.toFixed(2);
+$("#xlsFile").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const X = await xlsx(), wb = X.read(await f.arrayBuffer());
+    const ws = wb.Sheets["Narxlar"] || wb.Sheets[wb.SheetNames[0]];
+    const rows = X.utils.sheet_to_json(ws, {header: 1, raw: true, defval: ""});
+    const hi = rows.findIndex(r => r.some(c => /narx/i.test(String(c))));
+    if (hi < 0) throw new Error("\"Narx ($)\" ustuni topilmadi. Admin paneldagi shablondan foydalaning.");
+    const H = rows[hi].map(c => String(c).toLowerCase());
+    const cK = H.findIndex(c => c.startsWith("kalit")), cC = H.findIndex(c => c.trim() === "kod"),
+      cP = H.findIndex(c => c.startsWith("narx")), cO = H.findIndex(c => c.startsWith("eski"));
+    const byKey = new Map(), byCode = new Map();
+    DATA.products.forEach(p => p.v.forEach((v, i) => { byKey.set(keyOf(p, i), [p, i]); if (v.code) byCode.set(v.code, [p, i]); }));
+    xPlan = []; const bad = []; let same = 0;
+    rows.slice(hi + 1).forEach((r, j) => {
+      if (!r.some(c => String(c).trim())) return;
+      const hit = (cK >= 0 && byKey.get(String(r[cK]).trim())) || (cC >= 0 && byCode.get(String(r[cC]).trim()));
+      const line = hi + j + 2;
+      if (!hit) { bad.push(`${line}-qator: mahsulot topilmadi`); return; }
+      const [p, i] = hit, v = p.v[i], np = cP >= 0 ? num(r[cP]) : null, no = cO >= 0 ? num(r[cO]) : undefined;
+      if (Number.isNaN(np) || (np != null && np < 0) || Number.isNaN(no) || (no != null && no < 0)) { bad.push(`${line}-qator: narx noto'g'ri (${r[cP]})`); return; }
+      const price = np == null ? v.price : r2(np), old = no === undefined ? (v.old || null) : (no && no > 0 ? r2(no) : null);
+      if (price === v.price && old === (v.old || null)) { same++; return; }
+      xPlan.push({p, i, price, old});
+    });
+    $("#xSum").innerHTML = `<b>${xPlan.length} ta narx o'zgaradi.</b> ${same} ta o'zgarishsiz.${bad.length ? ` <span style="color:var(--red)">${bad.length} ta qator o'tkazib yuborildi.</span>` : ""}`;
+    $("#xList").innerHTML = xPlan.map(({p, i, price, old}) => { const v = p.v[i];
+      return `<li><b>${esc(p.brand + " " + p.name + (p.line ? " " + p.line : ""))}, ${esc(v.size)}</b><span><s>${usd(v.price)}</s> → <b>${usd(price)}</b>${old ? ` <small>(eski ${usd(old)})</small>` : ""}</span></li>`; }).join("") +
+      bad.slice(0, 30).map(b => `<li class="bad">${esc(b)}</li>`).join("");
+    $("#xOk").disabled = !xPlan.length;
+    $("#xOk").textContent = ghReady() ? "Qo'llash va saqlash" : "Qo'llash";
+    $("#dXls").showModal();
+  } catch (err) { toast("Fayl o'qilmadi: " + err.message, true); }
+});
+$("#dXls").addEventListener("close", () => {
+  if ($("#dXls").returnValue !== "ok" || !xPlan.length) return;
+  xPlan.forEach(({p, i, price, old}) => { p.v[i].price = price; p.v[i].old = old; });
+  const n = xPlan.length; xPlan = [];
+  render(); dirtyUI();
+  if (ghReady()) save(true); else toast(`${n} ta narx o'zgartirildi. Saqlash tugmasini bosing.`);
 });
 
 /* ---------- dirty state + save ---------- */
@@ -571,10 +667,11 @@ $("#undoBtn").addEventListener("click", () => {
   if (!confirm("Saqlanmagan barcha o'zgarishlar bekor qilinsinmi?")) return;
   DATA = clone(BASE); pending.clear(); removed.clear(); fillSelects(); fillSettings(); render(); dirtyUI();
 });
-$("#saveBtn").addEventListener("click", save);
+$("#saveBtn").addEventListener("click", () => save());
 
-async function save() {
-  if (priceChanged() && DATA.config.updated !== today() && confirm(`Narxlar o'zgardi. "Narxlar yangilangan sana"ni bugungi kunga qo'yaymi?`)) { DATA.config.updated = today(); fillSettings(); }
+async function save(auto) {
+  if (auto !== true) auto = false;
+  if (priceChanged() && DATA.config.updated !== today() && (auto || confirm(`Narxlar o'zgardi. "Narxlar yangilangan sana"ni bugungi kunga qo'yaymi?`))) { DATA.config.updated = today(); fillSettings(); }
   const json = JSON.stringify(DATA, null, 1) + "\n";
   if (!ghReady()) {
     download("products.json", json);

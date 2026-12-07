@@ -31,3 +31,8 @@ Token faqat o'sha qurilma brauzerida saqlanadi. Tokenni hech kimga bermang. Tele
 - Rasm birinchi marta qo'yilganda mahsulot "Yangi" belgisi bilan chiqadi. Belgi Sozlamalardagi kunlar soni o'tgach o'zi yo'qoladi.
 - "Eski narx" kiritilsa, katalogda chizilgan eski narx, chegirma foizi va "Aksiya" belgisi chiqadi.
 - 60 L va 209 L bochkalar narxi 1 litr uchun deb hisoblanadi. Savat summasi narx × litr bo'yicha chiqadi.
+- Admin panelga `admin.html` (yoki `/admin`) orqali parol bilan kiriladi.
+- Narxlarni Excel orqali yangilash: admin → "Excel shablon" → faylda "Narx ($)" va "Eski narx ($)" ustunlarini o'zgartiring → "Exceldan narx yuklash". GitHub ulangan bo'lsa, o'zgarishlar darhol saqlanadi.
+- Katalog har ochilganda va mijoz sahifaga qaytganda narxlarni qaytadan o'qiydi. Savat saqlanib qoladi, lekin narxlar har doim yangisi bo'yicha hisoblanadi.
+- Nakladnoy doim AQSh dollarida, sana va vaqt bilan. Telegramga PNG rasm, yoki PDF fayl qilib yuboriladi.
+- Har xil seriyalar (AG, GB, GO, SD) alohida mahsulot sifatida turadi.
