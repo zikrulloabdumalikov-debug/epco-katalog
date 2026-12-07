@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/base.css?v=20261207b">
+<link rel="stylesheet" href="assets/base.css?v=20261207c">
 <style>
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 
@@ -45,29 +45,83 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 @media(max-width:419px){#litBtn span{font-size:0}#litBtn span::before{content:"1 L";font-size:14px}}
 @media(max-width:419px){#pdfBtn span{display:none}#pdfBtn{width:44px;padding:0}}
 @media(max-width:359px){.hbtns{gap:4px}.ibtn{width:40px}}
-.org-l{display:flex;flex-direction:column;align-items:flex-start;gap:3px;flex:0 1 auto;min-width:0}
+.org-l{display:flex;flex-direction:column;align-items:flex-start;gap:3px;flex:none}
 .upd-m{overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .upd-m{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.2;color:var(--muted);white-space:nowrap}
 .upd-m i{width:7px;height:7px;border-radius:50%;background:#1fa64a}
 .upd-m b{color:var(--ink)}
+@media(max-width:359px){.upd-m span{display:none}}
 @media(min-width:860px){.upd-m{display:none}}
 
-.f-row{display:flex;gap:8px;align-items:center;padding-bottom:8px;flex-wrap:wrap}
-.search{position:relative;flex:1 1 280px;min-width:0}
-.search input{width:100%;height:46px;border-radius:10px;border:1px solid #cfd3d8;background:#fff;padding:0 44px 0 42px;font-size:16px;outline:none}
-.search input:focus{border-color:var(--ink)}
-.search>svg{position:absolute;left:13px;top:50%;width:19px;height:19px;transform:translateY(-50%);color:var(--muted);pointer-events:none}
-.clr{position:absolute;right:4px;top:4px;width:38px;height:38px;border:0;border-radius:8px;background:transparent;cursor:pointer;font-size:20px;color:var(--muted)}
+.f-row{display:flex;gap:8px;align-items:center;padding-bottom:10px;flex-wrap:wrap}
+/* search: a loupe that opens into a field */
+.search{position:relative;flex:none;width:46px;height:46px;order:3;transition:width .18s ease}
+.s-btn{position:absolute;left:0;top:0;width:46px;height:46px;border:1px solid #d4d7db;border-radius:999px;background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink);z-index:1}
+.s-btn svg{width:19px;height:19px}
+.s-btn:hover{border-color:var(--ink)}
+.search input{width:100%;height:46px;border-radius:999px;border:1px solid var(--ink);background:#fff;padding:0 44px 0 46px;font-size:16px;outline:none;opacity:0;pointer-events:none}
+.search .clr{display:none}
+.search input::-webkit-search-cancel-button,.search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.search.open{flex:1 1 260px;width:auto;max-width:440px}
+.search.open input{opacity:1;pointer-events:auto}
+.search.open .s-btn{border-color:transparent;background:transparent;pointer-events:none;color:var(--muted)}
+.search.open .clr{display:block}
+.clr{position:absolute;right:4px;top:4px;width:38px;height:38px;border:0;border-radius:999px;background:transparent;cursor:pointer;font-size:22px;line-height:1;color:var(--muted)}
+.clr:hover{background:var(--soft);color:var(--ink)}
+.s-btn.dot::after{content:"";position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--red);border:2px solid #fff}
 .seg{display:flex;background:var(--soft);border-radius:10px;padding:3px;gap:2px;overflow-x:auto;scrollbar-width:none;max-width:100%}
 .seg::-webkit-scrollbar{display:none}
 .seg button{height:40px;padding:0 14px;border:0;border-radius:8px;background:transparent;font-weight:700;font-stretch:112%;font-size:14.5px;cursor:pointer;white-space:nowrap;flex:none}
 .seg button.on{background:var(--ink);color:#fff}
-@media(max-width:640px){.f-row .seg{flex:1 1 100%}.search{flex-basis:100%}.search input{height:44px}.seg button{flex:1 1 auto;height:38px;padding:0 8px;font-size:14px}}
-.sel-row{display:flex;gap:6px;padding-bottom:10px}
-.sel-row .car{flex:1 1 auto;min-width:0}
-.sel-row .car{width:100%;max-width:none;overflow:hidden;white-space:nowrap}
-@media(min-width:720px){.sel-row{display:flex}.sel-row .car{width:auto;flex:none;max-width:280px;min-width:180px}}
-@media(max-width:420px){.sel-row .car{font-size:13.5px;padding:0 22px 0 10px;background-position:right 6px center;background-size:12px}}
+@media(max-width:719px){
+  .f-row .seg{flex:1 1 0;order:1}
+  .search{order:2}
+  .f-row .sel-row{order:4;flex:1 1 100%}
+  .f-row.s-open .seg{display:none}
+  .search.open{flex:1 1 0;max-width:none}
+  .seg button{flex:1 1 auto;height:40px;padding:0 8px;font-size:14px}
+}
+.sel-row{display:flex;gap:6px;order:2;min-width:0}
+.sel-row select{display:none}
+/* own dropdowns instead of the browser's list */
+.dd{position:relative;min-width:0}
+.dd-b{height:46px;max-width:240px;display:flex;align-items:center;gap:8px;border-radius:999px;border:1px solid #d4d7db;background:#fff;padding:0 14px 0 16px;font-size:14.5px;font-weight:700;color:var(--ink);cursor:pointer;width:100%;min-width:0}
+.dd-b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 auto;text-align:left}
+.dd-b em{font-style:normal;font-weight:600;color:var(--muted);font-size:13px}
+.dd-b svg{width:14px;height:14px;flex:none;transition:transform .15s}
+.dd-b:hover{border-color:var(--ink)}
+.dd.open .dd-b svg{transform:rotate(180deg)}
+.dd.on .dd-b{background:var(--ink);border-color:var(--ink);color:#fff}
+.dd.on .dd-b em{color:#c9ccd1}
+.dd-m{position:fixed;z-index:60;min-width:230px;max-width:min(340px,calc(100vw - 20px));max-height:min(420px,60vh);overflow:auto;background:#fff;border-radius:16px;padding:6px;box-shadow:0 18px 50px rgba(17,19,24,.22),0 0 0 1px rgba(17,19,24,.06);overscroll-behavior:contain}
+.dd-m[hidden]{display:none}
+.dd-h{display:none}
+.dd-o{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;border:0;background:transparent;border-radius:10px;padding:0 12px;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;text-align:left}
+.dd-o:hover,.dd-o:focus-visible{background:var(--soft);outline:none}
+.dd-o span{flex:1 1 auto}
+.dd-o em{font-style:normal;color:var(--muted);font-weight:600;font-size:13.5px;min-width:22px;text-align:right}
+.dd-o i{width:18px;height:18px;flex:none;display:grid;place-items:center;color:var(--red)}
+.dd-o[aria-selected=true]{font-weight:800}
+.dd-o[aria-selected=true] em{color:var(--red)}
+.dd-o.first{color:var(--muted)}
+.dd-o.first[aria-selected=true]{color:var(--ink)}
+.dd-sep{height:1px;background:var(--line);margin:4px 8px}
+.dd-bg{position:fixed;inset:0;z-index:59;background:transparent}
+.dd-bg[hidden]{display:none}
+@media(min-width:720px){.dd-b{min-width:170px}}
+@media(max-width:719px){
+  .sel-row .dd{flex:1 1 0}
+  .dd-b{max-width:none;height:44px;padding:0 10px 0 12px;font-size:14px}
+  .dd-b em{display:none}
+  /* bottom sheet on phones */
+  .dd-m{left:0!important;right:0;top:auto!important;bottom:0;max-width:none;width:auto;max-height:70vh;border-radius:20px 20px 0 0;padding:8px 10px calc(14px + env(safe-area-inset-bottom));animation:ddUp .18s ease-out}
+  .dd-h{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 10px;font-weight:800;font-stretch:112%;font-size:17px}
+  .dd-h button{width:38px;height:38px;border:0;border-radius:50%;background:var(--soft);font-size:22px;line-height:1;cursor:pointer}
+  .dd-o{min-height:50px;font-size:16px}
+  .dd-bg{background:rgba(17,19,24,.45)}
+}
+@keyframes ddUp{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.dd-m{animation:none}.search{transition:none}}
 .lit-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:6px 6px 6px 12px;border-radius:10px;background:#ffe9ea;color:var(--red-2);font-size:13.5px;line-height:1.3}
 .lit-bar b{font-weight:800}
 .lit-bar button{flex:none;height:34px;padding:0 12px;border-radius:8px;border:0;background:#fff;color:var(--red-2);font-weight:700;font-size:13.5px;cursor:pointer}
@@ -308,15 +362,15 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
         <button class="ibtn" id="shareBtn" type="button" title="Katalogni ulashish" aria-label="Katalogni ulashish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 3-9.5 9.5"/><path d="M21 3 14.5 21l-3-8.5L3 9.5 21 3Z"/></svg></button>
       </div>
     </div>
-    <div class="f-row">
-      <label class="search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Qidirish: 5W-30, Dexron, Cobalt, DF581…" autocomplete="off" enterkeyhint="search" aria-label="Qidirish">
-        <button class="clr" id="qClr" type="button" aria-label="Tozalash" hidden>×</button>
-      </label>
+    <div class="f-row" id="fRow">
       <div class="seg" id="brands" role="tablist" aria-label="Brend"></div>
+      <div class="search" id="search">
+        <button class="s-btn" id="qBtn" type="button" aria-label="Qidirish" title="Qidirish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+        <input id="q" type="search" placeholder="5W-30, Dexron, Cobalt, DF581…" autocomplete="off" enterkeyhint="search" aria-label="Qidirish" tabindex="-1">
+        <button class="clr" id="qClr" type="button" aria-label="Qidiruvni yopish">×</button>
+      </div>
+      <div class="sel-row"><select class="car" id="cat" aria-label="Turkum"></select><select class="car" id="visc" aria-label="Qovushqoqlik"></select><select class="car" id="car" aria-label="Mashina"></select></div>
     </div>
-    <div class="sel-row"><select class="car" id="cat" aria-label="Turkum bo'yicha"></select><select class="car" id="visc" aria-label="Qovushqoqlik bo'yicha"></select><select class="car" id="car" aria-label="Mashina bo'yicha"></select></div>
     <div class="lit-bar" id="litBar" hidden><span>Narxlar <b>1 litr</b> hisobida. Buyurtma qadoq bo'yicha.</span><button type="button" id="litOff">Qadoq narxi</button></div>
   </div>
 </header>
@@ -382,7 +436,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 
 
 
-<script src="assets/common.js?v=20261207b"></script>
+<script src="assets/common.js?v=20261207c"></script>
 <script>
 (() => {
 const $ = s => document.querySelector(s);
@@ -485,7 +539,8 @@ function applyCfg() {
   $("#pCompany").innerHTML = CFG.logo ? `<img src="${esc(CFG.logo)}" alt="${esc(name)}" style="height:30px">` : esc(name);
   const d = fmtDate(CFG.updated);
   $("#upd").innerHTML = `<i></i>Narxlar <b>${d}</b> holatiga`;
-  $("#updM").innerHTML = `<i></i>Narxlar: <b>${d}</b>`;
+  const dm = (CFG.updated || "").split("-").reverse().join(".");
+  $("#updM").innerHTML = dm ? `<i></i><span>Narxlar:</span> <b>${dm}</b>` : "";
   $("#pDate").textContent = "Narxlar " + d + " holatiga" + (CFG.phone ? " · " + CFG.phone : "");
   $("#foot").innerHTML = `<div>Narxlar <b>${d}</b> holatiga, ${st.cur === "UZS" ? "so'mda (kurs: 1$ = " + nb(String(CFG.rate)) + " so'm)" : "AQSh dollarida"}.</div>` +
     `<div>Bochka (60 L, 209 L) narxi 1 litr uchun ko'rsatilgan.</div>` +
@@ -607,12 +662,72 @@ $("#cat").addEventListener("change", e => { st.cat = e.target.value; render(); w
 $("#car").addEventListener("change", e => { st.car = e.target.value; e.target.classList.toggle("on", !!st.car); render(); });
 $("#visc").addEventListener("change", e => { st.visc = e.target.value; e.target.classList.toggle("on", !!st.visc); render(); });
 let qt;
-$("#q").addEventListener("input", e => { clearTimeout(qt); $("#qClr").hidden = !e.target.value; qt = setTimeout(() => { st.q = norm(e.target.value); render(); }, 120); });
-$("#qClr").addEventListener("click", () => { $("#q").value = ""; $("#qClr").hidden = true; st.q = ""; render(); $("#q").focus(); });
+const sOpen = on => {
+  $("#search").classList.toggle("open", on); $("#fRow").classList.toggle("s-open", on);
+  $("#q").tabIndex = on ? 0 : -1; $("#qBtn").classList.toggle("dot", !on && !!st.q);
+};
+$("#qBtn").addEventListener("click", () => { sOpen(true); $("#q").focus(); });
+$("#q").addEventListener("input", e => { clearTimeout(qt); qt = setTimeout(() => { st.q = norm(e.target.value); render(); }, 120); });
+$("#q").addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropagation(); $("#qClr").click(); } if (e.key === "Enter") e.target.blur(); });
+$("#q").addEventListener("blur", () => setTimeout(() => { if (!$("#q").value && document.activeElement !== $("#q")) sOpen(false); }, 150));
+$("#qClr").addEventListener("click", () => { $("#q").value = ""; st.q = ""; render(); sOpen(false); $("#qBtn").focus(); });
+
+/* ---------- dropdowns: our own list, the <select> stays as the source of truth ---------- */
+const DD_TITLE = {cat: "Turkum", visc: "Qovushqoqlik", car: "Mashina"};
+const ddBg = document.createElement("div"); ddBg.className = "dd-bg"; ddBg.hidden = true; document.body.appendChild(ddBg);
+let ddOpen = null;
+const CHK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
+const splitN = t => { const m = t.match(/^(.*?)\s*\((\d+)\)$/); return m ? [m[1], m[2]] : [t, ""]; };
+function ddClose() { if (!ddOpen) return; ddOpen.w.classList.remove("open"); ddOpen.m.hidden = true; ddOpen.b.setAttribute("aria-expanded", "false"); ddBg.hidden = true; const b = ddOpen.b; ddOpen = null; return b; }
+ddBg.addEventListener("click", ddClose);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && ddOpen) { e.stopPropagation(); ddClose()?.focus(); } }, true);
+window.addEventListener("resize", ddClose);
+window.addEventListener("scroll", () => { if (ddOpen && innerWidth >= 720) ddClose(); }, {passive: true});
+document.querySelectorAll(".sel-row select").forEach(sel => {
+  const w = document.createElement("div"); w.className = "dd";
+  w.innerHTML = `<button type="button" class="dd-b" aria-haspopup="listbox" aria-expanded="false"><span></span><em></em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>`;
+  const m = document.createElement("div"); m.className = "dd-m"; m.hidden = true; m.setAttribute("role", "listbox"); m.setAttribute("aria-label", DD_TITLE[sel.id] || "");
+  document.body.appendChild(m);
+  sel.before(w); w.appendChild(sel);
+  const b = w.querySelector(".dd-b");
+  const sync = () => {
+    const o = sel.options[sel.selectedIndex]; const [n, c] = splitN(o ? o.text : "");
+    b.querySelector("span").textContent = n; b.querySelector("em").textContent = c;
+    b.setAttribute("aria-label", sel.selectedIndex > 0 ? (DD_TITLE[sel.id] || "") + ": " + n : n);
+    w.classList.toggle("on", sel.selectedIndex > 0); w.hidden = sel.hidden;
+  };
+  new MutationObserver(sync).observe(sel, {childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"]});
+  sel.addEventListener("change", sync); sync();
+  b.addEventListener("click", () => {
+    if (ddOpen && ddOpen.w === w) return ddClose();
+    ddClose();
+    m.innerHTML = `<div class="dd-h">${esc(DD_TITLE[sel.id] || "")}<button type="button" aria-label="Yopish">×</button></div>` + [...sel.options].map((o, i) => {
+      const [n, c] = splitN(o.text), on = i === sel.selectedIndex;
+      return `${i === 1 ? '<div class="dd-sep"></div>' : ""}<button type="button" role="option" class="dd-o${i ? "" : " first"}" data-v="${esc(o.value)}" aria-selected="${on}"><i>${on ? CHK : ""}</i><span>${i ? esc(n) : "Hammasi"}</span><em>${esc(c)}</em></button>`;
+    }).join("");
+    const r = b.getBoundingClientRect(), mw = Math.max(r.width, 230);
+    m.style.left = Math.max(10, Math.min(r.left, innerWidth - mw - 10)) + "px"; m.style.top = (r.bottom + 6) + "px"; m.style.minWidth = mw + "px";
+    m.hidden = false; ddBg.hidden = false; w.classList.add("open"); b.setAttribute("aria-expanded", "true");
+    ddOpen = {w, m, b};
+    (m.querySelector('[aria-selected="true"]') || m.querySelector(".dd-o")).focus({preventScroll: true});
+    m.querySelector('[aria-selected="true"]')?.scrollIntoView({block: "nearest"});
+  });
+  m.addEventListener("click", e => {
+    if (e.target.closest(".dd-h button")) return ddClose()?.focus();
+    const o = e.target.closest(".dd-o"); if (!o) return;
+    ddClose(); b.focus({preventScroll: true});
+    if (sel.value !== o.dataset.v) { sel.value = o.dataset.v; sel.dispatchEvent(new Event("change", {bubbles: true})); }
+  });
+  m.addEventListener("keydown", e => {
+    const os = [...m.querySelectorAll(".dd-o")], i = os.indexOf(document.activeElement);
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); os[Math.max(0, Math.min(os.length - 1, i + (e.key === "ArrowDown" ? 1 : -1)))]?.focus(); }
+    if (e.key === "Tab") ddClose();
+  });
+});
 $("#count").addEventListener("click", e => { if (e.target.id === "reset2") resetAll(); });
-function resetAll() { st.brand = "all"; st.cat = "all"; st.car = ""; st.visc = ""; st.q = ""; $("#q").value = ""; $("#car").value = ""; $("#visc").value = ""; $("#car").classList.remove("on"); $("#visc").classList.remove("on"); $("#qClr").hidden = true; brandUI(); render(); }
+function resetAll() { st.brand = "all"; st.cat = "all"; st.car = ""; st.visc = ""; st.q = ""; $("#q").value = ""; $("#car").value = ""; $("#visc").value = ""; $("#car").classList.remove("on"); $("#visc").classList.remove("on"); sOpen(false); brandUI(); render(); }
 $("#list").addEventListener("click", e => {
-  if (e.target.id === "reset") { st.brand = "all"; st.cat = "all"; st.car = ""; st.visc = ""; st.q = ""; $("#q").value = ""; $("#car").value = ""; $("#visc").value = ""; $("#car").classList.remove("on"); $("#visc").classList.remove("on"); $("#qClr").hidden = true; brandUI(); render(); }
+  if (e.target.id === "reset") resetAll();
 });
 $("#curBtn").addEventListener("click", () => {
   st.cur = st.cur === "USD" ? "UZS" : "USD";
