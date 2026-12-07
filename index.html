@@ -17,15 +17,16 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .hdr{position:fixed;top:0;left:0;right:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);will-change:transform;padding-top:env(safe-area-inset-top)}
 .hdr.snap{transition:transform .22s cubic-bezier(.2,.7,.3,1)}
 .hdr.shadow{box-shadow:0 6px 18px -12px rgba(17,19,24,.35)}
-.h1row{display:flex;align-items:center;gap:12px;padding:10px 0 8px}
+.h1row{display:flex;align-items:center;gap:10px;padding:10px 0 8px}
 .org{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
 .mark{width:40px;height:40px;border-radius:10px 16px 10px 10px;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-stretch:125%;font-size:20px;flex:none;overflow:hidden}
 .mark img{width:100%;height:100%;object-fit:contain;background:#fff}
-.mark.logo{width:auto;height:36px;max-width:140px;background:none;border-radius:0}
-.mark.logo img{width:auto;max-width:100%;background:none}
+.logo-w{flex:none;display:flex;align-items:center;height:34px}
+.logo-w img{display:block;height:100%;width:auto;max-width:none}
+@media(min-width:720px){.logo-w{height:40px}}
 .org.has-logo .org-t b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.org.has-logo .org-t{border-left:1px solid var(--line);padding-left:10px}
-@media(max-width:400px){.org.has-logo .org-t{display:none}}
+.org.has-logo .org-t{border-left:1px solid var(--line);padding-left:12px}
+@media(max-width:719px){.org.has-logo .org-t{display:none}}
 .org-t{min-width:0}
 .org-t b{display:block;font-weight:800;font-stretch:125%;font-size:18px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .org-t span{display:block;color:var(--muted);font-size:13px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -38,6 +39,10 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .ibtn:hover{border-color:var(--ink)}
 .ibtn svg{width:20px;height:20px}
 .cur{width:auto;min-width:44px;padding:0 10px;font-weight:800;font-stretch:115%;font-size:15px;white-space:nowrap}
+.lit{width:auto;padding:0 10px;gap:5px;display:flex;align-items:center;font-weight:800;font-stretch:112%;font-size:14.5px;white-space:nowrap}
+.lit svg{width:17px;height:17px}
+.lit[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+@media(max-width:359px){.lit span{display:none}.hbtns{gap:4px}.ibtn{width:42px}}
 .upd-m{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);padding:0 0 8px}
 .upd-m i{width:7px;height:7px;border-radius:50%;background:#1fa64a}
 .upd-m b{color:var(--ink)}
@@ -67,15 +72,18 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .chip.sp{border-style:dashed}
 .chip.sp.on{border-style:solid}
 
+@media(max-width:419px){.wrap{padding:0 10px}}
+@media(max-width:1039px){.card{border-radius:12px 30px 12px 12px}}
 /* ---------- catalog ---------- */
 .count{color:var(--muted);font-size:14px;padding-top:18px}
 .count b{color:var(--ink)}
 .group{padding-top:22px}
 .group h2{display:flex;align-items:baseline;gap:10px;font-weight:800;font-stretch:125%;font-size:22px;line-height:1.15;margin-bottom:12px}
 .group h2 span{font-stretch:100%;font-weight:500;font-size:14px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-@media(max-width:360px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border-radius:12px 48px 12px 12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(17,19,24,.06)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+@media(min-width:1040px){.grid{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}}
+.card{background:var(--card);border-radius:12px 48px 12px 12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(17,19,24,.06);container-type:inline-size}
 .c-head{padding:14px 18px 0}
 .c-top{display:flex;align-items:center;gap:6px;min-height:22px;flex-wrap:wrap;padding-right:30px}
 .c-brand{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.06em;margin-right:4px}
@@ -94,6 +102,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .c-specs li::before{content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--red)}
 .c-specs ul.fits{display:flex;flex-wrap:wrap;gap:5px;font-stretch:100%}
 .c-specs ul.fits li{padding:2px 8px;background:var(--soft);border-radius:5px;font-weight:600}
+.c-specs ul.fits li.mo{display:none;background:none;color:var(--muted);padding:2px 2px}
 .c-specs ul.fits li::before{display:none}
 .c-specs mark{background:#ffe3e4;color:var(--red-2)}
 .zoom{position:relative;width:124px;height:150px;border:0;background:transparent;padding:0;cursor:zoom-in;justify-self:end;border-radius:10px}
@@ -114,6 +123,41 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .pv-p b small{font-size:13px;font-stretch:100%;font-weight:600;margin-left:2px}
 .pv-p .ask{font-size:15px;font-stretch:110%}
 .pv-p .ln{display:block;font-size:11.5px;color:#ffd0d1;margin-top:2px;white-space:nowrap}
+.pv-p b .cu{font-size:.62em;font-stretch:100%;font-weight:700;margin-left:3px}
+.best{display:inline-block;margin-top:3px;background:#fff;color:#13803a;font-style:normal;font-weight:800;font-size:11px;line-height:1;padding:3px 6px;border-radius:4px;white-space:nowrap}
+.lmode .pv-p b{letter-spacing:-.01em}
+/* ---------- compact card: two per row on phones, three on tablets ---------- */
+@container (max-width:329px){
+  .c-head{padding:11px 12px 0}
+  .c-top{padding-right:0;min-height:20px;gap:4px}
+  .c-brand{font-size:11px}
+  .bdg{height:19px;padding:0 6px;font-size:10.5px}
+  .card h3{font-size:15px;padding-right:0;margin-top:3px}
+  .c-mid{grid-template-columns:1fr;padding:4px 12px 10px;gap:6px;align-content:start}
+  .zoom{order:-1;width:100%;height:132px;justify-self:stretch}
+  .zoom .zi{width:28px;height:28px}
+  .c-specs small{font-size:11px;margin:2px 0 3px}
+  .c-specs ul{font-size:12.5px;line-height:1.35}
+  .c-specs ul.fits{gap:4px}
+  .c-specs ul.fits li{font-size:11.5px;padding:1px 6px}
+  .c-specs ul.fits li:not(.mo):nth-child(n+5){display:none}
+  .c-specs ul.fits li.mo{display:block}
+  .c-price{padding:0 9px 0 12px}
+  .pv{flex-wrap:wrap;gap:6px 8px;min-height:0;margin:0 -9px 0 -12px;padding:9px 9px 9px 12px}
+  .pv-vol{min-width:0;flex:none;max-width:100%}
+  .pv-p{flex:1 1 auto}
+  .pv-vol b{font-size:14px}
+  .pv-vol small{font-size:10.5px}
+  .pv-p{text-align:right}
+  .pv-p s{font-size:11.5px;margin-right:4px}
+  .pv-p em{font-size:10.5px}
+  .pv-p b{font-size:clamp(15px,10.4cqi,20px)}
+  .pv-p .ln{white-space:normal;font-size:10.5px;line-height:1.2}
+  .pv-p .ask{font-size:13px}
+  .pv .step{flex:1 1 100%;height:40px}
+  .pv .step button{flex:1;width:auto}
+  .pv .step input{flex:1.2;width:0}
+}
 .step{display:flex;align-items:center;background:#fff;border-radius:9px;height:42px;overflow:hidden;color:var(--ink);flex:none}
 .step button{width:40px;height:100%;border:0;background:transparent;font-size:22px;line-height:1;cursor:pointer;color:var(--ink);touch-action:manipulation}
 .step button:active{background:var(--soft)}
@@ -244,6 +288,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
       <div class="upd" id="upd"></div>
       <div class="hbtns">
         <button class="ibtn cur" id="curBtn" type="button" title="Valyutani almashtirish: $ / so'm" hidden></button>
+        <button class="ibtn lit" id="litBtn" type="button" aria-pressed="false" title="Har bir qadoqning 1 litr narxini ko'rsatish" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v3.5L6.5 11v8.5A1.5 1.5 0 0 0 8 21h8a1.5 1.5 0 0 0 1.5-1.5V11L14 6.5V3"/><path d="M6.5 14h11"/></svg><span>1 L</span></button>
         <button class="ibtn" id="pdfBtn" type="button" title="PDF saqlash yoki chop etish" aria-label="PDF saqlash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></button>
         <button class="ibtn" id="shareBtn" type="button" title="Katalogni ulashish" aria-label="Katalogni ulashish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 3-9.5 9.5"/><path d="M21 3 14.5 21l-3-8.5L3 9.5 21 3Z"/></svg></button>
       </div>
@@ -327,10 +372,10 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 const $ = s => document.querySelector(s);
 const {esc, norm, CATS, BADGES, fmtDate, isNew, discount} = window.KAT;
 let CFG = {}, ALL = [], VIS = [];
-const st = {brand: "all", cat: "all", car: "", q: "", cur: "USD"};
+const st = {brand: "all", cat: "all", car: "", q: "", cur: "USD", lit: false};
 let cart = {};
 try { cart = JSON.parse(localStorage.getItem("kat-cart") || "{}"); } catch (e) {}
-try { st.cur = localStorage.getItem("kat-cur") || "USD"; } catch (e) {}
+try { st.cur = localStorage.getItem("kat-cur") || "USD"; st.lit = localStorage.getItem("kat-lit") === "1"; } catch (e) {}
 const saveCart = () => { try { localStorage.setItem("kat-cart", JSON.stringify(cart)); } catch (e) {} };
 
 /* ---------- money ---------- */
@@ -340,8 +385,29 @@ function money(usd, cur = st.cur) {
   const [i, d] = usd.toFixed(2).split(".");
   return "$" + nb(i) + "." + d;
 }
+// price as HTML with a smaller currency suffix, so long so'm figures fit narrow cards
+function moneyH(usd) {
+  const t = money(usd);
+  return t.endsWith(" so'm") ? t.slice(0, -5) + `<span class="cu">so'm</span>` : t;
+}
 // line value: drum/bulk prices are per litre
 const unit = v => v.perL ? v.price * (v.litres || 1) : v.price;
+// how many litres (or kg) one pack holds; null for pieces such as filters
+function amount(v) {
+  if (v.perL) return {n: 1, u: "L"};
+  const m = /^([\d.,]+)\s*(l|kg)\b/i.exec(v.size || "");
+  if (!m) return null;
+  const n = parseFloat(m[1].replace(",", "."));
+  return n > 0 ? {n, u: m[2].toLowerCase() === "kg" ? "kg" : "L"} : null;
+}
+const perUnit = (v, val = v.price) => { const a = amount(v); return a ? val / a.n : 0; };
+// index of the variant with the lowest price per litre (needs two or more comparable packs)
+function bestIdx(p) {
+  const c = p.v.map((v, i) => ({i, a: amount(v), u: v.price > 0 ? perUnit(v) : 0})).filter(x => x.a && x.u > 0);
+  if (c.length < 2 || new Set(c.map(x => x.a.u)).size > 1) return -1;
+  const min = Math.min(...c.map(x => x.u)), max = Math.max(...c.map(x => x.u));
+  return max - min > 0.005 ? c.find(x => x.u === min).i : -1;
+}
 
 /* ---------- load ---------- */
 fetch("products.json", {cache: "no-store"}).then(r => r.json()).then(init).catch(() => {
@@ -363,7 +429,7 @@ function applyCfg() {
   $("#company").textContent = name; $("#pCompany").textContent = name;
   $("#tagline").textContent = CFG.tagline || "";
   $("#mark").innerHTML = CFG.logo ? `<img src="${esc(CFG.logo)}" alt="${esc(name)}">` : esc(name.trim()[0] || "K");
-  $("#mark").classList.toggle("logo", !!CFG.logo); $("#mark").parentElement.classList.toggle("has-logo", !!CFG.logo);
+  $("#mark").className = CFG.logo ? "logo-w" : "mark"; $("#mark").parentElement.classList.toggle("has-logo", !!CFG.logo);
   $("#pCompany").innerHTML = CFG.logo ? `<img src="${esc(CFG.logo)}" alt="${esc(name)}" style="height:30px">` : esc(name);
   const d = fmtDate(CFG.updated);
   $("#upd").innerHTML = `<i></i>Narxlar <b>${d}</b> holatiga`;
@@ -371,10 +437,15 @@ function applyCfg() {
   $("#pDate").textContent = "Narxlar " + d + " holatiga" + (CFG.phone ? " · " + CFG.phone : "");
   $("#foot").innerHTML = `<div>Narxlar <b>${d}</b> holatiga, ${st.cur === "UZS" ? "so'mda (kurs: 1$ = " + nb(String(CFG.rate)) + " so'm)" : "AQSh dollarida"}.</div>` +
     `<div>Bochka (60 L, 209 L) narxi 1 litr uchun ko'rsatilgan.</div>` +
+    `<div>«1 L» tugmasi har bir qadoqda 1 litr necha pul tushishini ko'rsatadi. Buyurtma qadoq bo'yicha hisoblanadi.</div>` +
     (CFG.phone ? `<div>Buyurtma va savollar: <b><a href="tel:${esc(CFG.phone.replace(/[^\d+]/g, ""))}">${esc(CFG.phone)}</a></b></div>` : "");
   const cb = $("#curBtn");
   cb.hidden = !(CFG.rate > 0);
   cb.textContent = st.cur === "USD" ? "$" : "so'm";
+  const lb = $("#litBtn");
+  lb.hidden = !ALL.some(p => p.v.some(v => amount(v) && !v.perL));
+  lb.setAttribute("aria-pressed", st.lit);
+  document.body.classList.toggle("lmode", st.lit);
 }
 
 function brandUI() {
@@ -426,16 +497,19 @@ function badgesHTML(p) {
   if (!out.includes("sale") && p.v.some(v => discount(v))) out.push("sale");
   return out.map(b => BADGES[b] ? `<span class="bdg b-${b}">${BADGES[b]}</span>` : "").join("");
 }
-function rowHTML(p, v, i) {
-  const k = p.id + "|" + i, q = cart[k] || 0, d = discount(v);
+function rowHTML(p, v, i, best) {
+  const k = p.id + "|" + i, q = cart[k] || 0, d = discount(v), a = amount(v);
   const sub = [v.pack ? `${v.pack}× karobka` : "", v.line].filter(Boolean).join(" · ");
   let price;
   if (!(v.price > 0)) price = `<b class="ask">Narxini so'rang</b>`;
+  else if (st.lit && a && !v.perL) price = (d ? `<s>${money(perUnit(v, v.old))}</s><em>−${d}%</em>` : "") +
+    `<b>${moneyH(perUnit(v))}<small>/${a.u}</small></b>` +
+    `<span class="ln">qadoq: ${money(v.price)}</span>`;
   else price = (d ? `<s>${money(v.old)}</s><em>−${d}%</em>` : "") +
-    `<b>${money(v.price)}${v.perL ? "<small>/L</small>" : ""}</b>` +
+    `<b>${moneyH(v.price)}${v.perL ? "<small>/L</small>" : ""}</b>` +
     (v.perL ? `<span class="ln">bochka ≈ ${money(unit(v))}</span>` : "");
   const step = v.price > 0 ? `<div class="step"><button type="button" data-k="${k}" data-d="-1" aria-label="Kamaytirish">−</button><input type="number" inputmode="numeric" min="0" value="${q || ""}" placeholder="0" data-k="${k}" aria-label="Soni"><button type="button" data-k="${k}" data-d="1" aria-label="Ko'paytirish">+</button></div>` : "";
-  return `<div class="pv${q ? " sel" : ""}"><div class="pv-vol"><b>${esc(v.size)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</div><div class="pv-p">${price}</div>${step}</div>`;
+  return `<div class="pv${q ? " sel" : ""}"><div class="pv-vol"><b>${esc(v.size)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}${st.lit && best === i ? `<i class="best">Arzonroq</i>` : ""}</div><div class="pv-p">${price}</div>${step}</div>`;
 }
 function cardHTML(p) {
   const fits = p.fits.length;
@@ -443,10 +517,10 @@ function cardHTML(p) {
     <div class="c-head"><div class="c-top"><span class="c-brand">${esc(p.brand)}</span>${badgesHTML(p)}</div><h3>${hi(p.name)}</h3></div>
     <div class="c-mid">
       <div class="c-specs">${p.spec.length ? `<small>${p.cat === "filter" ? "Turi" : "Standartlar"}</small><ul>${p.spec.map(s => `<li>${hi(s)}</li>`).join("")}</ul>` : ""}
-      ${fits ? `<small>Mos mashinalar</small><ul class="fits">${p.fits.map(f => `<li>${hi(f)}</li>`).join("")}</ul>` : ""}</div>
+      ${fits ? `<small>Mos mashinalar</small><ul class="fits">${p.fits.map(f => `<li>${hi(f)}</li>`).join("")}${fits > 4 ? `<li class="mo">+${fits - 4}</li>` : ""}</ul>` : ""}</div>
       <button class="zoom" type="button" data-z="${p.id}" aria-label="${esc(p.name)} rasmini kattalashtirish"><img src="${esc(p.img)}" alt="${esc(p.brand + " " + p.name)}" loading="lazy" decoding="async"><span class="zi">${ICON_Z}</span></button>
     </div>
-    <div class="c-price">${p.v.map((v, i) => rowHTML(p, v, i)).join("")}</div>
+    <div class="c-price">${(b => p.v.map((v, i) => rowHTML(p, v, i, b)).join(""))(bestIdx(p))}</div>
   </article>`;
 }
 function render() {
@@ -480,6 +554,13 @@ $("#curBtn").addEventListener("click", () => {
   st.cur = st.cur === "USD" ? "UZS" : "USD";
   try { localStorage.setItem("kat-cur", st.cur); } catch (e) {}
   applyCfg(); render(); updateBar();
+});
+
+$("#litBtn").addEventListener("click", () => {
+  st.lit = !st.lit;
+  try { localStorage.setItem("kat-lit", st.lit ? "1" : "0"); } catch (e) {}
+  applyCfg(); render();
+  toast(st.lit ? "Endi har bir qadoqning 1 litr narxi ko'rinadi" : "Qadoq narxlari ko'rsatildi");
 });
 
 /* ---------- cart ---------- */
@@ -559,7 +640,7 @@ function renderInv() {
   const dd = String(today.getDate()).padStart(2, "0") + "." + String(today.getMonth() + 1).padStart(2, "0") + "." + today.getFullYear();
   $("#paper").innerHTML = `
   <div class="p-head">
-    <div class="p-org">${CFG.logo ? `<div class="mark logo"><img src="${esc(CFG.logo)}" alt="${esc(CFG.company || "")}"></div><div><span>${esc(CFG.phone || "")}</span></div>` : `<div class="mark">${esc((CFG.company || "K")[0])}</div><div><b>${esc(CFG.company || "")}</b><span>${esc(CFG.phone || "")}</span></div>`}</div>
+    <div class="p-org">${CFG.logo ? `<div class="logo-w"><img src="${esc(CFG.logo)}" alt="${esc(CFG.company || "")}"></div><div><span>${esc(CFG.phone || "")}</span></div>` : `<div class="mark">${esc((CFG.company || "K")[0])}</div><div><b>${esc(CFG.company || "")}</b><span>${esc(CFG.phone || "")}</span></div>`}</div>
     <div class="p-no"><h1>Nakladnoy</h1><div>№ ${esc(invNo)}</div><div>${dd}</div></div>
   </div>
   <div class="p-meta">

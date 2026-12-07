@@ -102,12 +102,53 @@ body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 .empty{background:#fff;border-radius:12px;padding:30px;text-align:center;color:var(--muted)}
 .prog{height:6px;background:var(--soft);border-radius:6px;overflow:hidden;margin-top:12px}
 .prog i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+.pe,.pe>*{min-width:0}
+.pe-top{grid-template-columns:104px minmax(0,1fr)}
+@media(max-width:480px){.top .btn{height:38px;padding:0 12px;font-size:14px}.pe{padding:12px}.pe-top{grid-template-columns:86px minmax(0,1fr);gap:10px}.pe-top .ph{width:86px;height:104px}.num input{min-width:0;padding-left:18px}.vt td.sz{font-size:13px}.bt{height:36px;padding:0 10px;font-size:13px}.save .btn{padding:0 12px}}
+.gate{position:fixed;inset:0;z-index:200;background:var(--ink);display:grid;place-items:center;padding:20px}
+.gate form{background:#fff;border-radius:18px 40px 18px 18px;padding:26px 22px 22px;width:min(380px,100%);display:grid;gap:14px}
+.gate img{height:40px;width:auto;justify-self:start}
+.gate h2{font-weight:800;font-stretch:125%;font-size:22px;line-height:1.15}
+.gate p{color:var(--muted);font-size:14px;margin-top:-8px}
+.gate .btn{height:50px;font-size:16px}
+.gate .err{color:var(--red);font-weight:700;font-size:14px;min-height:20px;margin-top:-6px}
+.gate.shake form{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+body.locked{overflow:hidden}
+.out{background:transparent!important}
 </style>
 </head>
-<body>
+<body class="locked">
+<div class="gate" id="gate">
+  <form id="gateF" autocomplete="on">
+    <img src="img/logo.png" alt="EPCO" width="881" height="314">
+    <h2>Admin panelga kirish</h2>
+    <p>Narxlar va rasmlarni boshqarish uchun parolni kiriting.</p>
+    <div class="field"><label for="gateP">Parol</label><input id="gateP" type="password" autocomplete="current-password" required autofocus></div>
+    <div class="err" id="gateE" role="alert"></div>
+    <button class="btn btn-red" type="submit">Kirish</button>
+  </form>
+</div>
+<script>
+(() => {
+  // client-side gate: hides the panel UI; saving still needs the GitHub token
+  const H = "ddfa6233a4113b43f0132feabf3d3d376f7e375a6a47947926ae454324469901", K = "kat-auth";
+  const g = document.getElementById("gate");
+  const open = () => { g.remove(); document.body.classList.remove("locked"); };
+  try { if (localStorage.getItem(K) === H) return open(); } catch (e) {}
+  const sha = async t => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, "0")).join("");
+  document.getElementById("gateF").addEventListener("submit", async e => {
+    e.preventDefault();
+    const inp = document.getElementById("gateP");
+    if (await sha("kat-salt:" + inp.value) === H) { try { localStorage.setItem(K, H); } catch (e) {} open(); }
+    else { document.getElementById("gateE").textContent = "Parol noto'g'ri"; g.classList.remove("shake"); void g.offsetWidth; g.classList.add("shake"); inp.select(); }
+  });
+})();
+</script>
 <header class="top"><div class="wrap">
   <h1>Admin panel<small id="srcInfo">yuklanmoqda…</small></h1>
   <a class="btn" href="./" target="_blank" rel="noopener">Katalogni ochish</a>
+  <button class="btn out" id="logout" type="button" title="Admin paneldan chiqish">Chiqish</button>
 </div></header>
 <nav class="tabs"><div class="wrap">
   <button class="tab on" data-t="prod">Mahsulotlar <span id="tCount">0</span></button>
@@ -228,6 +269,7 @@ body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 
 <div class="toast" id="toast" role="status"></div>
 
+<script>document.getElementById("logout").addEventListener("click", () => { try { localStorage.removeItem("kat-auth"); } catch (e) {} location.reload(); });</script>
 <script src="assets/common.js"></script>
 <script>
 (() => {
