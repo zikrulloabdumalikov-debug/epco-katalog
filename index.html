@@ -4,12 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>Narxlar katalogi</title>
-<meta name="description" content="Motor moylari, transmissiya moylari, filtrlar va antifrizlar narxlari.">
+<title>EPCO — narxlar katalogi</title>
+<meta name="description" content="EPCO: motor moylari, transmissiya moylari, filtrlar va antifrizlar narxlari. Buyurtma: +998 90 556 90 60">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="img/icon-512.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EPCO">
+<meta property="og:title" content="EPCO — narxlar katalogi">
+<meta property="og:description" content="Motor moylari, filtrlar va antifrizlar narxlari. Buyurtma: +998 90 556 90 60">
+<meta property="og:url" content="https://zikrulloabdumalikov-debug.github.io/epco-katalog/">
+<meta property="og:image" content="https://zikrulloabdumalikov-debug.github.io/epco-katalog/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="uz_UZ">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/base.css?v=20261207c">
+<link rel="stylesheet" href="assets/base.css?v=20261207d">
 <style>
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 
@@ -35,6 +48,14 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .upd b{color:var(--ink);font-weight:700}
 @media(min-width:860px){.upd{display:flex}}
 .hbtns{display:flex;gap:6px;flex:none}
+.ibtn.call{color:#13803a;text-decoration:none}
+.ibtn.call svg{width:19px;height:19px}
+.ibtn.call span{display:none}
+@media(min-width:1180px){.ibtn.call{width:auto;padding:0 14px;gap:8px;display:flex;align-items:center;font-weight:700;font-size:14.5px;color:var(--ink)}.ibtn.call svg{color:#13803a}.ibtn.call span{display:inline}}
+@media(max-width:519px){.ibtn.call{display:none!important}}
+.call-c{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;background:#e6f6eb;color:#13803a;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.call-c svg{width:16px;height:16px}
+.call-c[hidden],.ibtn[hidden]{display:none!important}
 .ibtn{width:44px;height:44px;border-radius:10px;border:1px solid #cfd3d8;background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink);flex:none}
 .ibtn:hover{border-color:var(--ink)}
 .ibtn svg{width:20px;height:20px}
@@ -138,6 +159,8 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .chip.sp{border-style:dashed}
 .chip.sp.on{border-style:solid}
 .err-f input{border-color:var(--red)!important;background:#fff6f6}
+.c-new{float:right;border:0;background:transparent;color:var(--red);font-weight:700;font-size:13px;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:2px}
+.c-new[hidden]{display:none}
 .f-err{color:var(--red);font-weight:700;font-size:13.5px;margin-top:8px;min-height:1px}
 
 @media(max-width:419px){.wrap{padding:0 10px}}
@@ -356,6 +379,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
       </div>
       <div class="upd" id="upd"></div>
       <div class="hbtns">
+        <a class="ibtn call" id="callBtn" hidden title="Qo'ng'iroq qilish" aria-label="Qo'ng'iroq qilish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg><span></span></a>
         <button class="ibtn cur" id="curBtn" type="button" title="Valyutani almashtirish: $ / so'm" hidden></button>
         <button class="ibtn lit" id="litBtn" type="button" aria-pressed="false" title="Har bir qadoqning 1 litr narxini ko'rsatish" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v3.5L6.5 11v8.5A1.5 1.5 0 0 0 8 21h8a1.5 1.5 0 0 0 1.5-1.5V11L14 6.5V3"/><path d="M6.5 14h11"/></svg><span>1 L narx</span></button>
         <button class="ibtn lit" id="pdfBtn" type="button" title="Katalogni PDF qilib yuklab olish" aria-label="Katalogni PDF qilib yuklab olish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>PDF</span></button>
@@ -392,10 +416,10 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 
 <dialog id="dlg" aria-labelledby="dlgT">
   <div class="dlg">
-    <div class="dlg-h"><h2 id="dlgT">Buyurtma</h2><button class="x" type="button" data-close aria-label="Yopish">×</button></div>
+    <div class="dlg-h"><h2 id="dlgT">Buyurtma</h2><a class="call-c" id="callDlg" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg><span>Qo'ng'iroq</span></a><button class="x" type="button" data-close aria-label="Yopish">×</button></div>
     <div class="dlg-b">
       <div class="fgrid">
-        <div class="field full"><label for="cName">Mijoz / do'kon nomi *</label><input id="cName" autocomplete="organization" placeholder="Masalan: Avto Moy Chilonzor"></div>
+        <div class="field full"><label for="cName">Mijoz / do'kon nomi * <button type="button" class="c-new" id="cNew" hidden>Boshqa mijoz</button></label><input id="cName" autocomplete="organization" placeholder="Masalan: Avto Moy Chilonzor"></div>
         <div class="field"><label for="cPhone">Telefon *</label><input id="cPhone" type="tel" inputmode="tel" placeholder="+998 __ ___ __ __"></div>
         <div class="field"><label for="cAddr">Manzil</label><input id="cAddr" placeholder="Shahar, ko'cha"></div>
         <div class="field full"><label for="cNote">Izoh</label><input id="cNote" placeholder="Yetkazish vaqti, to'lov turi…"></div>
@@ -436,7 +460,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 
 
 
-<script src="assets/common.js?v=20261207c"></script>
+<script src="assets/common.js?v=20261207d"></script>
 <script>
 (() => {
 const $ = s => document.querySelector(s);
@@ -520,6 +544,7 @@ function init(data, refresh) {
   for (const k of Object.keys(cartP)) if (!cart[k]) delete cartP[k];
   saveCart();
   if (!(CFG.rate > 0)) st.cur = "USD";
+  if (!refresh) readUrl();
   if (!ALL.some(p => p.brand === st.brand)) st.brand = "all";
   brandUI(); applyCfg(); buildFilters(); render(); updateBar();
   if (changed || gone) toast([changed && `Savatdagi ${changed} ta mahsulot narxi yangilandi`, gone && `${gone} ta mahsulot savatdan olindi (sotuvda yo'q)`].filter(Boolean).join(". "));
@@ -534,6 +559,9 @@ function applyCfg() {
   document.title = name + " — narxlar katalogi";
   $("#company").textContent = name; $("#pCompany").textContent = name;
   $("#tagline").textContent = CFG.tagline || "";
+  const tel = CFG.phone ? "tel:" + CFG.phone.replace(/[^\d+]/g, "") : "";
+  for (const id of ["callBtn", "callDlg"]) { const a = $("#" + id); a.hidden = !tel; if (tel) a.href = tel; }
+  $("#callBtn span").textContent = CFG.phone || "";
   $("#mark").innerHTML = CFG.logo ? `<img src="${esc(CFG.logo)}" alt="${esc(name)}">` : esc(name.trim()[0] || "K");
   $("#mark").className = CFG.logo ? "logo-w" : "mark"; $("#mark").closest(".org").classList.toggle("has-logo", !!CFG.logo);
   $("#pCompany").innerHTML = CFG.logo ? `<img src="${esc(CFG.logo)}" alt="${esc(name)}" style="height:30px">` : esc(name);
@@ -633,13 +661,32 @@ function cardHTML(p) {
     <div class="c-mid">
       <div class="c-specs">${p.spec.length ? `<small>${p.cat === "filter" ? "Turi" : "Standartlar"}</small><ul>${p.spec.map(s => `<li>${hi(s)}</li>`).join("")}</ul>` : ""}
       ${fits ? `<small>Mos mashinalar</small><ul class="fits">${p.fits.map(f => `<li>${hi(f)}</li>`).join("")}${fits > 4 ? `<li class="mo">+${fits - 4}</li>` : ""}</ul>` : ""}</div>
-      <button class="zoom" type="button" data-z="${p.id}" aria-label="${esc(p.name)} rasmini kattalashtirish"><img src="${esc(p.img)}" alt="${esc(p.brand + " " + p.name)}" loading="lazy" decoding="async"><span class="zi">${ICON_Z}</span></button>
+      <button class="zoom" type="button" data-z="${p.id}" aria-label="${esc(p.name)} rasmini kattalashtirish"><img src="${esc(thumb(p.img))}" data-full="${esc(p.img)}" alt="${esc(p.brand + " " + p.name)}" loading="lazy" decoding="async" onerror="if(this.src.indexOf(this.dataset.full)<0)this.src=this.dataset.full"><span class="zi">${ICON_Z}</span></button>
     </div>
     <div class="c-price">${(b => p.v.map((v, i) => rowHTML(p, v, i, b)).join(""))(bestIdx(p))}</div>
   </article>`;
 }
+/* ---------- filters live in the link, so a shared link opens the same view ---------- */
+function readUrl() {
+  const u = new URLSearchParams(location.search);
+  if (u.get("brand")) st.brand = u.get("brand");
+  const c = u.get("cat"); if (c && (CATS[c] || c === "new" || c === "sale")) st.cat = c;
+  if (u.get("v")) st.visc = u.get("v");
+  if (u.get("car")) st.car = u.get("car");
+  if (u.get("q")) { $("#q").value = u.get("q"); st.q = norm(u.get("q")); sOpen(true); }
+}
+function writeUrl() {
+  const u = new URLSearchParams();
+  if (st.brand !== "all") u.set("brand", st.brand);
+  if (st.cat !== "all") u.set("cat", st.cat);
+  if (st.visc) u.set("v", st.visc);
+  if (st.car) u.set("car", st.car);
+  if (st.q && $("#q").value.trim()) u.set("q", $("#q").value.trim());
+  const q = u.toString(), url = location.pathname + (q ? "?" + q : "") + location.hash;
+  if (url !== location.pathname + location.search + location.hash) history.replaceState(history.state, "", url);
+}
 function render() {
-  catsUI();
+  catsUI(); writeUrl();
   VIS = pool().filter(p => catMatch(p, st.cat));
   const filtered = st.brand !== "all" || st.cat !== "all" || st.car || st.visc || st.q;
   $("#count").innerHTML = `<span><b>${VIS.length}</b> ta mahsulot</span>${filtered ? `<button type="button" id="reset2">Filtrlarni tozalash</button>` : ""}`;
@@ -776,6 +823,14 @@ const dlg = $("#dlg");
 const cust = () => ({name: $("#cName").value.trim(), phone: $("#cPhone").value.trim(), addr: $("#cAddr").value.trim(), note: $("#cNote").value.trim()});
 try { const c = JSON.parse(localStorage.getItem("kat-cust") || "{}"); $("#cName").value = c.name || ""; $("#cPhone").value = c.phone || ""; $("#cAddr").value = c.addr || ""; } catch (e) {}
 ["cName", "cPhone", "cAddr"].forEach(id => $("#" + id).addEventListener("change", () => { try { localStorage.setItem("kat-cust", JSON.stringify(cust())); } catch (e) {} }));
+// the form remembers the last client; a sales rep serving several clients starts clean here
+const cNewUI = () => { $("#cNew").hidden = !["cName", "cPhone", "cAddr", "cNote"].some(id => $("#" + id).value.trim()); };
+["cName", "cPhone", "cAddr", "cNote"].forEach(id => $("#" + id).addEventListener("input", cNewUI)); cNewUI();
+$("#cNew").addEventListener("click", () => {
+  ["cName", "cPhone", "cAddr", "cNote"].forEach(id => { $("#" + id).value = ""; $("#" + id).classList.remove("err"); $("#" + id).closest(".field")?.classList.remove("err-f"); });
+  try { localStorage.removeItem("kat-cust"); } catch (e) {}
+  $("#fErr").textContent = ""; cNewUI(); $("#cName").focus();
+});
 $("#cNote").value = "";
 const lineName = l => `${l.p.brand} ${l.p.name}${l.p.line ? " " + l.p.line : ""}`;
 const lineSize = l => [l.v.size, l.v.pack ? l.v.pack + "× karobka" : ""].filter(Boolean).join(" · ");
@@ -865,6 +920,8 @@ const PW = 1240, PH = 1754;                       // A4 at 150 dpi
 const F = (w, px) => `${w} ${px}px Saira, system-ui, sans-serif`;
 const fontsReady = () => Promise.all(["400", "600", "700", "800"].map(w => document.fonts.load(F(w, 24)))).catch(() => {});
 const imgCache = new Map();
+// light copy for cards and the PDF; the full photo opens on zoom
+const thumb = src => /^img\/p\//.test(src || "") ? src.replace(/^img\/p\//, "img/t/") : src;
 function loadImg(src) {
   if (!src) return Promise.resolve(null);
   if (!imgCache.has(src)) imgCache.set(src, new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; }));
@@ -1028,7 +1085,7 @@ async function catalogPages() {
     const g = VIS.filter(p => p.cat === k).sort((a, b) => viscRank(a._visc) - viscRank(b._visc));
     if (g.length) items.push({head: c.name, n: g.length}, ...g);
   }
-  const imgs = new Map(await Promise.all(VIS.map(async p => [p.id, await loadImg(p.img)])));
+  const imgs = new Map(await Promise.all(VIS.map(async p => [p.id, (await loadImg(thumb(p.img))) || (await loadImg(p.img))])));
   const pages = []; let P, y;
   const newPage = () => {
     P = page(); pages.push(P); y = M; const x = P.x;
@@ -1091,7 +1148,7 @@ $("#pdfBtn").addEventListener("click", e => {
   }).catch(err => toast("PDF bo'lmadi: " + err.message)).finally(() => b.disabled = false);
 });
 $("#shareBtn").addEventListener("click", async () => {
-  const url = location.href.split("#")[0].split("?")[0], text = `${CFG.company || "Narxlar katalogi"} — narxlar ${fmtDate(CFG.updated)} holatiga`;
+  const url = location.href.split("#")[0], text = `${CFG.company || "Narxlar katalogi"} — narxlar ${fmtDate(CFG.updated)} holatiga`;
   if (navigator.share) { try { await navigator.share({title: document.title, text, url}); return; } catch (e) { if (e.name === "AbortError") return; } }
   window.open(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`, "_blank", "noopener");
 });
@@ -1136,7 +1193,9 @@ function zoomAt(cx, cy, ns, anim) {
 function openLB(p) {
   $("#lbT").textContent = p.brand + " " + p.name;
   $("#lbS").textContent = p.v.map(v => v.size).filter((x, i, a) => a.indexOf(x) === i).join(" · ");
-  img.src = p.img; img.alt = p.brand + " " + p.name;
+  // show the light copy at once, swap in the full photo for reading small print
+  img.src = thumb(p.img); img.alt = p.brand + " " + p.name; img.dataset.id = p.id;
+  if (thumb(p.img) !== p.img) { const full = new Image(); full.onload = () => { if (img.dataset.id === p.id) img.src = p.img; }; full.src = p.img; }
   z = {s: 1, x: 0, y: 0}; draw();
   lb.hidden = false; requestAnimationFrame(() => lb.classList.add("open"));
   document.body.style.overflow = "hidden";

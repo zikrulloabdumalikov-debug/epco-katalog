@@ -7,9 +7,8 @@
   "logo": "img/logo.png",
   "updated": "2026-12-07",
   "newDays": 30,
-  "rate": 12650,
-  "currency": "USD",
-  "invoicePrefix": "N"
+  "rate": 12000,
+  "currency": "USD"
  },
  "products": [
   {
