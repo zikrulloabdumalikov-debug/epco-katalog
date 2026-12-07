@@ -36,3 +36,21 @@ dialog .dlg{max-height:calc(100dvh - 20px)}
 .field input,.field select,.field textarea{width:100%;height:46px;border:1px solid #cfd3d8;border-radius:10px;padding:0 12px;font-size:16px;outline:none;background:#fff}
 .field textarea{height:auto;padding:10px 12px;resize:vertical}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ink)}
+/* in-app confirm */
+dialog.ask{width:min(400px,calc(100% - 32px));margin:auto;border-radius:18px 34px 18px 18px}
+@media(max-width:600px){dialog.ask{width:calc(100% - 24px);max-width:400px;margin:auto;border-radius:18px 34px 18px 18px}}
+.ask-b{padding:22px 20px 18px;display:grid;gap:10px}
+.ask-i{width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:22px;font-stretch:120%}
+.ask-i.dg{background:#ffe3e4;color:var(--red)}
+.ask-b h2{font-weight:800;font-stretch:120%;font-size:20px;line-height:1.2}
+.ask-b p{color:#3d4249;font-size:15.5px;line-height:1.45}
+.ask-f{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ask-f .btn{height:48px}
+/* notice */
+.note{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));z-index:95;display:flex;align-items:center;gap:10px;width:max-content;max-width:min(440px,calc(100% - 24px));padding:10px 14px 10px 10px;background:#fff;color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:12px;box-shadow:0 10px 30px -12px rgba(17,19,24,.45);font-size:14.5px;line-height:1.35;font-weight:600;opacity:0;transform:translate(-50%,16px);transition:opacity .2s,transform .25s;pointer-events:none}
+.note.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.note i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--soft)}
+.note i svg{width:16px;height:16px}
+.note.ok{border-left-color:#1fa64a}.note.ok i{background:#e3f6e9;color:#13803a}
+.note.err{border-left-color:var(--red)}.note.err i{background:#ffe3e4;color:var(--red)}
+@media print{.note,dialog.ask{display:none!important}}

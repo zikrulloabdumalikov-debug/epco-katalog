@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/base.css?v=20261207b">
 <style>
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 
@@ -42,8 +42,11 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .lit{width:auto;padding:0 10px;gap:5px;display:flex;align-items:center;font-weight:800;font-stretch:112%;font-size:14.5px;white-space:nowrap}
 .lit svg{width:17px;height:17px}
 .lit[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-@media(max-width:359px){.lit span{display:none}.hbtns{gap:4px}.ibtn{width:42px}}
-.org-l{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;max-width:100%;overflow:hidden}
+@media(max-width:419px){#litBtn span{font-size:0}#litBtn span::before{content:"1 L";font-size:14px}}
+@media(max-width:419px){#pdfBtn span{display:none}#pdfBtn{width:44px;padding:0}}
+@media(max-width:359px){.hbtns{gap:4px}.ibtn{width:40px}}
+.org-l{display:flex;flex-direction:column;align-items:flex-start;gap:3px;flex:0 1 auto;min-width:0}
+.upd-m{overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .upd-m{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.2;color:var(--muted);white-space:nowrap}
 .upd-m i{width:7px;height:7px;border-radius:50%;background:#1fa64a}
 .upd-m b{color:var(--ink)}
@@ -60,11 +63,17 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .seg button{height:40px;padding:0 14px;border:0;border-radius:8px;background:transparent;font-weight:700;font-stretch:112%;font-size:14.5px;cursor:pointer;white-space:nowrap;flex:none}
 .seg button.on{background:var(--ink);color:#fff}
 @media(max-width:640px){.f-row .seg{flex:1 1 100%}.search{flex-basis:100%}.search input{height:44px}.seg button{flex:1 1 auto;height:38px;padding:0 8px;font-size:14px}}
-.cats-row{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;padding-bottom:10px}
-.cats-row::-webkit-scrollbar{display:none}
-.cats-row .cats{flex:none;overflow:visible;padding:0}
-#visc{max-width:none}
-.car{flex:none;height:38px;max-width:150px;border-radius:999px;border:1px solid #d4d7db;background:#fff;padding:0 28px 0 12px;font-size:14.5px;font-weight:600;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111318' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;background-size:14px;text-overflow:ellipsis}
+.sel-row{display:flex;gap:6px;padding-bottom:10px}
+.sel-row .car{flex:1 1 auto;min-width:0}
+.sel-row .car{width:100%;max-width:none;overflow:hidden;white-space:nowrap}
+@media(min-width:720px){.sel-row{display:flex}.sel-row .car{width:auto;flex:none;max-width:280px;min-width:180px}}
+@media(max-width:420px){.sel-row .car{font-size:13.5px;padding:0 22px 0 10px;background-position:right 6px center;background-size:12px}}
+.lit-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:6px 6px 6px 12px;border-radius:10px;background:#ffe9ea;color:var(--red-2);font-size:13.5px;line-height:1.3}
+.lit-bar b{font-weight:800}
+.lit-bar button{flex:none;height:34px;padding:0 12px;border-radius:8px;border:0;background:#fff;color:var(--red-2);font-weight:700;font-size:13.5px;cursor:pointer}
+.count{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.count button{border:0;background:none;color:var(--red);font-weight:700;font-size:14px;cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+.car{flex:none;height:40px;max-width:150px;border-radius:999px;border:1px solid #d4d7db;background:#fff;padding:0 28px 0 12px;font-size:14.5px;font-weight:600;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111318' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;background-size:14px;text-overflow:ellipsis}
 .car.on{background-color:var(--ink);color:#fff;border-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
 .cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 0 10px}
 .cats::-webkit-scrollbar{display:none}
@@ -294,8 +303,8 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
       <div class="upd" id="upd"></div>
       <div class="hbtns">
         <button class="ibtn cur" id="curBtn" type="button" title="Valyutani almashtirish: $ / so'm" hidden></button>
-        <button class="ibtn lit" id="litBtn" type="button" aria-pressed="false" title="Har bir qadoqning 1 litr narxini ko'rsatish" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v3.5L6.5 11v8.5A1.5 1.5 0 0 0 8 21h8a1.5 1.5 0 0 0 1.5-1.5V11L14 6.5V3"/><path d="M6.5 14h11"/></svg><span>1 L</span></button>
-        <button class="ibtn" id="pdfBtn" type="button" title="Katalogni PDF qilib yuklab olish" aria-label="Katalogni PDF qilib yuklab olish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></button>
+        <button class="ibtn lit" id="litBtn" type="button" aria-pressed="false" title="Har bir qadoqning 1 litr narxini ko'rsatish" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v3.5L6.5 11v8.5A1.5 1.5 0 0 0 8 21h8a1.5 1.5 0 0 0 1.5-1.5V11L14 6.5V3"/><path d="M6.5 14h11"/></svg><span>1 L narx</span></button>
+        <button class="ibtn lit" id="pdfBtn" type="button" title="Katalogni PDF qilib yuklab olish" aria-label="Katalogni PDF qilib yuklab olish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>PDF</span></button>
         <button class="ibtn" id="shareBtn" type="button" title="Katalogni ulashish" aria-label="Katalogni ulashish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 3-9.5 9.5"/><path d="M21 3 14.5 21l-3-8.5L3 9.5 21 3Z"/></svg></button>
       </div>
     </div>
@@ -307,7 +316,8 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
       </label>
       <div class="seg" id="brands" role="tablist" aria-label="Brend"></div>
     </div>
-    <div class="cats-row"><select class="car" id="visc" aria-label="Qovushqoqlik bo'yicha"></select><select class="car" id="car" aria-label="Mashina bo'yicha"></select><nav class="cats" id="cats" aria-label="Turkumlar"></nav></div>
+    <div class="sel-row"><select class="car" id="cat" aria-label="Turkum bo'yicha"></select><select class="car" id="visc" aria-label="Qovushqoqlik bo'yicha"></select><select class="car" id="car" aria-label="Mashina bo'yicha"></select></div>
+    <div class="lit-bar" id="litBar" hidden><span>Narxlar <b>1 litr</b> hisobida. Buyurtma qadoq bo'yicha.</span><button type="button" id="litOff">Qadoq narxi</button></div>
   </div>
 </header>
 
@@ -370,13 +380,13 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   </div>
 </div>
 
-<div class="toast" id="toast" role="status"></div>
 
-<script src="assets/common.js"></script>
+
+<script src="assets/common.js?v=20261207b"></script>
 <script>
 (() => {
 const $ = s => document.querySelector(s);
-const {esc, norm, CATS, BADGES, fmtDate, isNew, discount} = window.KAT;
+const {esc, norm, CATS, BADGES, fmtDate, isNew, discount, ask, note} = window.KAT;
 let CFG = {}, ALL = [], VIS = [];
 const st = {brand: "all", cat: "all", car: "", visc: "", q: "", cur: "USD", lit: false};
 let cart = {};
@@ -488,6 +498,7 @@ function applyCfg() {
   lb.hidden = !ALL.some(p => p.v.some(v => amount(v) && !v.perL));
   lb.setAttribute("aria-pressed", st.lit);
   document.body.classList.toggle("lmode", st.lit);
+  $("#litBar").hidden = !st.lit;
 }
 
 function brandUI() {
@@ -513,22 +524,23 @@ function buildFilters() {
   ALL.forEach(p => p._s = norm([p.brand, p.name, p.line, p.spec.join(" "), p.fits.join(" "), p.v.map(v => v.code + " " + v.size).join(" "), (CATS[p.cat] || {}).name].join(" ")));
   const cars = [...new Set(ALL.flatMap(p => p.fits))].sort((a, b) => a.localeCompare(b));
   if (st.car && !cars.includes(st.car)) st.car = "";
-  $("#car").innerHTML = `<option value="">🚗 Mashina</option>` + cars.map(c => `<option${c === st.car ? " selected" : ""}>${esc(c)}</option>`).join("");
+  $("#car").innerHTML = `<option value="">Mashina</option>` + cars.map(c => `<option${c === st.car ? " selected" : ""}>${esc(c)}</option>`).join("");
   $("#car").hidden = !cars.length; $("#car").classList.toggle("on", !!st.car);
   const vs = [...new Set(ALL.map(p => p._visc).filter(Boolean))].sort((a, b) => viscRank(a) - viscRank(b));
   if (st.visc && !vs.includes(st.visc)) st.visc = "";
-  $("#visc").innerHTML = `<option value="">🛢 Qovushqoqlik</option>` + vs.map(v => `<option value="${v}"${v === st.visc ? " selected" : ""}>${v} (${ALL.filter(p => p._visc === v).length})</option>`).join("");
+  $("#visc").innerHTML = `<option value="">Qovushqoqlik</option>` + vs.map(v => `<option value="${v}"${v === st.visc ? " selected" : ""}>${v} (${ALL.filter(p => p._visc === v).length})</option>`).join("");
   $("#visc").hidden = !vs.length; $("#visc").classList.toggle("on", !!st.visc);
 }
 
 function catsUI() {
   const base = pool("cat");
-  const list = [["all", "Hammasi"], ["new", "Yangi", 1], ["sale", "Aksiya", 1], ...Object.entries(CATS).map(([k, c]) => [k, c.name])];
-  $("#cats").innerHTML = list.map(([k, n, sp]) => {
+  const list = [["all", "Turkum"], ...Object.entries(CATS).map(([k, c]) => [k, c.name]), ["new", "★ Yangi"], ["sale", "% Aksiya"]];
+  $("#cat").innerHTML = list.map(([k, n]) => {
     const c = base.filter(p => catMatch(p, k)).length;
     if (k !== "all" && !c && st.cat !== k) return "";
-    return `<button type="button" class="chip${sp ? " sp" : ""}${st.cat === k ? " on" : ""}" data-c="${k}">${n} <span>${c}</span></button>`;
+    return `<option value="${k}"${st.cat === k ? " selected" : ""}>${n} (${c})</option>`;
   }).join("");
+  $("#cat").classList.toggle("on", st.cat !== "all");
 }
 
 /* ---------- render ---------- */
@@ -574,7 +586,8 @@ function cardHTML(p) {
 function render() {
   catsUI();
   VIS = pool().filter(p => catMatch(p, st.cat));
-  $("#count").innerHTML = `<b>${VIS.length}</b> ta mahsulot`;
+  const filtered = st.brand !== "all" || st.cat !== "all" || st.car || st.visc || st.q;
+  $("#count").innerHTML = `<span><b>${VIS.length}</b> ta mahsulot</span>${filtered ? `<button type="button" id="reset2">Filtrlarni tozalash</button>` : ""}`;
   if (!VIS.length) {
     $("#list").innerHTML = `<div class="empty"><b>Hech narsa topilmadi</b>Qidiruvni qisqartiring yoki filtrlarni tozalang.<br><br><button class="btn" type="button" id="reset">Filtrlarni tozalash</button></div>`;
     return;
@@ -590,12 +603,14 @@ function render() {
 
 /* ---------- filters events ---------- */
 $("#brands").addEventListener("click", e => { const b = e.target.closest("[data-b]"); if (!b) return; st.brand = b.dataset.b; brandUI(); render(); });
-$("#cats").addEventListener("click", e => { const c = e.target.closest("[data-c]"); if (!c) return; st.cat = c.dataset.c; render(); c.scrollIntoView && document.querySelector(`[data-c="${st.cat}"]`)?.scrollIntoView({inline: "nearest", block: "nearest"}); });
+$("#cat").addEventListener("change", e => { st.cat = e.target.value; render(); window.scrollTo({top: 0}); });
 $("#car").addEventListener("change", e => { st.car = e.target.value; e.target.classList.toggle("on", !!st.car); render(); });
 $("#visc").addEventListener("change", e => { st.visc = e.target.value; e.target.classList.toggle("on", !!st.visc); render(); });
 let qt;
 $("#q").addEventListener("input", e => { clearTimeout(qt); $("#qClr").hidden = !e.target.value; qt = setTimeout(() => { st.q = norm(e.target.value); render(); }, 120); });
 $("#qClr").addEventListener("click", () => { $("#q").value = ""; $("#qClr").hidden = true; st.q = ""; render(); $("#q").focus(); });
+$("#count").addEventListener("click", e => { if (e.target.id === "reset2") resetAll(); });
+function resetAll() { st.brand = "all"; st.cat = "all"; st.car = ""; st.visc = ""; st.q = ""; $("#q").value = ""; $("#car").value = ""; $("#visc").value = ""; $("#car").classList.remove("on"); $("#visc").classList.remove("on"); $("#qClr").hidden = true; brandUI(); render(); }
 $("#list").addEventListener("click", e => {
   if (e.target.id === "reset") { st.brand = "all"; st.cat = "all"; st.car = ""; st.visc = ""; st.q = ""; $("#q").value = ""; $("#car").value = ""; $("#visc").value = ""; $("#car").classList.remove("on"); $("#visc").classList.remove("on"); $("#qClr").hidden = true; brandUI(); render(); }
 });
@@ -609,8 +624,8 @@ $("#litBtn").addEventListener("click", () => {
   st.lit = !st.lit;
   try { localStorage.setItem("kat-lit", st.lit ? "1" : "0"); } catch (e) {}
   applyCfg(); render();
-  toast(st.lit ? "Endi har bir qadoqning 1 litr narxi ko'rinadi" : "Qadoq narxlari ko'rsatildi");
 });
+$("#litOff").addEventListener("click", () => $("#litBtn").click());
 
 /* ---------- cart ---------- */
 function setQty(k, n) {
@@ -639,7 +654,7 @@ function updateBar() {
   $("#oInfo").textContent = L.length ? `${L.length} xil · ${n} dona` : "Savat bo'sh";
   $("#oSum").textContent = money(s);
 }
-$("#oClear").addEventListener("click", () => { if (!confirm("Savatni tozalaysizmi?")) return; Object.keys(cart).forEach(k => delete cart[k]); cartP = {}; saveCart(); render(); updateBar(); });
+$("#oClear").addEventListener("click", async () => { if (!(await ask({title: "Savatni tozalash", text: "Tanlangan barcha mahsulotlar savatdan olib tashlanadi.", ok: "Tozalash", danger: true}))) return; Object.keys(cart).forEach(k => delete cart[k]); cartP = {}; saveCart(); render(); updateBar(); });
 
 /* ---------- order dialog ---------- */
 const dlg = $("#dlg");
@@ -967,7 +982,7 @@ $("#shareBtn").addEventListener("click", async () => {
 });
 
 /* ---------- toast ---------- */
-let tt; function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 3600); }
+const toast = (m, kind) => note(m, kind || (/yuklab olindi|nusxalandi/.test(m) ? "ok" : /Xatolik|bo'lmadi|yo'q/.test(m) ? "err" : "info"));
 
 /* ---------- Chrome-style header: hides in step with scroll, returns on scroll up ---------- */
 const hdr = $("#hdr"), main = $("#main");

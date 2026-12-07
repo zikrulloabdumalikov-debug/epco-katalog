@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/base.css?v=20261207b">
 <style>
 body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 .top{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;padding-top:env(safe-area-inset-top)}
@@ -280,14 +280,14 @@ body.locked{overflow:hidden}
   <div class="dlg-f" style="padding:12px 20px 16px;border-top:1px solid var(--line)"><button class="btn" id="svClose" type="button" style="width:100%" hidden>Yopish</button></div>
 </div></dialog>
 
-<div class="toast" id="toast" role="status"></div>
+
 
 <script>document.getElementById("logout").addEventListener("click", () => { try { localStorage.removeItem("kat-auth"); } catch (e) {} location.reload(); });</script>
-<script src="assets/common.js"></script>
+<script src="assets/common.js?v=20261207b"></script>
 <script>
 (() => {
 const $ = s => document.querySelector(s);
-const {esc, norm, CATS, BADGES} = window.KAT;
+const {esc, norm, CATS, BADGES, ask, note} = window.KAT;
 const today = () => new Date().toISOString().slice(0, 10);
 const clone = o => JSON.parse(JSON.stringify(o));
 
@@ -318,8 +318,8 @@ $("#gSave").addEventListener("click", async () => {
     $("#gTok").value = "••••••••••"; srcInfo();
   } catch (e) { $("#gState").innerHTML = `<b style="color:var(--red)">Ulanmadi:</b> ${esc(e.message)}`; }
 });
-$("#gForget").addEventListener("click", () => {
-  if (!confirm("Token va ulanish sozlamalari bu qurilmadan o'chiriladi.")) return;
+$("#gForget").addEventListener("click", async () => {
+  if (!(await ask({title: "Ulanishni o'chirish", text: "Token va ulanish sozlamalari bu qurilmadan o'chiriladi. Keyin narxlarni saqlash uchun tokenni qaytadan kiritish kerak bo'ladi.", ok: "O'chirish", danger: true}))) return;
   for (const k of Object.keys(GH)) delete GH[k];
   try { localStorage.removeItem("kat-gh"); } catch (e) {}
   ["gOwner", "gRepo", "gTok"].forEach(id => $("#" + id).value = ""); $("#gBranch").value = "main"; $("#gState").textContent = ""; srcInfo();
@@ -453,18 +453,18 @@ list.addEventListener("change", e => {
   }
   if (t.dataset.hide) { P(t.dataset.hide).hidden = t.checked; rerender(t.dataset.hide); }
 });
-list.addEventListener("click", e => {
+list.addEventListener("click", async e => {
   const t = e.target.closest("button,[data-up]"); if (!t) return;
   if (t.dataset.b) { const p = P(t.dataset.id), i = p.badges.indexOf(t.dataset.b); i < 0 ? p.badges.push(t.dataset.b) : p.badges.splice(i, 1); rerender(p.id); }
   else if (t.dataset.up) pickImage(t.dataset.up);
-  else if (t.dataset.rmimg) { const p = P(t.dataset.rmimg); if (confirm("Rasm olib tashlansa, mahsulot katalogda ko'rinmaydi. Davom etasizmi?")) { dropImg(p.img); p.img = ""; rerender(p.id); } }
+  else if (t.dataset.rmimg) { const p = P(t.dataset.rmimg); if (await ask({title: "Rasmni olib tashlash", text: "Rasmsiz mahsulot katalogda ko'rinmaydi.", ok: "Olib tashlash", danger: true})) { dropImg(p.img); p.img = ""; rerender(p.id); } }
   else if (t.dataset.more) { ui.open.has(t.dataset.more) ? ui.open.delete(t.dataset.more) : ui.open.add(t.dataset.more); rerender(t.dataset.more); }
   else if (t.dataset.addv) {
     const p = P(t.dataset.addv), inp = $("#nv-" + p.id), size = inp.value.trim(); if (!size) { inp.focus(); return; }
     p.v.push({code: "", size, pack: null, line: p.line || "", price: 0, old: null, perL: false, litres: null}); rerender(p.id);
   }
-  else if (t.dataset.delv) { const p = P(t.dataset.delv), i = +$("#dv-" + p.id).value; if (confirm(`"${p.v[i].size}" hajmi o'chirilsinmi?`)) { p.v.splice(i, 1); rerender(p.id); } }
-  else if (t.dataset.del) { const p = P(t.dataset.del); if (confirm(`"${p.brand} ${p.name}" butunlay o'chirilsinmi?`)) { dropImg(p.img); DATA.products.splice(DATA.products.indexOf(p), 1); render(); dirtyUI(); } }
+  else if (t.dataset.delv) { const p = P(t.dataset.delv), i = +$("#dv-" + p.id).value; if (await ask({title: "Hajmni o'chirish", text: `${p.name}: "${p.v[i].size}" hajmi va uning narxi o'chiriladi.`, ok: "O'chirish", danger: true})) { p.v.splice(i, 1); rerender(p.id); } }
+  else if (t.dataset.del) { const p = P(t.dataset.del); if (await ask({title: "Mahsulotni o'chirish", text: `"${p.brand} ${p.name}" barcha hajmlari va rasmi bilan o'chiriladi.`, ok: "O'chirish", danger: true})) { dropImg(p.img); DATA.products.splice(DATA.products.indexOf(p), 1); render(); dirtyUI(); } }
 });
 list.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.dataset.up) { e.preventDefault(); pickImage(e.target.dataset.up); } });
 
@@ -663,15 +663,15 @@ function dirtyUI() {
   $("#saveBtn").textContent = ghReady() ? "Saqlash" : "Faylga saqlash";
 }
 window.addEventListener("beforeunload", e => { if (changes().any) { e.preventDefault(); e.returnValue = ""; } });
-$("#undoBtn").addEventListener("click", () => {
-  if (!confirm("Saqlanmagan barcha o'zgarishlar bekor qilinsinmi?")) return;
+$("#undoBtn").addEventListener("click", async () => {
+  if (!(await ask({title: "O'zgarishlarni bekor qilish", text: "Saqlanmagan barcha o'zgarishlar o'chadi.", ok: "Bekor qilish", cancel: "Qaytish", danger: true}))) return;
   DATA = clone(BASE); pending.clear(); removed.clear(); fillSelects(); fillSettings(); render(); dirtyUI();
 });
 $("#saveBtn").addEventListener("click", () => save());
 
 async function save(auto) {
   if (auto !== true) auto = false;
-  if (priceChanged() && DATA.config.updated !== today() && (auto || confirm(`Narxlar o'zgardi. "Narxlar yangilangan sana"ni bugungi kunga qo'yaymi?`))) { DATA.config.updated = today(); fillSettings(); }
+  if (priceChanged() && DATA.config.updated !== today() && (auto || await ask({title: "Narxlar sanasi", text: `Narxlar o'zgardi. Katalogdagi "Narxlar … holatiga" sanasini bugungi kunga qo'yaymi?`, ok: "Ha, bugungi sana", cancel: "Yo'q"}))) { DATA.config.updated = today(); fillSettings(); }
   const json = JSON.stringify(DATA, null, 1) + "\n";
   if (!ghReady()) {
     download("products.json", json);
@@ -686,7 +686,10 @@ async function save(auto) {
     // safety: someone else saved meanwhile?
     const remote = await gh(`/contents/products.json?ref=${br}`, {raw: true});
     if (remote.trim() !== JSON.stringify(BASE, null, 1).trim() && JSON.stringify(JSON.parse(remote)) !== JSON.stringify(BASE)) {
-      if (!confirm("Katalog boshqa qurilmada ham o'zgartirilgan. Baribir sizning versiyangiz bilan almashtirilsinmi?")) throw new Error("Bekor qilindi");
+      dlg.close();
+      const go = await ask({title: "Boshqa qurilmada o'zgargan", text: "Siz ochganingizdan keyin katalog boshqa qurilmada saqlangan. Sizning versiyangiz u o'zgarishlarni bosib ketadi.", ok: "Baribir saqlash", danger: true});
+      dlg.showModal();
+      if (!go) throw new Error("Bekor qilindi");
     }
     const tree = []; let done = 0; const total = pending.size + 1;
     for (const [path, b64] of pending) {
@@ -715,7 +718,7 @@ async function save(auto) {
 }
 $("#svClose").addEventListener("click", () => $("#dSave").close());
 
-let tt; function toast(m, err) { const t = $("#toast"); t.textContent = m; t.classList.toggle("err", !!err); t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 3200); }
+const toast = (m, err) => note(m, err ? "err" : /yuklab olindi|qo'yildi|almashtirildi|tiklandi/.test(m) ? "ok" : "info");
 })();
 </script>
 </body>
