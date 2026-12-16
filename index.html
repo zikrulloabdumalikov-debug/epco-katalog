@@ -59,6 +59,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .ibtn:hover{border-color:var(--ink)}
 .ibtn svg{width:20px;height:20px}
 .cur{width:auto;min-width:44px;padding:0 10px;font-weight:800;font-stretch:115%;font-size:15px;white-space:nowrap}
+.lang{display:flex;align-items:center;justify-content:center;gap:5px;font-size:14px}.lang i{font-style:normal;color:#a3a8ae}.lang i.on{color:var(--ink)}
 .lit{width:auto;padding:0 10px;gap:5px;display:flex;align-items:center;font-weight:800;font-stretch:112%;font-size:14.5px;white-space:nowrap}
 .lit svg{width:17px;height:17px}
 .lit[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
@@ -495,6 +496,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
       <div class="upd" id="upd"></div>
       <div class="hbtns">
         <a class="ibtn call" id="callBtn" hidden title="Qo'ng'iroq qilish" aria-label="Qo'ng'iroq qilish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg><span></span></a>
+        <button class="ibtn cur lang" id="langBtn" type="button" title="Til / Язык" aria-label="Til / Язык"><i data-l="uz">UZ</i><i data-l="ru">RU</i></button>
         <button class="ibtn cur" id="curBtn" type="button" title="Valyutani almashtirish: $ / so'm" hidden></button>
         <button class="ibtn lit" id="litBtn" type="button" aria-pressed="false" title="Har bir qadoqning 1 litr narxini ko'rsatish" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v3.5L6.5 11v8.5A1.5 1.5 0 0 0 8 21h8a1.5 1.5 0 0 0 1.5-1.5V11L14 6.5V3"/><path d="M6.5 14h11"/></svg><span>1 L narx</span></button>
         <button class="ibtn lit" id="pdfBtn" type="button" title="Katalogni PDF qilib yuklab olish" aria-label="Katalogni PDF qilib yuklab olish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>PDF</span></button>
@@ -594,14 +596,83 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 
 
 
-<script src="assets/common.js?v=20261216a"></script>
+<script src="assets/common.js?v=20261216b"></script>
 <script>
 (() => {
 const $ = s => document.querySelector(s);
-const {esc, norm, CATS, BADGES, fmtDate, isNew, discount, ask, note, COUNTRIES, flag} = window.KAT;
+const {esc, norm, CATS, BADGES, BADGES_RU, fmtDate, isNew, discount, ask, note, COUNTRIES, flag} = window.KAT;
 // ALL: everything that can be ordered; MAIN: the catalog; EOL: being discontinued, sold off in their own section
 let CFG = {}, ALL = [], MAIN = [], EOL = [], VIS = [], BYID = new Map();
-const st = {view: "main", brand: "all", cat: "all", car: "", visc: "", q: "", cur: "USD", lit: false};
+const st = {view: "main", brand: "all", cat: "all", car: "", visc: "", q: "", cur: "USD", lit: false, lang: "uz"};
+/* ---------- two languages: Uzbek (default) and Russian; the choice is kept on the device and in shared links ---------- */
+try { const l = new URLSearchParams(location.search).get("lang") || localStorage.getItem("kat-lang"); if (l === "ru" || l === "uz") st.lang = l; } catch (e) {}
+const tr = (uz, ru) => st.lang === "ru" ? ru : uz;
+const ruPl = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; };
+const xil = n => tr(n + " xil", n + " поз.");
+const dona = n => tr(n + " dona", n + " шт");
+const uu = u => tr(u, {L: "л", kg: "кг"}[u] || u);
+// product words written in Uzbek in the data (names, types, sizes, tagline)
+const RU_TX = [[/Moy filtri/g, "Масляный фильтр"], [/Havo filtri/g, "Воздушный фильтр"], [/Salon filtri/g, "Салонный фильтр"], [/Antifriz/g, "Антифриз"],
+  [/, ko'k/g, ", синий"], [/, qizil/g, ", красный"], [/\(EP qadoq\)/g, "(упаковка EP)"], [/\(eski dizayn\)/g, "(старый дизайн)"],
+  [/Benzin injektor tozalagich/g, "Очиститель бензиновых форсунок"], [/Dizel injektor tozalagich/g, "Очиститель дизельных форсунок"],
+  [/Moylash-sovutish suyuqligi/g, "СОЖ (смазочно-охлаждающая жидкость)"], [/Qayiq motorlari uchun/g, "Для лодочных моторов"],
+  [/Surkov moyi/g, "Пластичная смазка"], [/Tormoz suyuqligi/g, "Тормозная жидкость"], [/^Sintetik$/g, "Синтетика"],
+  [/Motor moylari, filtrlar va antifrizlar — rasmiy distribyutor/g, "Моторные масла, фильтры и антифризы — официальный дистрибьютор"],
+  [/(\d)\s*dona\b/g, "$1 шт"], [/(\d)\s*kg\b/g, "$1 кг"], [/(\d)\s*ml\b/g, "$1 мл"], [/(\d)\s*L\b/g, "$1 л"]];
+const txRu = s => RU_TX.reduce((a, [r, t]) => a.replace(r, t), String(s ?? ""));
+const tx = s => st.lang === "ru" ? txRu(s) : (s ?? "");
+const catN = k => CATS[k] ? tr(CATS[k].name, CATS[k].ru) : "";
+const ctry = (c, full) => { const o = COUNTRIES[c]; return !o ? "" : st.lang === "ru" ? (full ? o.ruFull : o.ru) : (full ? o.full : o.name); };
+const fd = () => fmtDate(CFG.updated, st.lang);
+// fixed page text: [selector, "text" | "html" | attribute list, Uzbek, Russian]
+const STATIC = [
+  ["#callBtn", "title,aria-label", "Qo'ng'iroq qilish", "Позвонить"],
+  ["#curBtn", "title", "Valyutani almashtirish: $ / so'm", "Сменить валюту: $ / сум"],
+  ["#litBtn", "title", "Har bir qadoqning 1 litr narxini ko'rsatish", "Показать цену 1 литра в каждой упаковке"],
+  ["#litBtn span", "text", "1 L narx", "Цена 1 л"],
+  ["#pdfBtn", "title,aria-label", "Katalogni PDF qilib yuklab olish", "Скачать каталог в PDF"],
+  ["#shareBtn", "title,aria-label", "Katalogni ulashish", "Поделиться каталогом"],
+  ["#brands", "aria-label", "Brend", "Бренд"],
+  ["#qBtn", "title,aria-label", "Qidirish", "Поиск"], ["#q", "aria-label", "Qidirish", "Поиск"],
+  ["#qClr", "aria-label", "Qidiruvni yopish", "Закрыть поиск"],
+  ["#cat", "aria-label", "Turkum", "Категория"], ["#visc", "aria-label", "Qovushqoqlik", "Вязкость"], ["#car", "aria-label", "Mashina", "Автомобиль"],
+  ["#litBar span", "html", "Narxlar <b>1 litr</b> hisobida. Buyurtma qadoq bo'yicha.", "Цены за <b>1 литр</b>. Заказ — по упаковкам."],
+  ["#litOff", "text", "Qadoq narxi", "Цена упаковки"],
+  ["#list .loading", "text", "Katalog yuklanmoqda…", "Каталог загружается…"],
+  ["#oClear", "title,aria-label", "Savatni tozalash", "Очистить корзину"],
+  ["#oOpen", "text", "Buyurtma", "Заказать"],
+  ["#dlgT", "text", "Buyurtma", "Заказ"],
+  ["#callDlg span", "text", "Qo'ng'iroq", "Позвонить"],
+  [".x,#invClose,#lbX", "aria-label", "Yopish", "Закрыть"],
+  ["label[for=cName]", "text", "Mijoz / do'kon nomi * ", "Клиент / название магазина * "],
+  ["#cNew", "text", "Boshqa mijoz", "Другой клиент"],
+  ["#cName", "placeholder", "Masalan: Avto Moy Chilonzor", "Например: Авто Мой Чиланзар"],
+  ["label[for=cPhone]", "text", "Telefon *", "Телефон *"],
+  ["label[for=cAddr]", "text", "Manzil", "Адрес"], ["#cAddr", "placeholder", "Shahar, ko'cha", "Город, улица"],
+  ["label[for=cNote]", "text", "Izoh", "Комментарий"], ["#cNote", "placeholder", "Yetkazish vaqti, to'lov turi…", "Время доставки, способ оплаты…"],
+  [".tot > span:first-child", "text", "Jami", "Итого"],
+  ["#invBtn", "text", "Nakladnoy", "Накладная"],
+  ["#dAna .a-f .btn", "text", "Tayyor", "Готово"],
+  ["#histT", "text", "Oldingi buyurtmalar", "Предыдущие заказы"],
+  [".inv-bar h2", "text", "Nakladnoy", "Накладная"],
+  ["#lb", "aria-label", "Rasm", "Фото"],
+  ["#lbHint", "text", "Ikki barmoq bilan kattalashtiring", "Увеличивайте двумя пальцами"],
+  ["#lbOut", "aria-label", "Kichiklashtirish", "Уменьшить"], ["#lbFit", "aria-label", "Asl holat", "Исходный размер"], ["#lbIn", "aria-label", "Kattalashtirish", "Увеличить"]
+];
+// change only an element's own words, keep its icons
+function setTxt(el, t) {
+  const n = [...el.childNodes].filter(x => x.nodeType === 3 && x.textContent.trim());
+  if (n.length) n[n.length - 1].textContent = t; else el.appendChild(document.createTextNode(t));
+}
+function i18nStatic() {
+  document.documentElement.lang = st.lang;
+  for (const [sel, what, uz, ru] of STATIC) document.querySelectorAll(sel).forEach(el => {
+    const t = tr(uz, ru);
+    what.split(",").forEach(w => w === "text" ? setTxt(el, t) : w === "html" ? el.innerHTML = t : el.setAttribute(w, t));
+  });
+  document.querySelectorAll("#langBtn i").forEach(i => i.classList.toggle("on", i.dataset.l === st.lang));
+}
+i18nStatic();
 const base = () => st.view === "eol" ? EOL : MAIN;
 let cart = {};
 try { cart = JSON.parse(localStorage.getItem("kat-cart") || "{}"); } catch (e) {}
@@ -624,14 +695,15 @@ const USD = usd => money(usd, "USD");
 /* ---------- money ---------- */
 const nb = s => s.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 function money(usd, cur = st.cur) {
-  if (cur === "UZS" && CFG.rate > 0) return nb(String(Math.round(usd * CFG.rate / 100) * 100)) + " so'm";
+  if (cur === "UZS" && CFG.rate > 0) return nb(String(Math.round(usd * CFG.rate / 100) * 100)) + tr(" so'm", " сум");
   const [i, d] = usd.toFixed(2).split(".");
   return "$" + nb(i) + "." + d;
 }
 // price as HTML with a smaller currency suffix, so long so'm figures fit narrow cards
 function moneyH(usd) {
   const t = money(usd);
-  return t.endsWith(" so'm") ? t.slice(0, -5) + `<span class="cu">so'm</span>` : t;
+  const s = tr(" so'm", " сум");
+  return t.endsWith(s) ? t.slice(0, -s.length) + `<span class="cu">${s.trim()}</span>` : t;
 }
 // line value: drum/bulk prices are per litre
 const unit = v => v.perL ? v.price * (v.litres || 1) : v.price;
@@ -657,7 +729,7 @@ function bestIdx(p) {
 const getData = () => fetch("products.json?t=" + Date.now(), {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
 let stamp = "";
 getData().then(init).catch(() => {
-  $("#list").innerHTML = '<div class="empty"><b>Katalogni yuklab bo\'lmadi</b>Internetni tekshirib, sahifani yangilang.</div>';
+  $("#list").innerHTML = `<div class="empty"><b>${tr("Katalogni yuklab bo'lmadi", "Не удалось загрузить каталог")}</b>${tr("Internetni tekshirib, sahifani yangilang.", "Проверьте интернет и обновите страницу.")}</div>`;
 });
 // a client who comes back to an open tab gets fresh prices too
 document.addEventListener("visibilitychange", () => {
@@ -689,8 +761,8 @@ function init(data, refresh) {
   if (!EOL.length) st.view = "main";
   if (!base().some(p => p.brand === st.brand)) st.brand = "all";
   brandUI(); applyCfg(); buildFilters(); render(); updateBar();
-  if (changed || gone) toast([changed && `Savatdagi ${changed} ta mahsulot narxi yangilandi`, gone && `${gone} ta mahsulot savatdan olindi (sotuvda yo'q)`].filter(Boolean).join(". "));
-  else if (refresh) toast("Narxlar yangilandi");
+  if (changed || gone) toast([changed && tr(`Savatdagi ${changed} ta mahsulot narxi yangilandi`, `Обновилась цена ${changed} поз. в корзине`), gone && tr(`${gone} ta mahsulot savatdan olindi (sotuvda yo'q)`, `${gone} поз. убрано из корзины (нет в продаже)`)].filter(Boolean).join(". "));
+  else if (refresh) toast(tr("Narxlar yangilandi", "Цены обновлены"));
 }
 // SAE grade from the product name, e.g. "5W-30", "75W-90"
 function visc(name) { const m = /\b(\d{1,2})W-?(\d{2,3})\b/i.exec(name || ""); return m ? m[1] + "W-" + m[2] : ""; }
@@ -732,7 +804,8 @@ function cmpPrice(p) {
     if (!best || (best.u === u && x < best.x)) best = {u, x}; });
   return best;
 }
-const TIERS = [["Premium", "b-t1"], ["Normal", "b-t2"], ["Hamyonbop", "b-t3"]];
+const TIERS = [["Premium", "b-t1", "Премиум"], ["Normal", "b-t2", "Стандарт"], ["Hamyonbop", "b-t3", "Эконом"]];
+const tierN = i => tr(TIERS[i][0], TIERS[i][2]);
 // Premium / Normal / Hamyonbop: the group split into thirds by price per litre (kg, piece); equal prices share a tier
 function tierMap(list) {
   const c = list.map(p => [p, cmpPrice(p)]).filter(x => x[1]);
@@ -770,28 +843,32 @@ function totals(L = cartLines()) {
 }
 
 function applyCfg() {
-  const name = CFG.company || "Narxlar katalogi";
-  document.title = name + " — narxlar katalogi";
+  const name = CFG.company || tr("Narxlar katalogi", "Каталог цен");
+  document.title = name + tr(" — narxlar katalogi", " — каталог цен");
   $("#company").textContent = name; $("#pCompany").textContent = name;
-  $("#tagline").textContent = CFG.tagline || "";
+  $("#tagline").textContent = (st.lang === "ru" && CFG.tagline_ru) || tx(CFG.tagline || "");
   const tel = CFG.phone ? "tel:" + CFG.phone.replace(/[^\d+]/g, "") : "";
   for (const id of ["callBtn", "callDlg"]) { const a = $("#" + id); a.hidden = !tel; if (tel) a.href = tel; }
   $("#callBtn span").textContent = CFG.phone || "";
   $("#mark").innerHTML = CFG.logo ? `<img src="${esc(CFG.logo)}" alt="${esc(name)}">` : esc(name.trim()[0] || "K");
   $("#mark").className = CFG.logo ? "logo-w" : "mark"; $("#mark").closest(".org").classList.toggle("has-logo", !!CFG.logo);
   $("#pCompany").innerHTML = CFG.logo ? `<img src="${esc(CFG.logo)}" alt="${esc(name)}" style="height:30px">` : esc(name);
-  const d = fmtDate(CFG.updated);
-  $("#upd").innerHTML = `<i></i>Narxlar <b>${d}</b> holatiga`;
+  const d = fd();
+  $("#upd").innerHTML = tr(`<i></i>Narxlar <b>${d}</b> holatiga`, `<i></i>Цены на <b>${d}</b>`);
   const dm = (CFG.updated || "").split("-").reverse().join(".");
-  $("#updM").innerHTML = dm ? `<i></i><span>Narxlar:</span> <b>${dm}</b>` : "";
-  $("#pDate").textContent = "Narxlar " + d + " holatiga" + (CFG.phone ? " · " + CFG.phone : "");
-  $("#foot").innerHTML = `<div>Narxlar <b>${d}</b> holatiga, ${st.cur === "UZS" ? "so'mda (kurs: 1$ = " + nb(String(CFG.rate)) + " so'm)" : "AQSh dollarida"}.</div>` +
+  $("#updM").innerHTML = dm ? `<i></i><span>${tr("Narxlar:", "Цены:")}</span> <b>${dm}</b>` : "";
+  $("#pDate").textContent = tr("Narxlar " + d + " holatiga", "Цены на " + d) + (CFG.phone ? " · " + CFG.phone : "");
+  $("#foot").innerHTML = (st.lang === "ru"
+    ? `<div>Цены на <b>${d}</b>, ${st.cur === "UZS" ? "в сумах (курс: 1$ = " + nb(String(CFG.rate)) + " сум)" : "в долларах США"}.</div>` +
+      `<div>Цена бочек (60 л, 209 л) указана за 1 литр.</div>` +
+      `<div>Кнопка «1 л» показывает, сколько стоит 1 литр в каждой упаковке. Заказ считается по упаковкам.</div>`
+    : `<div>Narxlar <b>${d}</b> holatiga, ${st.cur === "UZS" ? "so'mda (kurs: 1$ = " + nb(String(CFG.rate)) + " so'm)" : "AQSh dollarida"}.</div>` +
     `<div>Bochka (60 L, 209 L) narxi 1 litr uchun ko'rsatilgan.</div>` +
-    `<div>«1 L» tugmasi har bir qadoqda 1 litr necha pul tushishini ko'rsatadi. Buyurtma qadoq bo'yicha hisoblanadi.</div>` +
-    (CFG.phone ? `<div>Buyurtma va savollar: <b><a href="tel:${esc(CFG.phone.replace(/[^\d+]/g, ""))}">${esc(CFG.phone)}</a></b></div>` : "");
+    `<div>«1 L» tugmasi har bir qadoqda 1 litr necha pul tushishini ko'rsatadi. Buyurtma qadoq bo'yicha hisoblanadi.</div>`) +
+    (CFG.phone ? `<div>${tr("Buyurtma va savollar", "Заказы и вопросы")}: <b><a href="tel:${esc(CFG.phone.replace(/[^\d+]/g, ""))}">${esc(CFG.phone)}</a></b></div>` : "");
   const cb = $("#curBtn");
   cb.hidden = !(CFG.rate > 0);
-  cb.textContent = st.cur === "USD" ? "$" : "so'm";
+  cb.textContent = st.cur === "USD" ? "$" : tr("so'm", "сум");
   requestAnimationFrame(fitHeader);
   const lb = $("#litBtn");
   lb.hidden = !ALL.some(p => p.v.some(v => amount(v) && !v.perL));
@@ -802,7 +879,7 @@ function applyCfg() {
 
 function brandUI() {
   const brands = [...new Set(base().map(p => p.brand))];
-  $("#brands").innerHTML = ["all", ...brands].map(b => `<button type="button" role="tab" data-b="${esc(b)}" class="${b === st.brand ? "on" : ""}">${b === "all" ? "Hammasi" : esc(b)}</button>`).join("");
+  $("#brands").innerHTML = ["all", ...brands].map(b => `<button type="button" role="tab" data-b="${esc(b)}" class="${b === st.brand ? "on" : ""}">${b === "all" ? tr("Hammasi", "Все") : esc(b)}</button>`).join("");
 }
 
 function pool(skip, set = base()) {
@@ -821,21 +898,21 @@ function catMatch(p, c) {
 }
 
 function buildFilters() {
-  ALL.forEach(p => p._s = norm([p.brand, p.name, p.line, p.spec.join(" "), p.fits.join(" "), p.oem.join(" "), p.v.map(v => v.code + " " + v.size).join(" "), (CATS[p.cat] || {}).name, (COUNTRIES[p.origin] || {}).full].join(" ")));
+  ALL.forEach(p => p._s = norm([p.brand, p.name, p.line, p.spec.join(" "), p.fits.join(" "), p.oem.join(" "), p.v.map(v => v.code + " " + v.size).join(" "), (CATS[p.cat] || {}).name, (CATS[p.cat] || {}).ru, (COUNTRIES[p.origin] || {}).full, (COUNTRIES[p.origin] || {}).ruFull, txRu(p.name), p.spec.map(txRu).join(" ")].join(" ")));
   const B = base();
   const cars = [...new Set(B.flatMap(p => p.fits))].sort((a, b) => a.localeCompare(b));
   if (st.car && !cars.includes(st.car)) st.car = "";
-  $("#car").innerHTML = `<option value="">Mashina</option>` + cars.map(c => `<option${c === st.car ? " selected" : ""}>${esc(c)}</option>`).join("");
+  $("#car").innerHTML = `<option value="">${tr("Mashina", "Автомобиль")}</option>` + cars.map(c => `<option${c === st.car ? " selected" : ""}>${esc(c)}</option>`).join("");
   $("#car").hidden = !cars.length; $("#car").classList.toggle("on", !!st.car);
   const vs = [...new Set(B.map(p => p._visc).filter(Boolean))].sort((a, b) => viscRank(a) - viscRank(b));
   if (st.visc && !vs.includes(st.visc)) st.visc = "";
-  $("#visc").innerHTML = `<option value="">Qovushqoqlik</option>` + vs.map(v => `<option value="${v}"${v === st.visc ? " selected" : ""}>${v} (${B.filter(p => p._visc === v).length})</option>`).join("");
+  $("#visc").innerHTML = `<option value="">${tr("Qovushqoqlik", "Вязкость")}</option>` + vs.map(v => `<option value="${v}"${v === st.visc ? " selected" : ""}>${v} (${B.filter(p => p._visc === v).length})</option>`).join("");
   $("#visc").hidden = !vs.length; $("#visc").classList.toggle("on", !!st.visc);
 }
 
 function catsUI() {
   const base = pool("cat");
-  const list = [["all", "Turkum"], ...Object.entries(CATS).map(([k, c]) => [k, c.name]), ["new", "★ Yangi"], ["sale", "% Aksiya"], ["chg", "↕ Narxi o'zgargan"]];
+  const list = [["all", tr("Turkum", "Категория")], ...Object.keys(CATS).map(k => [k, catN(k)]), ["new", tr("★ Yangi", "★ Новинки")], ["sale", tr("% Aksiya", "% Акции")], ["chg", tr("↕ Narxi o'zgargan", "↕ Цена изменилась")]];
   $("#cat").innerHTML = list.map(([k, n]) => {
     const c = base.filter(p => catMatch(p, k)).length;
     if (k !== "all" && !c && st.cat !== k) return "";
@@ -857,60 +934,60 @@ function badgesHTML(p) {
   out.push(...p.badges);
   if (!out.includes("sale") && p.v.some(v => discount(v))) out.push("sale");
   const mv = pMove(p);
-  return out.map(b => BADGES[b] ? `<span class="bdg b-${b}">${BADGES[b]}</span>` : "").join("") +
-    (mv < 0 ? `<span class="bdg b-dn">↓ Narx tushdi</span>` : mv > 0 ? `<span class="bdg b-up">↑ Narx oshdi</span>` : "");
+  return out.map(b => BADGES[b] ? `<span class="bdg b-${b}">${tr(BADGES[b], BADGES_RU[b])}</span>` : "").join("") +
+    (mv < 0 ? `<span class="bdg b-dn">${tr("↓ Narx tushdi", "↓ Цена снижена")}</span>` : mv > 0 ? `<span class="bdg b-up">${tr("↑ Narx oshdi", "↑ Цена выросла")}</span>` : "");
 }
 // "avval $12.40" under a price that changed lately
 function moveHTML(v, cls) {
   const m = priceMove(v); if (!m) return "";
-  return `<span class="${cls} ${m < 0 ? "dn" : "up"}" title="${m < 0 ? "Narx tushdi" : "Narx oshdi"}">${m < 0 ? "↓" : "↑"} ${Math.abs(m)}% · avval ${money(v.was)}</span>`;
+  return `<span class="${cls} ${m < 0 ? "dn" : "up"}" title="${m < 0 ? tr("Narx tushdi", "Цена снижена") : tr("Narx oshdi", "Цена выросла")}">${m < 0 ? "↓" : "↑"} ${Math.abs(m)}% · ${tr("avval", "было")} ${money(v.was)}</span>`;
 }
 // a pack sold in boxes gets a "+1 karobka" button
-const boxBtn = (k, v) => v.pack > 1 && v.price > 0 ? `<button type="button" class="box" data-k="${k}" data-d="${v.pack}" title="Bir karobka (${v.pack} dona) qo'shish">+1 karobka <small>${v.pack}</small></button>` : (v.pack ? `<small>${v.pack}× karobka</small>` : "");
-const stepHTML = (k, q) => `<div class="step"><button type="button" data-k="${k}" data-d="-1" aria-label="Kamaytirish">−</button><input type="number" inputmode="numeric" min="0" value="${q || ""}" placeholder="0" data-k="${k}" aria-label="Soni"><button type="button" data-k="${k}" data-d="1" aria-label="Ko'paytirish">+</button></div>`;
+const boxBtn = (k, v) => v.pack > 1 && v.price > 0 ? `<button type="button" class="box" data-k="${k}" data-d="${v.pack}" title="${tr(`Bir karobka (${v.pack} dona) qo'shish`, `Добавить коробку (${v.pack} шт)`)}">${tr("+1 karobka", "+1 коробка")} <small>${v.pack}</small></button>` : (v.pack ? `<small>${v.pack}${tr("× karobka", " шт/кор.")}</small>` : "");
+const stepHTML = (k, q) => `<div class="step"><button type="button" data-k="${k}" data-d="-1" aria-label="${tr("Kamaytirish", "Уменьшить")}">−</button><input type="number" inputmode="numeric" min="0" value="${q || ""}" placeholder="0" data-k="${k}" aria-label="${tr("Soni", "Количество")}"><button type="button" data-k="${k}" data-d="1" aria-label="${tr("Ko'paytirish", "Увеличить")}">+</button></div>`;
 const ICON_ANA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h13a4 4 0 0 1 4 4"/><path d="m17 20 4-4-4-4"/><path d="M21 16H8a4 4 0 0 1-4-4"/></svg>';
 function anaBtn(p) {
   const A = analogsOf(p); if (!A.length) return "";
   const e = A.filter(x => x.eol), ch = !p.eol && e.some(x => cheaperPct(x, p));
-  return `<button type="button" class="ana" data-ana="${p.id}">${ICON_ANA}Analoglar <b>${A.length}</b>${ch ? `<i class="ch">arzonrog'i bor</i>` : e.length && !p.eol ? `<i>${e.length} tasi zaxirada</i>` : ""}</button>`;
+  return `<button type="button" class="ana" data-ana="${p.id}">${ICON_ANA}${tr("Analoglar", "Аналоги")} <b>${A.length}</b>${ch ? `<i class="ch">${tr("arzonrog'i bor", "есть дешевле")}</i>` : e.length && !p.eol ? `<i>${tr(e.length + " tasi zaxirada", "остатки: " + e.length)}</i>` : ""}</button>`;
 }
 function rowHTML(p, v, i, best) {
   const k = vkey(p, v, i), q = cart[k] || 0, d = discount(v), a = amount(v);
   const sub = boxBtn(k, v);
   let price;
-  if (!(v.price > 0)) price = `<b class="ask">Narxini so'rang</b>`;
+  if (!(v.price > 0)) price = `<b class="ask">${tr("Narxini so'rang", "Цена по запросу")}</b>`;
   else if (st.lit && a && !v.perL) price = (d ? `<s>${money(perUnit(v, v.old))}</s><em>−${d}%</em>` : "") +
-    `<b>${moneyH(perUnit(v))}<small>/${a.u}</small></b>` +
-    `<span class="ln">qadoq: ${money(v.price)}</span>`;
+    `<b>${moneyH(perUnit(v))}<small>/${uu(a.u)}</small></b>` +
+    `<span class="ln">${tr("qadoq", "упаковка")}: ${money(v.price)}</span>`;
   else price = (d ? `<s>${money(v.old)}</s><em>−${d}%</em>` : "") +
-    `<b>${moneyH(v.price)}${v.perL ? "<small>/L</small>" : ""}</b>` +
-    (v.perL ? `<span class="ln">bochka ≈ ${money(unit(v))}</span>` : "");
+    `<b>${moneyH(v.price)}${v.perL ? `<small>/${uu("L")}</small>` : ""}</b>` +
+    (v.perL ? `<span class="ln">${tr("bochka", "бочка")} ≈ ${money(unit(v))}</span>` : "");
   if (v.price > 0) price += moveHTML(v, "ln");
   const step = v.price > 0 ? stepHTML(k, q) : "";
-  return `<div class="pv${q ? " sel" : ""}"><div class="pv-vol"><b>${esc(v.size)}</b>${sub}${st.lit && best === i ? `<i class="best">Arzonroq</i>` : ""}</div><div class="pv-p">${price}</div>${step}</div>`;
+  return `<div class="pv${q ? " sel" : ""}"><div class="pv-vol"><b>${esc(tx(v.size))}</b>${sub}${st.lit && best === i ? `<i class="best">${tr("Arzonroq", "Выгоднее")}</i>` : ""}</div><div class="pv-p">${price}</div>${step}</div>`;
 }
 // compact row for the discontinued list and the analog panel
 function lrowHTML(p, inDlg, tags = "") {
-  const im = p.img ? (inDlg ? `<span class="lr-img"><img src="${esc(thumb(p.img))}" alt="" loading="lazy" decoding="async"></span>` : `<button class="lr-img" type="button" data-z="${p.id}" aria-label="${esc(p.name)} rasmini kattalashtirish"><img src="${esc(thumb(p.img))}" data-full="${esc(p.img)}" alt="" loading="lazy" decoding="async" onerror="if(this.src.indexOf(this.dataset.full)<0)this.src=this.dataset.full"></button>`) : `<span class="lr-img no">${esc(p.brand[0] || "")}</span>`;
+  const im = p.img ? (inDlg ? `<span class="lr-img"><img src="${esc(thumb(p.img))}" alt="" loading="lazy" decoding="async"></span>` : `<button class="lr-img" type="button" data-z="${p.id}" aria-label="${esc(tr(p.name + " rasmini kattalashtirish", "Увеличить фото: " + tx(p.name)))}"><img src="${esc(thumb(p.img))}" data-full="${esc(p.img)}" alt="" loading="lazy" decoding="async" onerror="if(this.src.indexOf(this.dataset.full)<0)this.src=this.dataset.full"></button>`) : `<span class="lr-img no">${esc(p.brand[0] || "")}</span>`;
   const info = [...p.spec, ...p.fits.slice(0, 6)];
   const vs = p.v.map((v, i) => {
     const k = vkey(p, v, i), q = cart[k] || 0, d = discount(v);
-    const price = v.price > 0 ? (d ? `<s>${money(v.old)}</s><em>−${d}%</em>` : "") + `<b>${moneyH(v.price)}${v.perL ? "<small>/L</small>" : ""}</b>` + moveHTML(v, "chg") : `<b class="ask">Narxini so'rang</b>`;
-    return `<div class="lv${q ? " sel" : ""}"><div class="lv-s"><b>${esc(v.size)}</b>${boxBtn(k, v)}</div><div class="lv-p">${price}</div>${v.price > 0 ? stepHTML(k, q) : ""}</div>`;
+    const price = v.price > 0 ? (d ? `<s>${money(v.old)}</s><em>−${d}%</em>` : "") + `<b>${moneyH(v.price)}${v.perL ? `<small>/${uu("L")}</small>` : ""}</b>` + moveHTML(v, "chg") : `<b class="ask">${tr("Narxini so'rang", "Цена по запросу")}</b>`;
+    return `<div class="lv${q ? " sel" : ""}"><div class="lv-s"><b>${esc(tx(v.size))}</b>${boxBtn(k, v)}</div><div class="lv-p">${price}</div>${v.price > 0 ? stepHTML(k, q) : ""}</div>`;
   }).join("");
   return `<div class="lr" id="${inDlg ? "a" : "l"}-${p.id}">${im}
-    <div class="lr-t"><small><span>${esc(p.brand)}</span>${flag(p.origin)}${tags}${p.eol && inDlg ? `<span class="bdg b-eol">Zaxira tugaguncha</span>` : ""}${badgesHTML(p)}</small><b>${hi(p.name)}${p.line ? `<span class="ln-tag">${esc(p.line)}</span>` : ""}</b>${info.length || p.oem.length ? `<p>${info.map(hi).join(" · ")}${p.oem.length ? `${info.length ? "<br>" : ""}Kross: ${p.oem.map(hi).join(", ")}` : ""}</p>` : ""}${inDlg ? "" : anaBtn(p)}</div>
+    <div class="lr-t"><small><span>${esc(p.brand)}</span>${flag(p.origin)}${tags}${p.eol && inDlg ? `<span class="bdg b-eol">${tr("Zaxira tugaguncha", "Пока есть остаток")}</span>` : ""}${badgesHTML(p)}</small><b>${hi(tx(p.name))}${p.line ? `<span class="ln-tag">${esc(p.line)}</span>` : ""}</b>${info.length || p.oem.length ? `<p>${info.map(s => hi(tx(s))).join(" · ")}${p.oem.length ? `${info.length ? "<br>" : ""}${tr("Kross", "Кросс-номера")}: ${p.oem.map(hi).join(", ")}` : ""}</p>` : ""}${inDlg ? "" : anaBtn(p)}</div>
     <div class="lr-vs">${vs}</div></div>`;
 }
 function cardHTML(p) {
   const fits = p.fits.length;
   return `<article class="card" id="p-${p.id}">
-    <div class="c-head"><div class="c-top"><span class="c-brand">${esc(p.brand)}</span>${COUNTRIES[p.origin] ? `<span class="c-org" title="Ishlab chiqarilgan: ${esc(COUNTRIES[p.origin].full)}">${flag(p.origin)}<span>${esc(COUNTRIES[p.origin].name)}</span></span>` : ""}${badgesHTML(p)}</div><h3>${hi(p.name)}${p.line ? `<span class="ln-tag">${esc(p.line)}</span>` : ""}</h3></div>
+    <div class="c-head"><div class="c-top"><span class="c-brand">${esc(p.brand)}</span>${COUNTRIES[p.origin] ? `<span class="c-org" title="${tr("Ishlab chiqarilgan", "Производство")}: ${esc(ctry(p.origin, true))}">${flag(p.origin)}<span>${esc(ctry(p.origin))}</span></span>` : ""}${badgesHTML(p)}</div><h3>${hi(tx(p.name))}${p.line ? `<span class="ln-tag">${esc(p.line)}</span>` : ""}</h3></div>
     <div class="c-mid">
-      <div class="c-specs">${p.spec.length ? `<small>${p.cat === "filter" ? "Turi" : "Standartlar"}</small><ul>${p.spec.map(s => `<li>${hi(s)}</li>`).join("")}</ul>` : ""}
-      ${fits ? `<small>Mos mashinalar</small><ul class="fits">${p.fits.map(f => `<li>${hi(f)}</li>`).join("")}${fits > 4 ? `<li class="mo">+${fits - 4}</li>` : ""}</ul>` : ""}
-      ${p.oem.length ? `<small>Kross raqamlar</small><ul class="fits">${p.oem.map(f => `<li>${hi(f)}</li>`).join("")}${p.oem.length > 4 ? `<li class="mo">+${p.oem.length - 4}</li>` : ""}</ul>` : ""}</div>
-      <button class="zoom" type="button" data-z="${p.id}" aria-label="${esc(p.name)} rasmini kattalashtirish"><img src="${esc(thumb(p.img))}" data-full="${esc(p.img)}" alt="${esc(p.brand + " " + p.name)}" loading="lazy" decoding="async" onerror="if(this.src.indexOf(this.dataset.full)<0)this.src=this.dataset.full"><span class="zi">${ICON_Z}</span></button>
+      <div class="c-specs">${p.spec.length ? `<small>${p.cat === "filter" ? tr("Turi", "Тип") : tr("Standartlar", "Стандарты")}</small><ul>${p.spec.map(s => `<li>${hi(tx(s))}</li>`).join("")}</ul>` : ""}
+      ${fits ? `<small>${tr("Mos mashinalar", "Подходит для")}</small><ul class="fits">${p.fits.map(f => `<li>${hi(f)}</li>`).join("")}${fits > 4 ? `<li class="mo">+${fits - 4}</li>` : ""}</ul>` : ""}
+      ${p.oem.length ? `<small>${tr("Kross raqamlar", "Кросс-номера")}</small><ul class="fits">${p.oem.map(f => `<li>${hi(f)}</li>`).join("")}${p.oem.length > 4 ? `<li class="mo">+${p.oem.length - 4}</li>` : ""}</ul>` : ""}</div>
+      <button class="zoom" type="button" data-z="${p.id}" aria-label="${esc(tr(p.name + " rasmini kattalashtirish", "Увеличить фото: " + tx(p.name)))}"><img src="${esc(thumb(p.img))}" data-full="${esc(p.img)}" alt="${esc(p.brand + " " + p.name)}" loading="lazy" decoding="async" onerror="if(this.src.indexOf(this.dataset.full)<0)this.src=this.dataset.full"><span class="zi">${ICON_Z}</span></button>
     </div>
     ${(a => a ? `<div class="c-ana">${a}</div>` : "")(anaBtn(p))}
     <div class="c-price">${(b => p.v.map((v, i) => rowHTML(p, v, i, b)).join(""))(bestIdx(p))}</div>
@@ -928,6 +1005,7 @@ function readUrl() {
 }
 function writeUrl() {
   const u = new URLSearchParams();
+  if (st.lang === "ru") u.set("lang", "ru");
   if (st.view === "eol") u.set("tab", "eol");
   if (st.brand !== "all") u.set("brand", st.brand);
   if (st.cat !== "all") u.set("cat", st.cat);
@@ -940,8 +1018,8 @@ function writeUrl() {
 function viewsUI() {
   const v = $("#views"); v.hidden = !EOL.length;
   if (!EOL.length) return;
-  v.innerHTML = `<button type="button" class="vw${st.view === "main" ? " on" : ""}" data-view="main" aria-pressed="${st.view === "main"}">Asosiy katalog <span>${MAIN.length}</span></button>` +
-    `<button type="button" class="vw eol${st.view === "eol" ? " on" : ""}" data-view="eol" aria-pressed="${st.view === "eol"}"><i></i>Liniyadan chiqadigan <span>${EOL.length}</span></button>`;
+  v.innerHTML = `<button type="button" class="vw${st.view === "main" ? " on" : ""}" data-view="main" aria-pressed="${st.view === "main"}">${tr("Asosiy katalog", "Основной каталог")} <span>${MAIN.length}</span></button>` +
+    `<button type="button" class="vw eol${st.view === "eol" ? " on" : ""}" data-view="eol" aria-pressed="${st.view === "eol"}"><i></i>${tr("Liniyadan chiqadigan", "Выводятся из линейки")} <span>${EOL.length}</span></button>`;
 }
 function setView(v) {
   if (st.view === v) return;
@@ -957,19 +1035,19 @@ function render() {
   const filtered = st.brand !== "all" || st.cat !== "all" || st.car || st.visc || st.q;
   // a search in one section tells how many it found in the other
   const other = st.q && EOL.length ? pool(null, eol ? MAIN : EOL).length : 0;
-  $("#count").innerHTML = `<span><b>${VIS.length}</b> ta mahsulot${eol ? " liniyadan chiqmoqda" : ""}</span>${filtered ? `<button type="button" id="reset2">Filtrlarni tozalash</button>` : ""}` +
-    (other ? `<button type="button" class="${eol ? "" : "eolhit"}" data-view="${eol ? "main" : "eol"}">${eol ? "Asosiy katalogda" : "Liniyadan chiqadiganlarda"} yana ${other} ta</button>` : "");
+  $("#count").innerHTML = `<span><b>${VIS.length}</b> ${tr("ta mahsulot" + (eol ? " liniyadan chiqmoqda" : ""), ruPl(VIS.length, "товар", "товара", "товаров") + (eol ? " выводятся из линейки" : ""))}</span>${filtered ? `<button type="button" id="reset2">${tr("Filtrlarni tozalash", "Сбросить фильтры")}</button>` : ""}` +
+    (other ? `<button type="button" class="${eol ? "" : "eolhit"}" data-view="${eol ? "main" : "eol"}">${tr(`${eol ? "Asosiy katalogda" : "Liniyadan chiqadiganlarda"} yana ${other} ta`, `${eol ? "В основном каталоге" : "Среди выводимых из линейки"} ещё ${other}`)}</button>` : "");
   if (!VIS.length) {
-    $("#list").innerHTML = `<div class="empty"><b>Hech narsa topilmadi</b>Qidiruvni qisqartiring yoki filtrlarni tozalang.<br><br><button class="btn" type="button" id="reset">Filtrlarni tozalash</button></div>`;
+    $("#list").innerHTML = `<div class="empty"><b>${tr("Hech narsa topilmadi", "Ничего не найдено")}</b>${tr("Qidiruvni qisqartiring yoki filtrlarni tozalang.", "Сократите запрос или сбросьте фильтры.")}<br><br><button class="btn" type="button" id="reset">${tr("Filtrlarni tozalash", "Сбросить фильтры")}</button></div>`;
     return;
   }
-  let html = eol ? `<div class="eol-note"><b>Bu tovarlar ishlab chiqarishdan olinmoqda.</b> Ombordagi zaxira tugaguncha sotiladi. Kerakli miqdorni hozir oling — keyin bo'lmaydi.</div>` : "";
+  let html = eol ? `<div class="eol-note">${tr("<b>Bu tovarlar ishlab chiqarishdan olinmoqda.</b> Ombordagi zaxira tugaguncha sotiladi. Kerakli miqdorni hozir oling — keyin bo'lmaydi.", "<b>Эти товары снимаются с производства.</b> Продаются, пока есть остаток на складе. Берите нужное количество сейчас — потом не будет.")}</div>` : "";
   for (const [k, c] of Object.entries(CATS)) {
     const g = VIS.filter(p => p.cat === k).sort((a, b) => viscRank(a._visc) - viscRank(b._visc) || a.name.localeCompare(b.name));
     if (!g.length) continue;
     html += eol
-      ? `<section class="group"><h2>${c.name} <span>${g.length}</span></h2><div class="lgrp">${g.map(p => lrowHTML(p)).join("")}</div></section>`
-      : `<section class="group"><h2>${c.name} <span>${g.length}</span></h2><div class="grid">${g.map(cardHTML).join("")}</div></section>`;
+      ? `<section class="group"><h2>${catN(k)} <span>${g.length}</span></h2><div class="lgrp">${g.map(p => lrowHTML(p)).join("")}</div></section>`
+      : `<section class="group"><h2>${catN(k)} <span>${g.length}</span></h2><div class="grid">${g.map(cardHTML).join("")}</div></section>`;
   }
   $("#list").innerHTML = html;
 }
@@ -1002,7 +1080,8 @@ new ResizeObserver(() => requestAnimationFrame(fitHeader)).observe(h1row);
 document.fonts && document.fonts.ready.then(fitHeader);
 
 /* ---------- dropdowns: our own list, the <select> stays as the source of truth ---------- */
-const DD_TITLE = {cat: "Turkum", visc: "Qovushqoqlik", car: "Mashina"};
+const DD_T = {cat: ["Turkum", "Категория"], visc: ["Qovushqoqlik", "Вязкость"], car: ["Mashina", "Автомобиль"]};
+const ddT = id => DD_T[id] ? tr(...DD_T[id]) : "";
 const ddBg = document.createElement("div"); ddBg.className = "dd-bg"; ddBg.hidden = true; document.body.appendChild(ddBg);
 let ddOpen = null;
 const CHK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
@@ -1015,14 +1094,14 @@ window.addEventListener("scroll", () => { if (ddOpen && innerWidth >= 720) ddClo
 document.querySelectorAll(".sel-row select").forEach(sel => {
   const w = document.createElement("div"); w.className = "dd";
   w.innerHTML = `<button type="button" class="dd-b" aria-haspopup="listbox" aria-expanded="false"><span></span><em></em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>`;
-  const m = document.createElement("div"); m.className = "dd-m"; m.hidden = true; m.setAttribute("role", "listbox"); m.setAttribute("aria-label", DD_TITLE[sel.id] || "");
+  const m = document.createElement("div"); m.className = "dd-m"; m.hidden = true; m.setAttribute("role", "listbox"); m.setAttribute("aria-label", ddT(sel.id));
   document.body.appendChild(m);
   sel.before(w); w.appendChild(sel);
   const b = w.querySelector(".dd-b");
   const sync = () => {
     const o = sel.options[sel.selectedIndex]; const [n, c] = splitN(o ? o.text : "");
     b.querySelector("span").textContent = n; b.querySelector("em").textContent = sel.selectedIndex > 0 ? c : "";
-    b.setAttribute("aria-label", sel.selectedIndex > 0 ? (DD_TITLE[sel.id] || "") + ": " + n : n);
+    b.setAttribute("aria-label", sel.selectedIndex > 0 ? ddT(sel.id) + ": " + n : n);
     w.classList.toggle("on", sel.selectedIndex > 0); w.hidden = sel.hidden;
   };
   new MutationObserver(sync).observe(sel, {childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"]});
@@ -1030,9 +1109,9 @@ document.querySelectorAll(".sel-row select").forEach(sel => {
   b.addEventListener("click", () => {
     if (ddOpen && ddOpen.w === w) return ddClose();
     ddClose();
-    m.innerHTML = `<div class="dd-h">${esc(DD_TITLE[sel.id] || "")}<button type="button" aria-label="Yopish">×</button></div>` + [...sel.options].map((o, i) => {
+    m.innerHTML = `<div class="dd-h">${esc(ddT(sel.id))}<button type="button" aria-label="${tr("Yopish", "Закрыть")}">×</button></div>` + [...sel.options].map((o, i) => {
       const [n, c] = splitN(o.text), on = i === sel.selectedIndex;
-      return `${i === 1 ? '<div class="dd-sep"></div>' : ""}<button type="button" role="option" class="dd-o${i ? "" : " first"}" data-v="${esc(o.value)}" aria-selected="${on}"><i>${on ? CHK : ""}</i><span>${i ? esc(n) : "Hammasi"}</span><em>${esc(c)}</em></button>`;
+      return `${i === 1 ? '<div class="dd-sep"></div>' : ""}<button type="button" role="option" class="dd-o${i ? "" : " first"}" data-v="${esc(o.value)}" aria-selected="${on}"><i>${on ? CHK : ""}</i><span>${i ? esc(n) : tr("Hammasi", "Все")}</span><em>${esc(c)}</em></button>`;
     }).join("");
     const r = b.getBoundingClientRect(), mw = Math.max(r.width, 230);
     m.style.left = Math.max(10, Math.min(r.left, innerWidth - mw - 10)) + "px"; m.style.top = (r.bottom + 6) + "px"; m.style.minWidth = mw + "px";
@@ -1063,6 +1142,15 @@ $("#curBtn").addEventListener("click", () => {
   applyCfg(); render(); updateBar();
 });
 
+$("#langBtn").addEventListener("click", () => {
+  st.lang = st.lang === "ru" ? "uz" : "ru";
+  try { localStorage.setItem("kat-lang", st.lang); } catch (e) {}
+  i18nStatic(); applyCfg(); brandUI(); buildFilters(); render(); updateBar();
+  if (dlg.open) fillDlg();
+  if (dAna.open && BYID.get(anaFor)) openAna(BYID.get(anaFor));
+  if (!$("#inv").hidden) renderInv();
+});
+
 $("#litBtn").addEventListener("click", () => {
   st.lit = !st.lit;
   try { localStorage.setItem("kat-lit", st.lit ? "1" : "0"); } catch (e) {}
@@ -1083,7 +1171,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest("button[data-d]"); if (!b) return;
   const before = cart[b.dataset.k] || 0;
   setQty(b.dataset.k, before + +b.dataset.d);
-  if (b.classList.contains("box")) toast(`+${b.dataset.d} dona (1 karobka). Jami: ${cart[b.dataset.k] || 0}`);
+  if (b.classList.contains("box")) toast(tr(`+${b.dataset.d} dona (1 karobka). Jami: ${cart[b.dataset.k] || 0}`, `+${b.dataset.d} шт (1 коробка). Всего: ${cart[b.dataset.k] || 0}`));
 });
 document.addEventListener("change", e => { if (e.target.matches("input[data-k]")) setQty(e.target.dataset.k, +e.target.value); });
 document.addEventListener("focusin", e => { if (e.target.matches("input[data-k]")) e.target.select(); });
@@ -1095,36 +1183,37 @@ function cartLines() {
   }).filter(Boolean);
 }
 // "2 karobka" / "1 karobka + 4" when a line is ordered in boxes
-const boxTxt = l => l.v.pack > 1 && l.q >= l.v.pack ? `${Math.floor(l.q / l.v.pack)} karobka${l.q % l.v.pack ? " + " + (l.q % l.v.pack) : ""}` : "";
+const boxTxt = l => l.v.pack > 1 && l.q >= l.v.pack ? `${Math.floor(l.q / l.v.pack)} ${tr("karobka", "кор.")}${l.q % l.v.pack ? " + " + (l.q % l.v.pack) : ""}` : "";
 function updateBar() {
   const T = totals();
   $("#obar").classList.toggle("off", !T.L.length);
-  $("#oInfo").textContent = T.L.length ? [`${T.L.length} xil · ${T.n} dona`, T.pct ? `−${T.pct}% chegirma` : T.next ? `yana ${money(T.next.from - T.sum)} → −${T.next.pct}%` : ""].filter(Boolean).join(" · ") : "Savat bo'sh";
+  $("#oInfo").textContent = T.L.length ? [`${xil(T.L.length)} · ${dona(T.n)}`, T.pct ? tr(`−${T.pct}% chegirma`, `скидка −${T.pct}%`) : T.next ? `${tr("yana", "ещё")} ${money(T.next.from - T.sum)} → −${T.next.pct}%` : ""].filter(Boolean).join(" · ") : tr("Savat bo'sh", "Корзина пуста");
   $("#oSum").textContent = money(T.pay);
   if ($("#dAna").open) anaSum();
   againUI();
 }
-$("#oClear").addEventListener("click", async () => { if (!(await ask({title: "Savatni tozalash", text: "Tanlangan barcha mahsulotlar savatdan olib tashlanadi.", ok: "Tozalash", danger: true}))) return; Object.keys(cart).forEach(k => delete cart[k]); cartP = {}; saveCart(); render(); updateBar(); });
+$("#oClear").addEventListener("click", async () => { if (!(await ask({title: tr("Savatni tozalash", "Очистить корзину"), text: tr("Tanlangan barcha mahsulotlar savatdan olib tashlanadi.", "Все выбранные товары будут удалены из корзины."), ok: tr("Tozalash", "Очистить"), cancel: tr("Bekor qilish", "Отмена"), danger: true}))) return; Object.keys(cart).forEach(k => delete cart[k]); cartP = {}; saveCart(); render(); updateBar(); });
 
 /* ---------- analog panel ---------- */
 const dAna = $("#dAna");
 let anaFor = null;
 function anaSum() {
   const T = totals();
-  $("#anaSum").innerHTML = T.L.length ? `Savatda ${T.L.length} xil, ${T.n} dona<b>${money(T.pay)}</b>` : "Savat bo'sh";
+  $("#anaSum").innerHTML = T.L.length ? `${tr("Savatda", "В корзине")} ${xil(T.L.length)}, ${dona(T.n)}<b>${money(T.pay)}</b>` : tr("Savat bo'sh", "Корзина пуста");
 }
 function openAna(p) {
   anaFor = p.id;
   const A = analogsOf(p), m = A.filter(x => !x.eol), cp = x => (cmpPrice(x) || {x: 1e9}).x;
   // stock being cleared goes first, cheapest first: it has to sell out
   const e = A.filter(x => x.eol).sort((a, b) => cp(a) - cp(b));
-  const T = tierMap([p, ...A]), tag = x => T.has(x.id) ? `<span class="bdg ${TIERS[T.get(x.id)][1]}">${TIERS[T.get(x.id)][0]}</span>` : "";
-  const tags = x => { const c = x.eol && !p.eol ? cheaperPct(x, p) : 0; return (c ? `<span class="bdg b-ch">Arzonroq −${c}%</span>` : "") + tag(x); };
-  $("#anaT").textContent = "Analoglar";
-  $("#anaB").innerHTML = `<p class="a-sub"><b>${esc(p.brand + " " + p.name + (p.line ? " " + p.line : ""))}</b>${T.has(p.id) ? " " + tag(p) : ""} o'rniga olish mumkin bo'lgan tovarlar</p>` +
-    (T.size ? `<p class="a-tiers">${TIERS.map(([n, c], i) => `<span><span class="bdg ${c}">${n}</span>${["eng qimmat", "o'rtacha", "eng arzon"][i]} narx</span>`).join("")}</p>` : "") +
-    (e.length ? `<h3 class="a-h eol">Liniyadan chiqadigan <span>${e.length} · zaxira tugaguncha, arzonidan boshlab</span></h3><div class="lgrp">${e.map(x => lrowHTML(x, true, tags(x))).join("")}</div>` : "") +
-    (m.length ? `<h3 class="a-h">Asosiy katalogda <span>${m.length}</span></h3><div class="lgrp">${m.map(x => lrowHTML(x, true, tags(x))).join("")}</div>` : "");
+  const T = tierMap([p, ...A]), tag = x => T.has(x.id) ? `<span class="bdg ${TIERS[T.get(x.id)][1]}">${tierN(T.get(x.id))}</span>` : "";
+  const tags = x => { const c = x.eol && !p.eol ? cheaperPct(x, p) : 0; return (c ? `<span class="bdg b-ch">${tr("Arzonroq", "Дешевле")} −${c}%</span>` : "") + tag(x); };
+  $("#anaT").textContent = tr("Analoglar", "Аналоги");
+  const me = `<b>${esc(p.brand + " " + tx(p.name) + (p.line ? " " + p.line : ""))}</b>${T.has(p.id) ? " " + tag(p) : ""}`;
+  $("#anaB").innerHTML = `<p class="a-sub">${tr(me + " o'rniga olish mumkin bo'lgan tovarlar", "Чем можно заменить " + me)}</p>` +
+    (T.size ? `<p class="a-tiers">${TIERS.map(([n, c], i) => `<span><span class="bdg ${c}">${tierN(i)}</span>${tr(["eng qimmat", "o'rtacha", "eng arzon"][i] + " narx", ["самая высокая", "средняя", "самая низкая"][i] + " цена")}</span>`).join("")}</p>` : "") +
+    (e.length ? `<h3 class="a-h eol">${tr("Liniyadan chiqadigan", "Выводятся из линейки")} <span>${e.length} · ${tr("zaxira tugaguncha, arzonidan boshlab", "пока есть остаток, от дешёвых")}</span></h3><div class="lgrp">${e.map(x => lrowHTML(x, true, tags(x))).join("")}</div>` : "") +
+    (m.length ? `<h3 class="a-h">${tr("Asosiy katalogda", "В основном каталоге")} <span>${m.length}</span></h3><div class="lgrp">${m.map(x => lrowHTML(x, true, tags(x))).join("")}</div>` : "");
   anaSum();
   if (!dAna.open) dAna.showModal();
   $("#anaB").scrollTop = 0;
@@ -1149,8 +1238,8 @@ function againUI() {
   const o = orders[0], el = $("#again");
   if (!o || Object.keys(cart).length || st.view !== "main") { el.innerHTML = ""; return; }
   el.innerHTML = `<div class="again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg>` +
-    `<div><b>Oldingi buyurtmangiz</b>${esc(fmtD(o.at))} · ${o.lines.length} xil, ${o.n} dona · ${USD(o.sum)}</div>` +
-    `<span class="ag-b">${orders.length > 1 ? `<button class="btn" type="button" data-hist>Tarix</button>` : ""}<button class="btn btn-ink" type="button" data-again="0">Takrorlash</button></span></div>`;
+    `<div><b>${tr("Oldingi buyurtmangiz", "Ваш предыдущий заказ")}</b>${esc(fmtD(o.at))} · ${xil(o.lines.length)}, ${dona(o.n)} · ${USD(o.sum)}</div>` +
+    `<span class="ag-b">${orders.length > 1 ? `<button class="btn" type="button" data-hist>${tr("Tarix", "История")}</button>` : ""}<button class="btn btn-ink" type="button" data-again="0">${tr("Takrorlash", "Повторить")}</button></span></div>`;
 }
 function repeat(i) {
   const o = orders[i]; if (!o) return;
@@ -1163,10 +1252,10 @@ function repeat(i) {
   }
   saveCart(); render(); updateBar();
   if ($("#dHist").open) $("#dHist").close();
-  toast(ok ? `${ok} xil savatga qo'shildi. Miqdorlarni tekshirib, «Buyurtma» ni bosing.` + (miss ? ` ${miss} xil hozir sotuvda yo'q.` : "") : "Bu buyurtmadagi tovarlar hozir sotuvda yo'q");
+  toast(ok ? tr(`${ok} xil savatga qo'shildi. Miqdorlarni tekshirib, «Buyurtma» ni bosing.`, `${ok} поз. добавлено в корзину. Проверьте количество и нажмите «Заказать».`) + (miss ? tr(` ${miss} xil hozir sotuvda yo'q.`, ` ${miss} поз. сейчас нет в продаже.`) : "") : tr("Bu buyurtmadagi tovarlar hozir sotuvda yo'q", "Товаров из этого заказа сейчас нет в продаже"));
 }
 function histUI() {
-  $("#histL").innerHTML = orders.map((o, i) => `<li><b>${esc(fmtD(o.at))} · ${USD(o.sum)}</b><small>${o.lines.length} xil, ${o.n} dona: ${esc(o.lines.slice(0, 4).map(x => x[2] + " " + x[3] + " ×" + x[1]).join("; "))}${o.lines.length > 4 ? "…" : ""}</small><button class="btn btn-ink" type="button" data-again="${i}">Savatga</button></li>`).join("");
+  $("#histL").innerHTML = orders.map((o, i) => `<li><b>${esc(fmtD(o.at))} · ${USD(o.sum)}</b><small>${xil(o.lines.length)}, ${dona(o.n)}: ${esc(o.lines.slice(0, 4).map(x => x[2] + " " + x[3] + " ×" + x[1]).join("; "))}${o.lines.length > 4 ? "…" : ""}</small><button class="btn btn-ink" type="button" data-again="${i}">${tr("Savatga", "В корзину")}</button></li>`).join("");
   $("#dHist").showModal();
 }
 document.addEventListener("click", e => {
@@ -1189,16 +1278,16 @@ $("#cNew").addEventListener("click", () => {
   $("#fErr").textContent = ""; cNewUI(); $("#cName").focus();
 });
 $("#cNote").value = "";
-const lineName = l => `${l.p.brand} ${l.p.name}${l.p.line ? " " + l.p.line : ""}`;
-const lineSize = l => [l.v.size, l.v.pack ? l.v.pack + "× karobka" : ""].filter(Boolean).join(" · ");
+const lineName = l => `${l.p.brand} ${tx(l.p.name)}${l.p.line ? " " + l.p.line : ""}`;
+const lineSize = l => [tx(l.v.size), l.v.pack ? l.v.pack + tr("× karobka", " шт/кор.") : ""].filter(Boolean).join(" · ");
 function fillDlg() {
   const T = totals(), L = T.L;
-  $("#lines").innerHTML = L.map(l => `<li><b>${esc(lineName(l))}</b><small>${esc(lineSize(l))} · ${l.q}${boxTxt(l) ? " dona (" + boxTxt(l) + ")" : ""} × ${money(unit(l.v))}</small><span class="t">${money(l.sum)}</span><button class="rm" type="button" data-rm="${l.k}">Olib tashlash</button></li>`).join("");
+  $("#lines").innerHTML = L.map(l => `<li><b>${esc(lineName(l))}</b><small>${esc(lineSize(l))} · ${l.q}${boxTxt(l) ? " " + tr("dona", "шт") + " (" + boxTxt(l) + ")" : ""} × ${money(unit(l.v))}</small><span class="t">${money(l.sum)}</span><button class="rm" type="button" data-rm="${l.k}">${tr("Olib tashlash", "Удалить")}</button></li>`).join("");
   $("#dDisc").hidden = !T.pct;
-  $("#dDisc").innerHTML = T.pct ? `<span>Hajm uchun chegirma −${T.pct}%</span><span>−${money(T.disc)}</span>` : "";
+  $("#dDisc").innerHTML = T.pct ? `<span>${tr("Hajm uchun chegirma", "Скидка за объём")} −${T.pct}%</span><span>−${money(T.disc)}</span>` : "";
   $("#dTot").innerHTML = money(T.pay) + (st.cur === "USD" && CFG.rate > 0 ? `<small>≈ ${money(T.pay, "UZS")}</small>` : "");
   $("#dNext").hidden = !T.next;
-  $("#dNext").innerHTML = T.next ? `Yana <b>${money(T.next.from - T.sum)}</b> lik tovar qo'shsangiz, <b>−${T.next.pct}%</b> chegirma bo'ladi.` : "";
+  $("#dNext").innerHTML = T.next ? tr(`Yana <b>${money(T.next.from - T.sum)}</b> lik tovar qo'shsangiz, <b>−${T.next.pct}%</b> chegirma bo'ladi.`, `Добавьте товаров ещё на <b>${money(T.next.from - T.sum)}</b> — скидка будет <b>−${T.next.pct}%</b>.`) : "";
   if (!L.length) dlg.close();
 }
 $("#oOpen").addEventListener("click", () => { fillDlg(); $("#fErr").textContent = ""; dlg.showModal(); });
@@ -1213,19 +1302,19 @@ const fmtDT = d => `${pad2(d.getDate())}.${pad2(d.getMonth() + 1)}.${d.getFullYe
 const fileStamp = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}_${pad2(d.getHours())}-${pad2(d.getMinutes())}`;
 function orderText(d) {
   const c = cust(), T = totals(), L = T.L;
-  return [`Buyurtma — ${CFG.company || ""}`, fmtDT(d || new Date()),
-    c.name && "Mijoz: " + c.name, c.phone && "Tel: " + c.phone, c.addr && "Manzil: " + c.addr, c.note && "Izoh: " + c.note, "",
+  return [`${tr("Buyurtma", "Заказ")} — ${CFG.company || ""}`, fmtDT(d || new Date()),
+    c.name && tr("Mijoz: ", "Клиент: ") + c.name, c.phone && tr("Tel: ", "Тел.: ") + c.phone, c.addr && tr("Manzil: ", "Адрес: ") + c.addr, c.note && tr("Izoh: ", "Комментарий: ") + c.note, "",
     ...L.map((l, i) => `${i + 1}) ${lineName(l)}, ${lineSize(l)}${l.v.code ? " [" + l.v.code + "]" : ""}\n    ${l.q}${boxTxt(l) ? " (" + boxTxt(l) + ")" : ""} × ${USD(unit(l.v))} = ${USD(l.sum)}`),
-    "", T.pct ? `Summa: ${USD(T.sum)}` : false, T.pct ? `Chegirma −${T.pct}%: −${USD(T.disc)}` : false, "Jami: " + USD(T.pay),
-    `Narxlar ${fmtDate(CFG.updated)} holatiga`].filter(x => x !== false && x !== "").join("\n");
+    "", T.pct ? `${tr("Summa", "Сумма")}: ${USD(T.sum)}` : false, T.pct ? `${tr("Chegirma", "Скидка")} −${T.pct}%: −${USD(T.disc)}` : false, tr("Jami: ", "Итого: ") + USD(T.pay),
+    tr(`Narxlar ${fd()} holatiga`, `Цены на ${fd()}`)].filter(x => x !== false && x !== "").join("\n");
 }
 function validate() {
-  const bad = [["cName", "mijoz nomi"], ["cPhone", "telefon"]].filter(([id]) => !$("#" + id).value.trim());
+  const bad = [["cName", tr("mijoz nomi", "название клиента")], ["cPhone", tr("telefon", "телефон")]].filter(([id]) => !$("#" + id).value.trim());
   ["cName", "cPhone"].forEach(id => $("#" + id).parentElement.classList.toggle("err-f", bad.some(b => b[0] === id)));
   if ((($("#cPhone").value.match(/\d/g) || []).length) && ($("#cPhone").value.match(/\d/g) || []).length < 9) {
-    $("#cPhone").parentElement.classList.add("err-f"); $("#fErr").textContent = "Telefon raqami to'liq emas"; $("#cPhone").focus(); return false;
+    $("#cPhone").parentElement.classList.add("err-f"); $("#fErr").textContent = tr("Telefon raqami to'liq emas", "Номер телефона неполный"); $("#cPhone").focus(); return false;
   }
-  $("#fErr").textContent = bad.length ? "Iltimos, " + bad.map(b => b[1]).join(" va ") + "ni yozing" : "";
+  $("#fErr").textContent = bad.length ? tr("Iltimos, " + bad.map(b => b[1]).join(" va ") + "ni yozing", "Пожалуйста, укажите " + bad.map(b => b[1]).join(" и ")) : "";
   if (bad.length) { $("#" + bad[0][0]).focus(); return false; }
   try { localStorage.setItem("kat-cust", JSON.stringify(cust())); } catch (e) {}
   return true;
@@ -1247,10 +1336,10 @@ async function shareFile(blob, name, text) {
   try {
     if (blob.type === "image/png" && navigator.clipboard && window.ClipboardItem) {
       await navigator.clipboard.write([new ClipboardItem({"image/png": blob})]);
-      toast("Rasm yuklab olindi va nusxalandi. Telegram chatida Ctrl+V bosing."); return;
+      toast(tr("Rasm yuklab olindi va nusxalandi. Telegram chatida Ctrl+V bosing.", "Картинка скачана и скопирована. Нажмите Ctrl+V в чате Telegram.")); return;
     }
   } catch (e) {}
-  toast("Rasm yuklab olindi. Uni Telegram chatiga yuboring.");
+  toast(tr("Rasm yuklab olindi. Uni Telegram chatiga yuboring.", "Картинка скачана. Отправьте её в чат Telegram."));
 }
 const toBlob = (c, type, q) => new Promise(r => c.toBlob(r, type, q));
 // minimal PDF: one full-page JPEG per A4 page
@@ -1318,8 +1407,8 @@ async function invoicePages() {
   const COL = {n: M, name: M + 56, qty: PW - M - 340, price: PW - M - 180, sum: PW - M};
   const head = () => {
     P.x.font = F(600, 20); P.x.fillStyle = MUTED;
-    P.x.textAlign = "left"; P.x.fillText("№", COL.n, y); P.x.fillText("Mahsulot", COL.name, y);
-    P.x.textAlign = "right"; P.x.fillText("Soni", COL.qty, y); P.x.fillText("Narxi", COL.price, y); P.x.fillText("Summa", COL.sum, y);
+    P.x.textAlign = "left"; P.x.fillText("№", COL.n, y); P.x.fillText(tr("Mahsulot", "Товар"), COL.name, y);
+    P.x.textAlign = "right"; P.x.fillText(tr("Soni", "Кол-во"), COL.qty, y); P.x.fillText(tr("Narxi", "Цена"), COL.price, y); P.x.fillText(tr("Summa", "Сумма"), COL.sum, y);
     y += 14; P.x.fillStyle = INK; P.x.fillRect(M, y, PW - 2 * M, 2); y += 34;
   };
   const newPage = first => {
@@ -1328,11 +1417,11 @@ async function invoicePages() {
     if (first) {
       if (logo) fitImg(x, logo, M, y, 260, 80); else { x.font = F(800, 40); x.fillStyle = INK; x.fillText(CFG.company || "", M, y + 50); }
       x.font = F(400, 22); x.fillStyle = MUTED; x.textAlign = "left";
-      if (CFG.phone) x.fillText("Tel: " + CFG.phone, M, y + 116);
-      x.textAlign = "right"; x.fillStyle = INK; x.font = F(800, 50); x.fillText("NAKLADNOY", PW - M, y + 46);
+      if (CFG.phone) x.fillText(tr("Tel: ", "Тел.: ") + CFG.phone, M, y + 116);
+      x.textAlign = "right"; x.fillStyle = INK; x.font = F(800, 50); x.fillText(tr("NAKLADNOY", "НАКЛАДНАЯ"), PW - M, y + 46);
       x.font = F(600, 24); x.fillStyle = MUTED; x.fillText(fmtDT(invAt), PW - M, y + 84);
       y += 140; x.fillStyle = RED; x.fillRect(M, y, PW - 2 * M, 6); y += 50;
-      const meta = [["Mijoz", c.name], ["Telefon", c.phone], ["Manzil", c.addr], ["Izoh", c.note]];
+      const meta = [[tr("Mijoz", "Клиент"), c.name], [tr("Telefon", "Телефон"), c.phone], [tr("Manzil", "Адрес"), c.addr], [tr("Izoh", "Комментарий"), c.note]];
       for (let r = 0; r < 2; r++) {
         let h = 0;
         for (let k = 0; k < 2; k++) {
@@ -1346,7 +1435,7 @@ async function invoicePages() {
       }
       y += 16;
     } else {
-      x.textAlign = "left"; x.font = F(700, 24); x.fillStyle = MUTED; x.fillText(`Nakladnoy, ${fmtDT(invAt)} — davomi`, M, y + 10); y += 60;
+      x.textAlign = "left"; x.font = F(700, 24); x.fillStyle = MUTED; x.fillText(tr(`Nakladnoy, ${fmtDT(invAt)} — davomi`, `Накладная, ${fmtDT(invAt)} — продолжение`), M, y + 10); y += 60;
     }
     head();
   };
@@ -1370,18 +1459,18 @@ async function invoicePages() {
   if (y + 420 > PH - M) newPage(false);
   const x = P.x; y += 10;
   x.textAlign = "right"; x.font = F(400, 22); x.fillStyle = MUTED;
-  x.fillText(`${L.length} xil, ${T.n} dona`, PW - M, y); y += 22;
+  x.fillText(`${xil(L.length)}, ${dona(T.n)}`, PW - M, y); y += 22;
   if (T.pct) {
-    y += 34; x.font = F(600, 24); x.fillStyle = INK; x.fillText(USD(T.sum), PW - M, y); x.textAlign = "left"; x.fillText("Summa", PW - M - 460, y);
-    y += 38; x.fillStyle = "#13803a"; x.fillText(`Chegirma −${T.pct}%`, PW - M - 460, y); x.textAlign = "right"; x.fillText("−" + USD(T.disc), PW - M, y);
+    y += 34; x.font = F(600, 24); x.fillStyle = INK; x.fillText(USD(T.sum), PW - M, y); x.textAlign = "left"; x.fillText(tr("Summa", "Сумма"), PW - M - 460, y);
+    y += 38; x.fillStyle = "#13803a"; x.fillText(`${tr("Chegirma", "Скидка")} −${T.pct}%`, PW - M - 460, y); x.textAlign = "right"; x.fillText("−" + USD(T.disc), PW - M, y);
     y += 18;
   }
   x.fillStyle = INK; x.fillRect(PW - M - 460, y, 460, 2); y += 52;
   x.font = F(800, 40); x.fillText(USD(T.pay), PW - M, y);
-  x.textAlign = "left"; x.font = F(800, 30); x.fillText("Jami", PW - M - 460, y);
-  y += 56; x.font = F(400, 20); x.fillStyle = MUTED; x.fillText(`Narxlar ${fmtDate(CFG.updated)} holatidagi katalog bo'yicha, AQSh dollarida.`, M, y);
+  x.textAlign = "left"; x.font = F(800, 30); x.fillText(tr("Jami", "Итого"), PW - M - 460, y);
+  y += 56; x.font = F(400, 20); x.fillStyle = MUTED; x.fillText(tr(`Narxlar ${fd()} holatidagi katalog bo'yicha, AQSh dollarida.`, `Цены по каталогу на ${fd()}, в долларах США.`), M, y);
   y += 110; x.fillStyle = INK;
-  [["Topshirdi (imzo)", M], ["Qabul qildi (imzo)", PW / 2 + 30]].forEach(([t, bx]) => { x.fillRect(bx, y, PW / 2 - M - 30, 1.5); x.font = F(400, 20); x.fillStyle = MUTED; x.fillText(t, bx, y + 30); x.fillStyle = INK; });
+  [[tr("Topshirdi (imzo)", "Сдал (подпись)"), M], [tr("Qabul qildi (imzo)", "Принял (подпись)"), PW / 2 + 30]].forEach(([t, bx]) => { x.fillRect(bx, y, PW / 2 - M - 30, 1.5); x.font = F(400, 20); x.fillStyle = MUTED; x.fillText(t, bx, y + 30); x.fillStyle = INK; });
   P.end = y + 60;
   if (pages.length > 1) pages.forEach((p, i) => { p.x.textAlign = "right"; p.x.font = F(400, 18); p.x.fillStyle = MUTED; p.x.fillText(`${i + 1} / ${pages.length}`, PW - M, PH - 40); });
   return pages;
@@ -1396,10 +1485,10 @@ function stack(pages) {
 }
 async function busy(btn, fn) {
   if (btn.disabled) return;
-  const html = btn.innerHTML; btn.disabled = true; btn.textContent = "Tayyorlanmoqda…";
-  try { await fn(); } catch (e) { toast("Xatolik: " + e.message); } finally { btn.disabled = false; btn.innerHTML = html; }
+  const html = btn.innerHTML; btn.disabled = true; btn.textContent = tr("Tayyorlanmoqda…", "Готовится…");
+  try { await fn(); } catch (e) { toast(tr("Xatolik: ", "Ошибка: ") + e.message); } finally { btn.disabled = false; btn.innerHTML = html; }
 }
-const invName = ext => `Nakladnoy_${(cust().name || "mijoz").replace(/[^\p{L}\p{N}]+/gu, "-").slice(0, 30)}_${fileStamp(invAt)}.${ext}`;
+const invName = ext => `${tr("Nakladnoy", "Nakladnaya")}_${(cust().name || tr("mijoz", "klient")).replace(/[^\p{L}\p{N}]+/gu, "-").slice(0, 30)}_${fileStamp(invAt)}.${ext}`;
 async function invPng() { return toBlob(stack(await invoicePages()), "image/png"); }
 async function invPdf() { return makePdf((await invoicePages()).map(p => p.c)); }
 
@@ -1409,24 +1498,24 @@ function renderInv() {
   $("#paper").innerHTML = `
   <div class="p-head">
     <div class="p-org">${CFG.logo ? `<div class="logo-w"><img src="${esc(CFG.logo)}" alt="${esc(CFG.company || "")}"></div><div><span>${esc(CFG.phone || "")}</span></div>` : `<div class="mark">${esc((CFG.company || "K")[0])}</div><div><b>${esc(CFG.company || "")}</b><span>${esc(CFG.phone || "")}</span></div>`}</div>
-    <div class="p-no"><h1>Nakladnoy</h1><div>${fmtDT(invAt)}</div></div>
+    <div class="p-no"><h1>${tr("Nakladnoy", "Накладная")}</h1><div>${fmtDT(invAt)}</div></div>
   </div>
   <div class="p-meta">
-    <div><small>Mijoz</small><b>${esc(c.name || "—")}</b></div>
-    <div><small>Telefon</small><b>${esc(c.phone || "—")}</b></div>
-    <div><small>Manzil</small><b>${esc(c.addr || "—")}</b></div>
-    <div><small>Izoh</small><b>${esc(c.note || "—")}</b></div>
+    <div><small>${tr("Mijoz", "Клиент")}</small><b>${esc(c.name || "—")}</b></div>
+    <div><small>${tr("Telefon", "Телефон")}</small><b>${esc(c.phone || "—")}</b></div>
+    <div><small>${tr("Manzil", "Адрес")}</small><b>${esc(c.addr || "—")}</b></div>
+    <div><small>${tr("Izoh", "Комментарий")}</small><b>${esc(c.note || "—")}</b></div>
   </div>
-  <table class="p-tbl"><thead><tr><th>№</th><th>Mahsulot</th><th class="r">Soni</th><th class="r">Narxi</th><th class="r">Summa</th></tr></thead><tbody>
+  <table class="p-tbl"><thead><tr><th>№</th><th>${tr("Mahsulot", "Товар")}</th><th class="r">${tr("Soni", "Кол-во")}</th><th class="r">${tr("Narxi", "Цена")}</th><th class="r">${tr("Summa", "Сумма")}</th></tr></thead><tbody>
   ${L.map((l, i) => `<tr><td>${i + 1}</td><td>${esc(lineName(l))}<small>${esc([lineSize(l), l.v.code].filter(Boolean).join(" · "))}${l.v.perL ? " · " + USD(l.v.price) + "/L" : ""}</small></td><td class="r">${l.q}</td><td class="r">${USD(unit(l.v))}</td><td class="r">${USD(l.sum)}</td></tr>`).join("")}
   </tbody></table>
   <div class="p-sum"><table>
-    <tr><td>Pozitsiyalar</td><td class="r">${L.length} xil, ${T.n} dona</td></tr>
-    ${T.pct ? `<tr><td>Summa</td><td class="r">${USD(T.sum)}</td></tr><tr style="color:#13803a"><td>Chegirma −${T.pct}%</td><td class="r">−${USD(T.disc)}</td></tr>` : ""}
-    <tr class="big"><td>Jami</td><td class="r">${USD(T.pay)}</td></tr>
+    <tr><td>${tr("Pozitsiyalar", "Позиции")}</td><td class="r">${xil(L.length)}, ${dona(T.n)}</td></tr>
+    ${T.pct ? `<tr><td>${tr("Summa", "Сумма")}</td><td class="r">${USD(T.sum)}</td></tr><tr style="color:#13803a"><td>${tr("Chegirma", "Скидка")} −${T.pct}%</td><td class="r">−${USD(T.disc)}</td></tr>` : ""}
+    <tr class="big"><td>${tr("Jami", "Итого")}</td><td class="r">${USD(T.pay)}</td></tr>
   </table></div>
-  <div class="p-words">Narxlar ${fmtDate(CFG.updated)} holatidagi katalog bo'yicha, AQSh dollarida.</div>
-  <div class="p-sign"><div>Topshirdi (imzo)</div><div>Qabul qildi (imzo)</div></div>`;
+  <div class="p-words">${tr(`Narxlar ${fd()} holatidagi katalog bo'yicha, AQSh dollarida.`, `Цены по каталогу на ${fd()}, в долларах США.`)}</div>
+  <div class="p-sign"><div>${tr("Topshirdi (imzo)", "Сдал (подпись)")}</div><div>${tr("Qabul qildi (imzo)", "Принял (подпись)")}</div></div>`;
 }
 $("#invBtn").addEventListener("click", () => {
   if (!validate()) return;
@@ -1434,7 +1523,7 @@ $("#invBtn").addEventListener("click", () => {
   $("#inv").hidden = false; document.body.style.overflow = "hidden"; $("#inv").scrollTop = 0;
 });
 $("#invClose").addEventListener("click", () => { $("#inv").hidden = true; document.body.style.overflow = ""; });
-$("#invPdf").addEventListener("click", e => busy(e.currentTarget, async () => { remember(); saveBlob(await invPdf(), invName("pdf")); toast("PDF yuklab olindi"); }));
+$("#invPdf").addEventListener("click", e => busy(e.currentTarget, async () => { remember(); saveBlob(await invPdf(), invName("pdf")); toast(tr("PDF yuklab olindi", "PDF скачан")); }));
 $("#invShare").addEventListener("click", e => busy(e.currentTarget, async () => { remember(); await shareFile(await invPng(), invName("png"), orderText(invAt)); }));
 $("#tgBtn").addEventListener("click", e => {
   if (!validate()) return;
@@ -1449,15 +1538,15 @@ async function catalogPages() {
   const items = [];
   for (const [k, c] of Object.entries(CATS)) {
     const g = VIS.filter(p => p.cat === k).sort((a, b) => viscRank(a._visc) - viscRank(b._visc));
-    if (g.length) items.push({head: c.name, n: g.length}, ...g);
+    if (g.length) items.push({head: catN(k), n: g.length}, ...g);
   }
   const imgs = new Map(await Promise.all(VIS.map(async p => [p.id, (await loadImg(thumb(p.img))) || (await loadImg(p.img))])));
   const pages = []; let P, y;
   const newPage = () => {
     P = page(); pages.push(P); y = M; const x = P.x;
     if (logo) fitImg(x, logo, M, y, 200, 60); else { x.font = F(800, 34); x.fillStyle = INK; x.fillText(CFG.company || "", M, y + 44); }
-    x.textAlign = "right"; x.font = F(700, 24); x.fillStyle = INK; x.fillText(`Narxlar ${fmtDate(CFG.updated)} holatiga`, PW - M, y + 26);
-    x.font = F(400, 20); x.fillStyle = MUTED; x.fillText([CFG.phone, st.cur === "UZS" ? "so'mda" : "AQSh dollarida"].filter(Boolean).join(" · "), PW - M, y + 54);
+    x.textAlign = "right"; x.font = F(700, 24); x.fillStyle = INK; x.fillText(tr(`Narxlar ${fd()} holatiga`, `Цены на ${fd()}`), PW - M, y + 26);
+    x.font = F(400, 20); x.fillStyle = MUTED; x.fillText([CFG.phone, st.cur === "UZS" ? tr("so'mda", "в сумах") : tr("AQSh dollarida", "в долларах США")].filter(Boolean).join(" · "), PW - M, y + 54);
     y += 78; x.fillStyle = RED; x.fillRect(M, y, PW - 2 * M, 5); y += 26; x.textAlign = "left";
   };
   const cardH = p => 196 + p.v.length * 44;
@@ -1468,18 +1557,18 @@ async function catalogPages() {
     fitImg(x, imgs.get(p.id), bx + CW - 128, by + 14, 112, 150);
     x.textAlign = "left"; x.font = F(700, 16); x.fillStyle = MUTED; x.fillText(p.brand.toUpperCase(), bx + 16, by + 34);
     x.font = F(800, 23); x.fillStyle = INK;
-    const ls = wrapText(x, p.name + (p.line ? " " + p.line : ""), CW - 160, 3); ls.forEach((t, j) => x.fillText(t, bx + 16, by + 64 + j * 27));
+    const ls = wrapText(x, tx(p.name) + (p.line ? " " + p.line : ""), CW - 160, 3); ls.forEach((t, j) => x.fillText(t, bx + 16, by + 64 + j * 27));
     x.font = F(400, 16); x.fillStyle = MUTED;
-    const specs = wrapText(x, [...p.spec, ...p.fits.slice(0, 6)].join(", "), CW - 160, 3);
+    const specs = wrapText(x, [...p.spec.map(tx), ...p.fits.slice(0, 6)].join(", "), CW - 160, 3);
     specs.forEach((t, j) => x.fillText(t, bx + 16, by + 76 + ls.length * 27 + j * 20));
     let ry = by + h - p.v.length * 44 - 2;
     x.fillStyle = RED; x.beginPath(); x.roundRect(bx + 2, ry, CW - 4, p.v.length * 44, [0, 0, 9, 9]); x.fill();
     p.v.forEach((v, i) => {
       const yy = ry + i * 44 + 29;
       if (i) { x.fillStyle = "rgba(255,255,255,.3)"; x.fillRect(bx + 2, ry + i * 44, CW - 4, 1); }
-      x.fillStyle = "#fff"; x.textAlign = "left"; x.font = F(700, 19); x.fillText(v.size + (v.pack ? `  ·  ${v.pack}× karobka` : ""), bx + 16, yy);
+      x.fillStyle = "#fff"; x.textAlign = "left"; x.font = F(700, 19); x.fillText(tx(v.size) + (v.pack ? `  ·  ${v.pack}${tr("× karobka", " шт/кор.")}` : ""), bx + 16, yy);
       x.textAlign = "right"; x.font = F(800, 22);
-      x.fillText(v.price > 0 ? money(v.price) + (v.perL ? "/L" : "") : "Narxini so'rang", bx + CW - 16, yy);
+      x.fillText(v.price > 0 ? money(v.price) + (v.perL ? "/" + uu("L") : "") : tr("Narxini so'rang", "Цена по запросу"), bx + CW - 16, yy);
     });
   };
   newPage();
@@ -1505,22 +1594,22 @@ async function catalogPages() {
   return pages;
 }
 $("#pdfBtn").addEventListener("click", e => {
-  if (!VIS.length) { toast("Katalogda mahsulot yo'q"); return; }
+  if (!VIS.length) { toast(tr("Katalogda mahsulot yo'q", "В каталоге нет товаров")); return; }
   const b = e.currentTarget; if (b.disabled) return;
-  b.disabled = true; toast("PDF tayyorlanmoqda…");
+  b.disabled = true; toast(tr("PDF tayyorlanmoqda…", "PDF готовится…"));
   catalogPages().then(ps => makePdf(ps.map(p => p.c))).then(blob => {
-    const d = new Date(); saveBlob(blob, `${(CFG.company || "Katalog").replace(/\s+/g, "-")}-narxlar-${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}.pdf`);
-    toast("Katalog PDF yuklab olindi");
-  }).catch(err => toast("PDF bo'lmadi: " + err.message)).finally(() => b.disabled = false);
+    const d = new Date(); saveBlob(blob, `${(CFG.company || "Katalog").replace(/\s+/g, "-")}${tr("-narxlar-", "-ceny-")}${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}.pdf`);
+    toast(tr("Katalog PDF yuklab olindi", "Каталог в PDF скачан"));
+  }).catch(err => toast(tr("PDF bo'lmadi: ", "Не удалось создать PDF: ") + err.message)).finally(() => b.disabled = false);
 });
 $("#shareBtn").addEventListener("click", async () => {
-  const url = location.href.split("#")[0], text = `${CFG.company || "Narxlar katalogi"} — narxlar ${fmtDate(CFG.updated)} holatiga`;
+  const url = location.href.split("#")[0], text = tr(`${CFG.company || "Narxlar katalogi"} — narxlar ${fd()} holatiga`, `${CFG.company || "Каталог цен"} — цены на ${fd()}`);
   if (navigator.share) { try { await navigator.share({title: document.title, text, url}); return; } catch (e) { if (e.name === "AbortError") return; } }
   window.open(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`, "_blank", "noopener");
 });
 
 /* ---------- toast ---------- */
-const toast = (m, kind) => note(m, kind || (/yuklab olindi|nusxalandi/.test(m) ? "ok" : /Xatolik|bo'lmadi|yo'q/.test(m) ? "err" : "info"));
+const toast = (m, kind) => note(m, kind || (/yuklab olindi|nusxalandi|скачан|скопирован/.test(m) ? "ok" : /Xatolik|bo'lmadi|yo'q|Ошибка|Не удалось|нет /.test(m) ? "err" : "info"));
 
 /* ---------- Chrome-style header: hides in step with scroll, returns on scroll up ---------- */
 const hdr = $("#hdr"), main = $("#main");
@@ -1557,8 +1646,8 @@ function zoomAt(cx, cy, ns, anim) {
   clamp(); draw(anim);
 }
 function openLB(p) {
-  $("#lbT").textContent = p.brand + " " + p.name;
-  $("#lbS").textContent = p.v.map(v => v.size).filter((x, i, a) => a.indexOf(x) === i).join(" · ");
+  $("#lbT").textContent = p.brand + " " + tx(p.name);
+  $("#lbS").textContent = p.v.map(v => tx(v.size)).filter((x, i, a) => a.indexOf(x) === i).join(" · ");
   // show the light copy at once, swap in the full photo for reading small print
   img.src = thumb(p.img); img.alt = p.brand + " " + p.name; img.dataset.id = p.id;
   if (thumb(p.img) !== p.img) { const full = new Image(); full.onload = () => { if (img.dataset.id === p.id) img.src = p.img; }; full.src = p.img; }
