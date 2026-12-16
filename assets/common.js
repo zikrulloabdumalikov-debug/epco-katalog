@@ -5,7 +5,7 @@ window.KAT = (() => {
   // order here = order of sections in the catalog
   const CATS = {
     car: {name: "Yengil avto moylari"}, diesel: {name: "Dizel moylari"}, trans: {name: "Transmissiya va ATF"},
-    moto: {name: "Mototsikl moylari"}, filter: {name: "Filtrlar"}, anti: {name: "Antifrizlar"}, ind: {name: "Sanoat moylari"}
+    moto: {name: "Mototsikl moylari"}, filter: {name: "Filtrlar"}, anti: {name: "Antifrizlar"}, ind: {name: "Sanoat moylari va surkov"}, chem: {name: "Avtokimyo"}
   };
   const BADGES = {new: "Yangi", top: "TOP", hit: "Xit", sale: "Aksiya", few: "Kam qoldi", soon: "Tez orada"};
   const MONTHS = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
