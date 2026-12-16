@@ -2756,7 +2756,7 @@
      "size": "208 L",
      "pack": null,
      "line": "GO",
-     "price": 0,
+     "price": 9.38,
      "old": null,
      "perL": true,
      "litres": 208
@@ -2788,7 +2788,7 @@
      "size": "4 L",
      "pack": 4,
      "line": "GO",
-     "price": 0,
+     "price": 33.68,
      "old": null,
      "perL": false,
      "litres": null
@@ -2820,7 +2820,7 @@
      "size": "4 L",
      "pack": 4,
      "line": "GO",
-     "price": 0,
+     "price": 25.88,
      "old": null,
      "perL": false,
      "litres": null
@@ -2849,7 +2849,7 @@
      "size": "209 L",
      "pack": null,
      "line": "AG",
-     "price": 0,
+     "price": 9.47,
      "old": null,
      "perL": true,
      "litres": 209
@@ -2879,7 +2879,7 @@
      "size": "20 L",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 272.0,
      "old": null,
      "perL": false,
      "litres": null
@@ -2908,7 +2908,7 @@
      "size": "20 L",
      "pack": null,
      "line": "GO",
-     "price": 0,
+     "price": 136.0,
      "old": null,
      "perL": false,
      "litres": null
@@ -2940,7 +2940,7 @@
      "size": "20 L",
      "pack": null,
      "line": "GO",
-     "price": 0,
+     "price": 140.2,
      "old": null,
      "perL": false,
      "litres": null
@@ -2972,7 +2972,7 @@
      "size": "1 L",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 13.72,
      "old": null,
      "perL": false,
      "litres": null
@@ -3004,7 +3004,7 @@
      "size": "20 L",
      "pack": null,
      "line": "AG",
-     "price": 0,
+     "price": 150.4,
      "old": null,
      "perL": false,
      "litres": null
@@ -3033,7 +3033,7 @@
      "size": "1 L",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 10.52,
      "old": null,
      "perL": false,
      "litres": null
@@ -3043,7 +3043,7 @@
      "size": "20 L",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 230.8,
      "old": null,
      "perL": false,
      "litres": null
@@ -3072,7 +3072,7 @@
      "size": "209 L",
      "pack": null,
      "line": "AG",
-     "price": 0,
+     "price": 6.46,
      "old": null,
      "perL": true,
      "litres": 209
@@ -3102,7 +3102,7 @@
      "size": "20 L",
      "pack": null,
      "line": "GO",
-     "price": 0,
+     "price": 125.2,
      "old": null,
      "perL": false,
      "litres": null
@@ -3134,7 +3134,7 @@
      "size": "1 L",
      "pack": 12,
      "line": "AG",
-     "price": 0,
+     "price": 10.8,
      "old": null,
      "perL": false,
      "litres": null
@@ -3166,7 +3166,7 @@
      "size": "1 L",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 8.77,
      "old": null,
      "perL": false,
      "litres": null
@@ -3195,7 +3195,7 @@
      "size": "209 L",
      "pack": null,
      "line": "AG",
-     "price": 0,
+     "price": 7.89,
      "old": null,
      "perL": true,
      "litres": 209
@@ -3228,7 +3228,7 @@
      "size": "1 L",
      "pack": 12,
      "line": "AG",
-     "price": 0,
+     "price": 8.16,
      "old": null,
      "perL": false,
      "litres": null
@@ -3238,7 +3238,7 @@
      "size": "60 L",
      "pack": null,
      "line": "AG",
-     "price": 0,
+     "price": 7.06,
      "old": null,
      "perL": true,
      "litres": 60
@@ -3270,7 +3270,7 @@
      "size": "20 L",
      "pack": null,
      "line": "SD",
-     "price": 0,
+     "price": 63.0,
      "old": null,
      "perL": false,
      "litres": null
@@ -3299,7 +3299,7 @@
      "size": "1 L",
      "pack": 12,
      "line": "AG",
-     "price": 0,
+     "price": 18.2,
      "old": null,
      "perL": false,
      "litres": null
@@ -3328,7 +3328,7 @@
      "size": "4 L",
      "pack": 4,
      "line": "AG",
-     "price": 0,
+     "price": 52.96,
      "old": null,
      "perL": false,
      "litres": null
@@ -3360,7 +3360,7 @@
      "size": "20 L",
      "pack": null,
      "line": "GO",
-     "price": 0,
+     "price": 114.6,
      "old": null,
      "perL": false,
      "litres": null
@@ -3392,7 +3392,7 @@
      "size": "4 L",
      "pack": 4,
      "line": "GB",
-     "price": 0,
+     "price": 32.36,
      "old": null,
      "perL": false,
      "litres": null
@@ -3402,7 +3402,7 @@
      "size": "60 L",
      "pack": null,
      "line": "GB",
-     "price": 0,
+     "price": 7.7,
      "old": null,
      "perL": true,
      "litres": 60
@@ -3432,7 +3432,7 @@
      "size": "1 L",
      "pack": 12,
      "line": "AG",
-     "price": 0,
+     "price": 11.4,
      "old": null,
      "perL": false,
      "litres": null
@@ -3464,7 +3464,7 @@
      "size": "15 kg",
      "pack": null,
      "line": "AG",
-     "price": 0,
+     "price": 154.8,
      "old": null,
      "perL": false,
      "litres": null
@@ -3493,7 +3493,7 @@
      "size": "20 L",
      "pack": null,
      "line": "AG",
-     "price": 0,
+     "price": 149.2,
      "old": null,
      "perL": false,
      "litres": null
@@ -3520,7 +3520,7 @@
      "size": "5 kg",
      "pack": 3,
      "line": "",
-     "price": 0,
+     "price": 9.9,
      "old": null,
      "perL": false,
      "litres": null
@@ -3552,7 +3552,7 @@
      "size": "4 L",
      "pack": 4,
      "line": "AG",
-     "price": 0,
+     "price": 46.64,
      "old": null,
      "perL": false,
      "litres": null
@@ -3584,7 +3584,7 @@
      "size": "4 L",
      "pack": 4,
      "line": "SD",
-     "price": 0,
+     "price": 25.76,
      "old": null,
      "perL": false,
      "litres": null
@@ -3616,7 +3616,7 @@
      "size": "15 kg",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 218.4,
      "old": null,
      "perL": false,
      "litres": null
@@ -3645,7 +3645,7 @@
      "size": "1 L",
      "pack": 12,
      "line": "AG",
-     "price": 0,
+     "price": 24.15,
      "old": null,
      "perL": false,
      "litres": null
@@ -3682,7 +3682,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 0.95,
      "old": null,
      "perL": false,
      "litres": null
@@ -3714,7 +3714,7 @@
      "size": "300 ml",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 14.96,
      "old": null,
      "perL": false,
      "litres": null
@@ -3743,7 +3743,7 @@
      "size": "3 L",
      "pack": 6,
      "line": "SD",
-     "price": 0,
+     "price": 10.74,
      "old": null,
      "perL": false,
      "litres": null
@@ -3773,7 +3773,7 @@
      "size": "1 L",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 13.72,
      "old": null,
      "perL": false,
      "litres": null
@@ -3808,7 +3808,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 5.4,
      "old": null,
      "perL": false,
      "litres": null
@@ -3842,7 +3842,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 5.0,
      "old": null,
      "perL": false,
      "litres": null
@@ -3877,7 +3877,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 4.5,
      "old": null,
      "perL": false,
      "litres": null
@@ -3908,7 +3908,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 1.86,
      "old": null,
      "perL": false,
      "litres": null
@@ -3940,7 +3940,7 @@
      "size": "125 ml",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 4.36,
      "old": null,
      "perL": false,
      "litres": null
@@ -3950,7 +3950,7 @@
      "size": "300 ml",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 14.96,
      "old": null,
      "perL": false,
      "litres": null
@@ -3982,7 +3982,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 4.2,
      "old": null,
      "perL": false,
      "litres": null
@@ -4019,7 +4019,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 4.2,
      "old": null,
      "perL": false,
      "litres": null
@@ -4054,7 +4054,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 4.2,
      "old": null,
      "perL": false,
      "litres": null
@@ -4086,7 +4086,7 @@
      "size": "1 L",
      "pack": 12,
      "line": "",
-     "price": 0,
+     "price": 8.56,
      "old": null,
      "perL": false,
      "litres": null
@@ -4121,7 +4121,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 4.2,
      "old": null,
      "perL": false,
      "litres": null
@@ -4153,7 +4153,7 @@
      "size": "209 L",
      "pack": null,
      "line": "AG",
-     "price": 0,
+     "price": 5.31,
      "old": null,
      "perL": true,
      "litres": 209
@@ -4182,7 +4182,7 @@
      "size": "1 L",
      "pack": 12,
      "line": "AG",
-     "price": 0,
+     "price": 11.4,
      "old": null,
      "perL": false,
      "litres": null
@@ -4213,7 +4213,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 5.72,
      "old": null,
      "perL": false,
      "litres": null
@@ -4245,7 +4245,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 3.0,
      "old": null,
      "perL": false,
      "litres": null
@@ -4281,7 +4281,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 3.0,
      "old": null,
      "perL": false,
      "litres": null
@@ -4315,7 +4315,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 3.0,
      "old": null,
      "perL": false,
      "litres": null
@@ -4349,7 +4349,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 2.4,
      "old": null,
      "perL": false,
      "litres": null
@@ -4384,7 +4384,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 3.0,
      "old": null,
      "perL": false,
      "litres": null
@@ -4414,7 +4414,7 @@
      "size": "1 L",
      "pack": 12,
      "line": "AG",
-     "price": 0,
+     "price": 7.73,
      "old": null,
      "perL": false,
      "litres": null
@@ -4441,7 +4441,7 @@
      "size": "20 L",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 55.72,
      "old": null,
      "perL": false,
      "litres": null
@@ -4475,7 +4475,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 4.72,
      "old": null,
      "perL": false,
      "litres": null
@@ -4504,7 +4504,7 @@
      "size": "15 kg",
      "pack": null,
      "line": "AG",
-     "price": 0,
+     "price": 136.35,
      "old": null,
      "perL": false,
      "litres": null
@@ -4531,7 +4531,7 @@
      "size": "5 kg",
      "pack": 3,
      "line": "",
-     "price": 0,
+     "price": 8.0,
      "old": null,
      "perL": false,
      "litres": null
@@ -4563,7 +4563,7 @@
      "size": "1 L",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 11.85,
      "old": null,
      "perL": false,
      "litres": null
@@ -4573,7 +4573,7 @@
      "size": "4 L",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 47.4,
      "old": null,
      "perL": false,
      "litres": null
@@ -4603,7 +4603,7 @@
      "size": "3 L",
      "pack": 5,
      "line": "",
-     "price": 0,
+     "price": 7.87,
      "old": null,
      "perL": false,
      "litres": null
@@ -4633,7 +4633,7 @@
      "size": "20 L",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 53.52,
      "old": null,
      "perL": false,
      "litres": null
@@ -4668,7 +4668,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 1.77,
      "old": null,
      "perL": false,
      "litres": null
@@ -4700,7 +4700,7 @@
      "size": "20 L",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 199.6,
      "old": null,
      "perL": false,
      "litres": null
@@ -4734,7 +4734,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 1.37,
      "old": null,
      "perL": false,
      "litres": null
@@ -4770,7 +4770,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 1.04,
      "old": null,
      "perL": false,
      "litres": null
@@ -4804,7 +4804,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 1.92,
      "old": null,
      "perL": false,
      "litres": null
@@ -4836,7 +4836,7 @@
      "size": "20 L",
      "pack": null,
      "line": "AG",
-     "price": 0,
+     "price": 120.6,
      "old": null,
      "perL": false,
      "litres": null
@@ -4868,7 +4868,7 @@
      "size": "4 L",
      "pack": 4,
      "line": "AG",
-     "price": 0,
+     "price": 28.08,
      "old": null,
      "perL": false,
      "litres": null
@@ -4903,7 +4903,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 1.33,
      "old": null,
      "perL": false,
      "litres": null
@@ -4935,7 +4935,7 @@
      "size": "4 L",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 38.48,
      "old": null,
      "perL": false,
      "litres": null
@@ -4964,7 +4964,7 @@
      "size": "4 L",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 29.64,
      "old": null,
      "perL": false,
      "litres": null
@@ -4996,7 +4996,7 @@
      "size": "1 L",
      "pack": 12,
      "line": "AG",
-     "price": 0,
+     "price": 7.85,
      "old": null,
      "perL": false,
      "litres": null
@@ -5029,7 +5029,7 @@
      "size": "1 L",
      "pack": 12,
      "line": "AG",
-     "price": 0,
+     "price": 7.85,
      "old": null,
      "perL": false,
      "litres": null
@@ -5063,7 +5063,7 @@
      "size": "1 L",
      "pack": 12,
      "line": "AG",
-     "price": 0,
+     "price": 12.62,
      "old": null,
      "perL": false,
      "litres": null
@@ -5093,7 +5093,7 @@
      "size": "5 kg",
      "pack": 3,
      "line": "",
-     "price": 0,
+     "price": 8.0,
      "old": null,
      "perL": false,
      "litres": null
@@ -5127,7 +5127,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 2.11,
      "old": null,
      "perL": false,
      "litres": null
@@ -5156,7 +5156,7 @@
      "size": "500 ml",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 5.44,
      "old": null,
      "perL": false,
      "litres": null
@@ -5189,7 +5189,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 0,
+     "price": 1.09,
      "old": null,
      "perL": false,
      "litres": null

@@ -395,6 +395,13 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .b-dn{background:#e3f6e9;color:#13803a}
 .b-up{background:#fff1d6;color:#8a5a00}
 .b-eol{background:#ffb400;color:var(--ink)}
+/* price tiers inside the analog panel */
+.b-t1{background:#1d1d1f;color:#fff}
+.b-t2{background:#e8eaed;color:#3c4043}
+.b-t3{background:#dff3ff;color:#0b5c8a}
+.b-ch{background:#13803a;color:#fff}
+.a-tiers{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:12.5px;padding:8px 2px 0}
+.a-tiers .bdg{margin-right:4px}
 /* one tap adds a whole box */
 .box{display:inline-flex;align-items:center;gap:3px;margin-top:4px;height:25px;padding:0 8px;border-radius:6px;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;touch-action:manipulation}
 .box:hover{background:rgba(255,255,255,.16)}
@@ -406,6 +413,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .ana{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px 0 10px;border-radius:999px;border:1px solid #d4d7db;background:#fff;font-weight:700;font-size:13.5px;cursor:pointer;color:var(--ink);white-space:nowrap}
 .ana svg{width:17px;height:17px;color:var(--red);flex:none}
 .ana b{min-width:22px;height:22px;border-radius:999px;background:var(--soft);display:inline-grid;place-items:center;font-size:12px;padding:0 6px}
+.ana i.ch{background:#13803a;color:#fff}
 .ana i{font-style:normal;font-size:11.5px;font-weight:700;color:#5c3d00;background:#ffe1a1;border-radius:999px;padding:3px 7px}
 .ana:hover{border-color:var(--ink)}
 .lr .ana{height:32px;margin-top:8px;font-size:12.5px}
@@ -716,6 +724,33 @@ function analogsOf(p) {
   return [...m.keys()].map(id => BYID.get(id)).filter(Boolean).sort((a, b) => score(b) - score(a) || a.name.localeCompare(b.name));
 }
 
+/* ---------- price comparison for analogs ---------- */
+// cheapest price per litre, kg or piece across the product's packs; null when nothing is priced
+function cmpPrice(p) {
+  let best = null;
+  p.v.forEach(v => { if (!(v.price > 0)) return; const a = amount(v), u = a ? a.u : "pc", x = a ? perUnit(v) : v.price;
+    if (!best || (best.u === u && x < best.x)) best = {u, x}; });
+  return best;
+}
+const TIERS = [["Premium", "b-t1"], ["Normal", "b-t2"], ["Hamyonbop", "b-t3"]];
+// Premium / Normal / Hamyonbop: the group split into thirds by price per litre (kg, piece); equal prices share a tier
+function tierMap(list) {
+  const c = list.map(p => [p, cmpPrice(p)]).filter(x => x[1]);
+  const u = c.length && c[0][1].u, same = c.filter(x => x[1].u === u).sort((a, b) => a[1].x - b[1].x), n = same.length, M = new Map();
+  if (n < 2 || same[n - 1][1].x - same[0][1].x < same[0][1].x * 0.03) return M;
+  same.forEach(([p, q], i) => {
+    const r = same.findIndex(y => Math.abs(y[1].x - q.x) < 0.005);   // first with this price
+    M.set(p.id, n === 2 ? (r ? 0 : 2) : 2 - Math.min(2, Math.floor(r * 3 / n)));
+  });
+  return M;
+}
+// % cheaper than p (per litre / kg / piece), 0 when not cheaper or not comparable
+function cheaperPct(x, p) {
+  const a = cmpPrice(x), b = cmpPrice(p);
+  if (!a || !b || a.u !== b.u || !(a.x < b.x * 0.995)) return 0;
+  return Math.max(1, Math.round((1 - a.x / b.x) * 100));
+}
+
 /* ---------- price changes: the admin keeps the previous price ("was") and the day it changed ("chg") ---------- */
 function priceMove(v) {
   if (!(v.was > 0 && v.price > 0 && v.chg) || v.was === v.price) return 0;
@@ -836,8 +871,8 @@ const stepHTML = (k, q) => `<div class="step"><button type="button" data-k="${k}
 const ICON_ANA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h13a4 4 0 0 1 4 4"/><path d="m17 20 4-4-4-4"/><path d="M21 16H8a4 4 0 0 1-4-4"/></svg>';
 function anaBtn(p) {
   const A = analogsOf(p); if (!A.length) return "";
-  const e = A.filter(x => x.eol).length;
-  return `<button type="button" class="ana" data-ana="${p.id}">${ICON_ANA}Analoglar <b>${A.length}</b>${e && !p.eol ? `<i>${e} tasi zaxirada</i>` : ""}</button>`;
+  const e = A.filter(x => x.eol), ch = !p.eol && e.some(x => cheaperPct(x, p));
+  return `<button type="button" class="ana" data-ana="${p.id}">${ICON_ANA}Analoglar <b>${A.length}</b>${ch ? `<i class="ch">arzonrog'i bor</i>` : e.length && !p.eol ? `<i>${e.length} tasi zaxirada</i>` : ""}</button>`;
 }
 function rowHTML(p, v, i, best) {
   const k = vkey(p, v, i), q = cart[k] || 0, d = discount(v), a = amount(v);
@@ -855,7 +890,7 @@ function rowHTML(p, v, i, best) {
   return `<div class="pv${q ? " sel" : ""}"><div class="pv-vol"><b>${esc(v.size)}</b>${sub}${st.lit && best === i ? `<i class="best">Arzonroq</i>` : ""}</div><div class="pv-p">${price}</div>${step}</div>`;
 }
 // compact row for the discontinued list and the analog panel
-function lrowHTML(p, inDlg) {
+function lrowHTML(p, inDlg, tags = "") {
   const im = p.img ? (inDlg ? `<span class="lr-img"><img src="${esc(thumb(p.img))}" alt="" loading="lazy" decoding="async"></span>` : `<button class="lr-img" type="button" data-z="${p.id}" aria-label="${esc(p.name)} rasmini kattalashtirish"><img src="${esc(thumb(p.img))}" data-full="${esc(p.img)}" alt="" loading="lazy" decoding="async" onerror="if(this.src.indexOf(this.dataset.full)<0)this.src=this.dataset.full"></button>`) : `<span class="lr-img no">${esc(p.brand[0] || "")}</span>`;
   const info = [...p.spec, ...p.fits.slice(0, 6)];
   const vs = p.v.map((v, i) => {
@@ -864,7 +899,7 @@ function lrowHTML(p, inDlg) {
     return `<div class="lv${q ? " sel" : ""}"><div class="lv-s"><b>${esc(v.size)}</b>${boxBtn(k, v)}</div><div class="lv-p">${price}</div>${v.price > 0 ? stepHTML(k, q) : ""}</div>`;
   }).join("");
   return `<div class="lr" id="${inDlg ? "a" : "l"}-${p.id}">${im}
-    <div class="lr-t"><small><span>${esc(p.brand)}</span>${flag(p.origin)}${p.eol && inDlg ? `<span class="bdg b-eol">Zaxira tugaguncha</span>` : ""}${badgesHTML(p)}</small><b>${hi(p.name)}${p.line ? `<span class="ln-tag">${esc(p.line)}</span>` : ""}</b>${info.length || p.oem.length ? `<p>${info.map(hi).join(" · ")}${p.oem.length ? `${info.length ? "<br>" : ""}Kross: ${p.oem.map(hi).join(", ")}` : ""}</p>` : ""}${inDlg ? "" : anaBtn(p)}</div>
+    <div class="lr-t"><small><span>${esc(p.brand)}</span>${flag(p.origin)}${tags}${p.eol && inDlg ? `<span class="bdg b-eol">Zaxira tugaguncha</span>` : ""}${badgesHTML(p)}</small><b>${hi(p.name)}${p.line ? `<span class="ln-tag">${esc(p.line)}</span>` : ""}</b>${info.length || p.oem.length ? `<p>${info.map(hi).join(" · ")}${p.oem.length ? `${info.length ? "<br>" : ""}Kross: ${p.oem.map(hi).join(", ")}` : ""}</p>` : ""}${inDlg ? "" : anaBtn(p)}</div>
     <div class="lr-vs">${vs}</div></div>`;
 }
 function cardHTML(p) {
@@ -1080,11 +1115,16 @@ function anaSum() {
 }
 function openAna(p) {
   anaFor = p.id;
-  const A = analogsOf(p), m = A.filter(x => !x.eol), e = A.filter(x => x.eol);
+  const A = analogsOf(p), m = A.filter(x => !x.eol), cp = x => (cmpPrice(x) || {x: 1e9}).x;
+  // stock being cleared goes first, cheapest first: it has to sell out
+  const e = A.filter(x => x.eol).sort((a, b) => cp(a) - cp(b));
+  const T = tierMap([p, ...A]), tag = x => T.has(x.id) ? `<span class="bdg ${TIERS[T.get(x.id)][1]}">${TIERS[T.get(x.id)][0]}</span>` : "";
+  const tags = x => { const c = x.eol && !p.eol ? cheaperPct(x, p) : 0; return (c ? `<span class="bdg b-ch">Arzonroq −${c}%</span>` : "") + tag(x); };
   $("#anaT").textContent = "Analoglar";
-  $("#anaB").innerHTML = `<p class="a-sub"><b>${esc(p.brand + " " + p.name + (p.line ? " " + p.line : ""))}</b> o'rniga olish mumkin bo'lgan tovarlar</p>` +
-    (m.length ? `<h3 class="a-h">Asosiy katalogda <span>${m.length}</span></h3><div class="lgrp">${m.map(x => lrowHTML(x, true)).join("")}</div>` : "") +
-    (e.length ? `<h3 class="a-h eol">Liniyadan chiqadigan <span>${e.length} · zaxira tugaguncha</span></h3><div class="lgrp">${e.map(x => lrowHTML(x, true)).join("")}</div>` : "");
+  $("#anaB").innerHTML = `<p class="a-sub"><b>${esc(p.brand + " " + p.name + (p.line ? " " + p.line : ""))}</b>${T.has(p.id) ? " " + tag(p) : ""} o'rniga olish mumkin bo'lgan tovarlar</p>` +
+    (T.size ? `<p class="a-tiers">${TIERS.map(([n, c], i) => `<span><span class="bdg ${c}">${n}</span>${["eng qimmat", "o'rtacha", "eng arzon"][i]} narx</span>`).join("")}</p>` : "") +
+    (e.length ? `<h3 class="a-h eol">Liniyadan chiqadigan <span>${e.length} · zaxira tugaguncha, arzonidan boshlab</span></h3><div class="lgrp">${e.map(x => lrowHTML(x, true, tags(x))).join("")}</div>` : "") +
+    (m.length ? `<h3 class="a-h">Asosiy katalogda <span>${m.length}</span></h3><div class="lgrp">${m.map(x => lrowHTML(x, true, tags(x))).join("")}</div>` : "");
   anaSum();
   if (!dAna.open) dAna.showModal();
   $("#anaB").scrollTop = 0;
