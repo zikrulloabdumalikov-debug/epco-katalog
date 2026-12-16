@@ -56,6 +56,17 @@ body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 .s-on{background:#e3f6e9;color:#13803a}
 .s-noimg{background:#fff1d6;color:#8a5a00}
 .s-hid{background:var(--soft);color:var(--muted)}
+.s-eol{background:#ffe1a1;color:#5c3d00}
+.achips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.achip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 6px 0 10px;border-radius:999px;background:var(--soft);font-size:13px;font-weight:600}
+.achip.auto{background:#fff;border:1px dashed #c3c7cd;color:var(--muted);padding-right:10px}
+.achip button{width:22px;height:22px;border:0;border-radius:50%;background:#fff;cursor:pointer;font-size:14px;line-height:1;color:var(--red)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.35}
+.tiers{display:grid;gap:6px;grid-column:1/-1}
+.tier{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center}
+.tier input{height:44px;border:1px solid #cfd3d8;border-radius:9px;padding:0 10px;font-size:16px;width:100%}
+.tier button{height:44px;width:44px;border-radius:9px;border:1px solid #cfd3d8;background:#fff;cursor:pointer;color:var(--red);font-size:18px}
+.tier-h{display:grid;grid-template-columns:1fr 1fr 44px;gap:8px;font-size:12.5px;color:var(--muted);font-weight:600}
 .badges{display:flex;flex-wrap:wrap;gap:6px}
 .bt{height:38px;padding:0 12px;border-radius:999px;border:1px solid #d4d7db;background:#fff;font-weight:700;font-size:13.5px;cursor:pointer}
 .bt.on{color:#fff}
@@ -201,7 +212,14 @@ body.locked{overflow:hidden}
       <div class="field"><label for="sUpd">Narxlar yangilangan sana</label><input id="sUpd" data-c="updated" type="date"></div>
       <div class="field"><label for="sRate">Dollar kursi (so'm). 0 — so'm tugmasi yashirinadi</label><input id="sRate" data-c="rate" type="number" inputmode="numeric" min="0"></div>
       <div class="field"><label for="sNew">"Yangi" belgisi necha kun turadi</label><input id="sNew" data-c="newDays" type="number" inputmode="numeric" min="0"></div>
-      <p>Rasmi yo'q mahsulot katalogda ko'rinmaydi. Rasm qo'yilgan kundan boshlab mahsulot "Yangi" belgisi bilan chiqadi va belgi shu kunlar o'tgach o'zi yo'qoladi.</p>
+      <div class="field"><label for="sPDays">"Narx tushdi / oshdi" belgisi necha kun turadi</label><input id="sPDays" data-c="priceDays" type="number" inputmode="numeric" min="0" placeholder="14"></div>
+      <p>Rasmi yo'q mahsulot katalogda ko'rinmaydi. Rasm qo'yilgan kundan boshlab mahsulot "Yangi" belgisi bilan chiqadi va belgi shu kunlar o'tgach o'zi yo'qoladi. Narxni o'zgartirib saqlasangiz, eski narx eslab qolinadi va mahsulotda "Narx tushdi" yoki "Narx oshdi" belgisi chiqadi. 0 yozsangiz bu belgi chiqmaydi.</p>
+    </div>
+    <div class="card2" style="margin-top:14px">
+      <h2>Hajmga qarab chegirma</h2>
+      <p>Buyurtma summasi belgilangan miqdordan oshsa, mijozga chegirma avtomatik hisoblanadi: savatda, buyurtma matnida va nakladnoyda. Bo'sh qoldirsangiz chegirma yo'q.</p>
+      <div class="tiers" id="tiers"></div>
+      <div class="full"><button class="btn" type="button" id="tierAdd">+ Pog'ona qo'shish</button></div>
     </div>
     <div class="card2" style="margin-top:14px">
       <h2>Zaxira nusxa</h2>
@@ -279,6 +297,7 @@ body.locked{overflow:hidden}
   <div class="dlg-f" style="display:flex;gap:8px;padding:12px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line)"><button class="btn" value="cancel" style="flex:1">Bekor</button><button class="btn btn-red" value="ok" style="flex:1">Qo'shish</button></div>
 </form></dialog>
 <datalist id="brandList"></datalist>
+<datalist id="prodList"></datalist>
 
 <dialog id="dSave"><div class="dlg">
   <div class="dlg-h"><h2 id="svT">Saqlanmoqda…</h2></div>
@@ -366,7 +385,17 @@ load().catch(e => { $("#plist").innerHTML = `<div class="empty">products.json yu
 const P = id => DATA.products.find(p => p.id === id);
 const B = id => BASE.products.find(p => p.id === id);
 const imgSrc = path => preview.get(path) || path;
-const status = p => p.hidden ? "hid" : p.img ? "on" : "noimg";
+const status = p => p.hidden ? "hid" : p.eol ? "eol" : p.img ? "on" : "noimg";
+const label = p => `${p.brand} ${p.name}${p.line ? " " + p.line : ""}`;
+const visc = n => { const m = /\b(\d{1,2})W-?(\d{2,3})\b/i.exec(n || ""); return m ? m[1] + "W-" + m[2] : ""; };
+const ncode = s => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+// what the catalog will offer as analogs by itself (same as index.html)
+function autoAnalogs(p) {
+  const v = p.cat !== "filter" && visc(p.name), oem = new Set((p.oem || []).map(ncode).filter(c => c.length > 2));
+  return DATA.products.filter(x => x !== p && !x.hidden && (
+    (v && x.cat === p.cat && visc(x.name) === v) ||
+    (oem.size && (x.oem || []).some(c => oem.has(ncode(c))))));
+}
 const pDirty = p => JSON.stringify(p) !== JSON.stringify(B(p.id));
 function fillSelects() {
   const brands = [...new Set(DATA.products.map(p => p.brand))];
@@ -376,6 +405,7 @@ function fillSelects() {
   $("#fBrand").value = ui.brand; $("#fCat").value = ui.cat;
   $("#aCat").innerHTML = Object.entries(CATS).map(([k, c]) => `<option value="${k}">${c.name}</option>`).join("");
   $("#brandList").innerHTML = brands.map(b => `<option value="${esc(b)}">`).join("");
+  $("#prodList").innerHTML = DATA.products.map(p => `<option value="${esc(label(p))}">`).join("");
 }
 
 /* ---------- product list ---------- */
@@ -385,18 +415,18 @@ function visible() {
   return DATA.products.filter(p =>
     (!ui.brand || p.brand === ui.brand) && (!ui.cat || p.cat === ui.cat) &&
     (ui.f === "all" || (ui.f === "dirty" ? pDirty(p) : ui.f === "sale" ? p.v.some(v => v.old > v.price) || p.badges.includes("sale") : status(p) === ui.f)) &&
-    (!q || norm([p.brand, p.name, p.fits.join(" "), p.spec.join(" "), p.v.map(v => v.code).join(" ")].join(" ")).includes(q)));
+    (!q || norm([p.brand, p.name, p.line, p.fits.join(" "), p.spec.join(" "), (p.oem || []).join(" "), p.v.map(v => v.code).join(" ")].join(" ")).includes(q)));
 }
 function statsUI() {
   const all = DATA.products, n = s => all.filter(p => status(p) === s).length;
-  const items = [["all", all.length, "jami"], ["on", n("on"), "katalogda"], ["noimg", n("noimg"), "rasmsiz (ko'rinmaydi)"], ["hid", n("hid"), "yashirilgan"],
+  const items = [["all", all.length, "jami"], ["on", n("on"), "katalogda"], ["noimg", n("noimg"), "rasmsiz (ko'rinmaydi)"], ["eol", n("eol"), "liniyadan chiqadi"], ["hid", n("hid"), "yashirilgan"],
     ["sale", all.filter(p => p.v.some(v => v.old > v.price) || p.badges.includes("sale")).length, "aksiyada"], ["dirty", all.filter(pDirty).length, "o'zgargan"]];
   $("#stats").innerHTML = items.map(([k, c, t]) => `<button type="button" class="stat${ui.f === k ? " on" : ""}" data-f="${k}"><b>${c}</b>${t}</button>`).join("");
   $("#tCount").textContent = all.length;
 }
 function peHTML(p) {
   const st = status(p), b = B(p.id) || {v: []};
-  const stTxt = {on: "Katalogda ko'rinadi", noimg: "Rasm yo'q — ko'rinmaydi", hid: "Yashirilgan"}[st];
+  const stTxt = {on: "Katalogda ko'rinadi", noimg: "Rasm yo'q — ko'rinmaydi", hid: "Yashirilgan", eol: "Liniyadan chiqadi — alohida bo'limda"}[st];
   const newPhoto = p.img && pending.has(p.img);
   const rows = p.v.map((v, i) => {
     const ob = b.v[i] || {}, d = v.old > v.price && v.price > 0 ? Math.round((1 - v.price / v.old) * 100) : 0;
@@ -420,6 +450,7 @@ function peHTML(p) {
     </div>
     <table class="vt"><thead><tr><th>Hajm</th><th>Narx</th><th>Eski narx (aksiya)</th><th></th></tr></thead><tbody>${rows}</tbody></table>
     <div class="pe-f">
+      <label class="sw" title="Asosiy katalogda ko'rinmaydi, «Liniyadan chiqadigan» bo'limida ro'yxat bo'lib chiqadi"><input type="checkbox" data-eol="${p.id}" ${p.eol ? "checked" : ""}>Liniyadan chiqadi</label>
       <label class="sw"><input type="checkbox" data-hide="${p.id}" ${p.hidden ? "checked" : ""}>Katalogda yashirish</label>
       <button type="button" class="more" data-more="${p.id}">${open ? "Yopish" : "Batafsil"}</button>
     </div>
@@ -431,6 +462,8 @@ function peHTML(p) {
       <div class="field"><label>Turkum</label><select data-f="cat" data-id="${p.id}">${Object.entries(CATS).map(([k, c]) => `<option value="${k}"${k === p.cat ? " selected" : ""}>${c.name}</option>`).join("")}</select></div>
       <div class="field full"><label>Standartlar / turi (vergul bilan)</label><input data-f="spec" data-id="${p.id}" value="${esc(p.spec.join(", "))}"></div>
       <div class="field full"><label>Mos mashinalar (vergul bilan)</label><input data-f="fits" data-id="${p.id}" value="${esc(p.fits.join(", "))}"></div>
+      <div class="field full"><label>Kross raqamlar — boshqa brendlardagi analog raqami (vergul bilan)</label><input data-f="oem" data-id="${p.id}" value="${esc((p.oem || []).join(", "))}" placeholder="masalan: MANN W 7030, Filtron OP 644/2, 26300-35503"><div class="hint">Usta shu raqam bilan qidirsa ham mahsulot topiladi. Kross raqami bir xil filtrlar bir-biriga analog bo'ladi.</div></div>
+      ${anaHTML(p)}
       <div class="field"><label>Rasm qo'yilgan sana ("Yangi" shundan hisoblanadi)</label><input type="date" data-f="added" data-id="${p.id}" value="${esc(p.added || "")}"></div>
       <div class="field"><label>Yangi hajm qo'shish</label><div style="display:flex;gap:6px"><input placeholder="masalan 20 L" id="nv-${p.id}" style="flex:1"><button class="btn" type="button" data-addv="${p.id}">+</button></div></div>
       <div class="full" style="display:flex;gap:8px;flex-wrap:wrap">${p.v.length > 1 ? `<select id="dv-${p.id}" style="height:44px;border-radius:10px;border:1px solid #cfd3d8;padding:0 8px">${p.v.map((v, i) => `<option value="${i}">${esc(v.size + (v.line ? " " + v.line : ""))}</option>`).join("")}</select><button class="btn" type="button" data-delv="${p.id}">Hajmni o'chirish</button>` : ""}
@@ -438,8 +471,22 @@ function peHTML(p) {
     </div>` : ""}
   </article>`;
 }
-function render() {
-  statsUI();
+function anaHTML(p) {
+  const linked = DATA.products.filter(x => x !== p && ((p.analogs || []).includes(x.id) || (x.analogs || []).includes(p.id)));
+  const auto = autoAnalogs(p).filter(x => !linked.includes(x));
+  return `<div class="field full"><label>Analoglar ("Analoglar" tugmasida chiqadi)</label>
+    ${linked.length || auto.length ? `<div class="achips">${linked.map(x => `<span class="achip">${esc(label(x))}${x.eol ? " · chiqadi" : ""}<button type="button" data-unlink="${p.id}" data-x="${x.id}" aria-label="Bog'lanishni olib tashlash">×</button></span>`).join("")}${auto.map(x => `<span class="achip auto" title="Avtomatik topilgan">${esc(label(x))}${x.eol ? " · chiqadi" : ""}</span>`).join("")}</div>` : ""}
+    <div style="display:flex;gap:6px"><input list="prodList" id="al-${p.id}" data-linkin="${p.id}" placeholder="Analog mahsulot nomini yozing…" style="flex:1;min-width:0"><button class="btn" type="button" data-link="${p.id}">+ Bog'lash</button></div>
+    <div class="hint">Punktir ramkadagilar o'zi topiladi: moylarda bir xil qovushqoqlik, filtrlarda bir xil kross raqam. Boshqa mahsulotni qo'lda bog'lang — ikkala mahsulotda ham analog bo'lib chiqadi.</div></div>`;
+}
+function linkAna(p) {
+  const inp = $("#al-" + p.id), x = DATA.products.find(o => label(o) === inp.value.trim());
+  if (!x || x === p) { toast("Ro'yxatdan mahsulotni tanlang", true); inp.focus(); return; }
+  p.analogs = [...new Set([...(p.analogs || []), x.id])];
+  rerender(p.id); if (document.querySelector(`[data-p="${CSS.escape(x.id)}"]`)) rerender(x.id);
+  toast("Bog'landi: " + label(x));
+}
+function render() {  statsUI();
   const L = visible();
   $("#plist").innerHTML = L.length ? L.map(peHTML).join("") : `<div class="empty">Bu filtr bo'yicha mahsulot yo'q.</div>`;
 }
@@ -469,19 +516,26 @@ list.addEventListener("change", e => {
   }
   if (t.dataset.f && p) {
     const f = t.dataset.f;
-    if (f === "spec" || f === "fits") p[f] = t.value.split(",").map(s => s.trim()).filter(Boolean);
+    if (f === "spec" || f === "fits" || f === "oem") { p[f] = t.value.split(",").map(s => s.trim()).filter(Boolean); if (f === "oem" && !p.oem.length) delete p.oem; }
     else if (f === "line") { p.line = t.value.trim().toUpperCase(); p.v.forEach(v => v.line = p.line); }
     else p[f] = t.value.trim();
     if (f === "brand") fillSelects();
     rerender(p.id); return;
   }
   if (t.dataset.hide) { P(t.dataset.hide).hidden = t.checked; rerender(t.dataset.hide); }
+  if (t.dataset.eol) { const p = P(t.dataset.eol); if (t.checked) p.eol = true; else delete p.eol; rerender(p.id); }
 });
 list.addEventListener("click", async e => {
   const t = e.target.closest("button,[data-up]"); if (!t) return;
   if (t.dataset.b) { const p = P(t.dataset.id), i = p.badges.indexOf(t.dataset.b); i < 0 ? p.badges.push(t.dataset.b) : p.badges.splice(i, 1); rerender(p.id); }
   else if (t.dataset.up) pickImage(t.dataset.up);
   else if (t.dataset.rmimg) { const p = P(t.dataset.rmimg); if (await ask({title: "Rasmni olib tashlash", text: "Rasmsiz mahsulot katalogda ko'rinmaydi.", ok: "Olib tashlash", danger: true})) { dropImg(p.img); p.img = ""; rerender(p.id); } }
+  else if (t.dataset.link) linkAna(P(t.dataset.link));
+  else if (t.dataset.unlink) {
+    const p = P(t.dataset.unlink), x = P(t.dataset.x);
+    for (const [a, b] of [[p, x], [x, p]]) { if (!a || !a.analogs) continue; a.analogs = a.analogs.filter(id => id !== b.id); if (!a.analogs.length) delete a.analogs; }
+    rerender(p.id); if (x && document.querySelector(`[data-p="${CSS.escape(x.id)}"]`)) rerender(x.id);
+  }
   else if (t.dataset.more) { ui.open.has(t.dataset.more) ? ui.open.delete(t.dataset.more) : ui.open.add(t.dataset.more); rerender(t.dataset.more); }
   else if (t.dataset.addv) {
     const p = P(t.dataset.addv), inp = $("#nv-" + p.id), size = inp.value.trim(); if (!size) { inp.focus(); return; }
@@ -490,7 +544,10 @@ list.addEventListener("click", async e => {
   else if (t.dataset.delv) { const p = P(t.dataset.delv), i = +$("#dv-" + p.id).value; if (await ask({title: "Hajmni o'chirish", text: `${p.name}: "${p.v[i].size}" hajmi va uning narxi o'chiriladi.`, ok: "O'chirish", danger: true})) { p.v.splice(i, 1); rerender(p.id); } }
   else if (t.dataset.del) { const p = P(t.dataset.del); if (await ask({title: "Mahsulotni o'chirish", text: `"${p.brand} ${p.name}" barcha hajmlari va rasmi bilan o'chiriladi.`, ok: "O'chirish", danger: true})) { dropImg(p.img); DATA.products.splice(DATA.products.indexOf(p), 1); render(); dirtyUI(); } }
 });
-list.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.dataset.up) { e.preventDefault(); pickImage(e.target.dataset.up); } });
+list.addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.dataset.up) { e.preventDefault(); pickImage(e.target.dataset.up); }
+  if (e.key === "Enter" && e.target.dataset.linkin) { e.preventDefault(); linkAna(P(e.target.dataset.linkin)); }
+});
 
 /* ---------- images ---------- */
 // every product photo img/p/x.jpg has a light copy img/t/x.jpg for the catalog cards
@@ -548,8 +605,28 @@ function shrink(file, max, keepAlpha) {
 /* ---------- settings ---------- */
 function fillSettings() {
   document.querySelectorAll("[data-c]").forEach(i => i.value = DATA.config[i.dataset.c] ?? "");
-  logoUI();
+  logoUI(); tiersUI();
 }
+/* volume discount tiers: [{from: $, pct: %}] */
+function tiersUI() {
+  const T = DATA.config.tiers || [];
+  $("#tiers").innerHTML = T.length ? `<div class="tier-h"><span>Buyurtma summasi ($) dan</span><span>Chegirma (%)</span><span></span></div>` + T.map((t, i) => `<div class="tier"><input type="number" inputmode="decimal" min="0" step="1" value="${t.from || ""}" data-tier="${i}" data-tk="from" placeholder="masalan 1000" aria-label="Summa dan"><input type="number" inputmode="decimal" min="0" max="50" step="0.5" value="${t.pct || ""}" data-tier="${i}" data-tk="pct" placeholder="masalan 2" aria-label="Chegirma foizi"><button type="button" data-tierdel="${i}" aria-label="Pog'onani o'chirish">×</button></div>`).join("") : `<p style="margin:0">Hozir chegirma yo'q.</p>`;
+}
+$("#tiers").addEventListener("change", e => {
+  const i = e.target.dataset.tier; if (i == null) return;
+  const n = Math.max(0, parseFloat(e.target.value) || 0);
+  DATA.config.tiers[+i][e.target.dataset.tk] = e.target.dataset.tk === "pct" ? Math.min(50, n) : n;
+  dirtyUI();
+});
+$("#tiers").addEventListener("click", e => {
+  const b = e.target.closest("[data-tierdel]"); if (!b) return;
+  DATA.config.tiers.splice(+b.dataset.tierdel, 1); if (!DATA.config.tiers.length) delete DATA.config.tiers;
+  tiersUI(); dirtyUI();
+});
+$("#tierAdd").addEventListener("click", () => {
+  (DATA.config.tiers = DATA.config.tiers || []).push({from: 0, pct: 0});
+  tiersUI(); dirtyUI(); $("#tiers .tier:last-child input").focus();
+});
 function logoUI() {
   const l = DATA.config.logo;
   $("#logoPh").className = "ph" + (l ? " has" : "");
@@ -602,7 +679,7 @@ const xlsx = () => XLSXp || (XLSXp = new Promise((res, rej) => {
   document.head.appendChild(sc);
 }));
 const keyOf = (p, i) => `${p.id}#${i}`;
-const stName = p => ({on: "Katalogda", noimg: "Rasm yo'q", hid: "Yashirilgan"})[status(p)];
+const stName = p => ({on: "Katalogda", noimg: "Rasm yo'q", hid: "Yashirilgan", eol: "Liniyadan chiqadi"})[status(p)];
 $("#xlsOut").addEventListener("click", async () => {
   try {
     const X = await xlsx();
@@ -699,9 +776,25 @@ $("#undoBtn").addEventListener("click", async () => {
 });
 $("#saveBtn").addEventListener("click", () => save());
 
+// a changed price keeps the one before it ("was") and the day ("chg"): the catalog shows "Narx tushdi / oshdi"
+function stampPrices() {
+  const td = today();
+  DATA.products.forEach(p => {
+    const b = B(p.id); if (!b) return;
+    p.v.forEach((v, i) => {
+      const o = b.v.find(x => x.code && x.code === v.code) || b.v.find(x => x.size === v.size) || b.v[i];
+      if (!o || o.price === v.price) return;
+      // several saves on one day compare with the price before that day
+      const prev = o.chg === td && o.was > 0 ? o.was : o.price;
+      if (prev > 0 && v.price > 0 && prev !== v.price) { v.was = prev; v.chg = td; } else { delete v.was; delete v.chg; }
+    });
+  });
+}
 async function save(auto) {
   if (auto !== true) auto = false;
   if (priceChanged() && DATA.config.updated !== today() && (auto || await ask({title: "Narxlar sanasi", text: `Narxlar o'zgardi. Katalogdagi "Narxlar … holatiga" sanasini bugungi kunga qo'yaymi?`, ok: "Ha, bugungi sana", cancel: "Yo'q"}))) { DATA.config.updated = today(); fillSettings(); }
+  stampPrices();
+  if (DATA.config.tiers) { DATA.config.tiers = DATA.config.tiers.filter(x => x.from > 0 && x.pct > 0).sort((a, b) => a.from - b.from); if (!DATA.config.tiers.length) delete DATA.config.tiers; tiersUI(); }
   const json = JSON.stringify(DATA, null, 1) + "\n";
   if (!ghReady()) {
     if (await ask({title: "Sayt hali ulanmagan", text: "O'zgarishlar katalog saytiga chiqishi uchun admin panelni bir marta GitHub'ga ulash kerak. Hozircha o'zgarishlar faqat shu sahifada turibdi.", ok: "GitHub'ni ulash", cancel: "Keyinroq"})) goGh();

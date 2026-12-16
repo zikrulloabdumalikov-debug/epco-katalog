@@ -219,6 +219,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .pv-p b small{font-size:13px;font-stretch:100%;font-weight:600;margin-left:2px}
 .pv-p .ask{font-size:15px;font-stretch:110%}
 .pv-p .ln{display:block;font-size:11.5px;color:#ffd0d1;margin-top:2px;white-space:nowrap}
+.pv-p .ln.dn,.pv-p .ln.up{color:#fff;font-weight:700}
 .pv-p b .cu{font-size:.62em;font-stretch:100%;font-weight:700;margin-left:3px}
 .best{display:inline-block;margin-top:3px;background:#fff;color:#13803a;font-style:normal;font-weight:800;font-size:11px;line-height:1;padding:3px 6px;border-radius:4px;white-space:nowrap}
 .lmode .pv-p b{letter-spacing:-.01em}
@@ -343,12 +344,113 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14.5px;opacity:0;transition:.25s;z-index:90;pointer-events:none;max-width:calc(100% - 32px)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* ---------- views: main catalog / discontinued stock ---------- */
+.views{display:flex;gap:6px;padding-top:14px;flex-wrap:wrap}
+.views[hidden]{display:none}
+.vw{height:44px;padding:0 16px;border-radius:999px;border:1px solid #d4d7db;background:#fff;font-weight:700;font-stretch:110%;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
+.vw span{font-weight:600;font-size:13px;color:var(--muted)}
+.vw.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.vw.on span{color:#c9ccd1}
+.vw.eol{border-color:#f0c36a;background:#fff8e8}
+.vw.eol i{width:8px;height:8px;border-radius:50%;background:#ffb400;flex:none}
+.vw.eol.on{background:#ffb400;border-color:#ffb400;color:var(--ink)}
+.vw.eol.on i{background:var(--ink)}
+.vw.eol.on span{color:#5c3d00}
+@media(max-width:480px){.vw{flex:1 1 0;justify-content:center;padding:0 10px;font-size:14px}}
+.eol-note{margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff1d6;color:#5c3d00;font-size:14px;line-height:1.4}
+.eol-note b{color:var(--ink)}
+.count .eolhit{color:#8a5a00}
+/* list rows: discontinued section and the analog panel */
+.lgrp{background:#fff;border-radius:12px;overflow:hidden}
+.lr{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,auto);gap:6px 12px;padding:12px 14px;border-bottom:1px solid var(--line);align-items:start}
+.lr:last-child{border-bottom:0}
+.lr-img{width:52px;height:62px;border:0;background:#fff;padding:0;border-radius:8px;cursor:zoom-in}
+.lr-img img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.lr-img.no{background:var(--soft);display:grid;place-items:center;font-weight:800;font-size:18px;color:var(--muted);cursor:default}
+.lr-t{min-width:0}
+.lr-t small{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.lr-t b{display:block;font-weight:800;font-stretch:112%;font-size:16px;line-height:1.2;margin-top:2px}
+.lr-t p{font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:3px}
+.lr-t p mark{background:#ffe3e4;color:var(--red-2)}
+.lr-vs{display:grid;gap:4px;min-width:330px}
+.lv{display:grid;grid-template-columns:minmax(70px,auto) 1fr auto;align-items:center;gap:10px;border-radius:9px;padding:3px 3px 3px 8px}
+.lv.sel{background:#ffe9ea}
+.lv-s b{display:block;font-weight:700;font-size:14.5px;line-height:1.15;white-space:nowrap}
+.lv-p{text-align:right;line-height:1.15;font-variant-numeric:tabular-nums;min-width:0}
+.lv-p b{font-weight:800;font-stretch:118%;font-size:17px;white-space:nowrap}
+.lv-p b small{font-size:12px;font-weight:600}
+.lv-p b .cu{font-size:.66em;font-stretch:100%;margin-left:2px}
+.lv-p s{color:var(--muted);font-size:12.5px;margin-right:4px}
+.lv-p em{font-style:normal;background:var(--red);color:#fff;font-weight:800;font-size:11px;border-radius:4px;padding:1px 4px;margin-right:4px;vertical-align:2px}
+.lv-p .ask{font-size:14px}
+.lv-p .chg{display:block;font-size:11.5px;font-weight:700;white-space:nowrap}
+.chg.dn{color:#13803a}.chg.up{color:#a35200}
+.lv .step{border:1px solid #d4d7db;height:40px}
+@media(max-width:719px){
+  .lr{grid-template-columns:52px minmax(0,1fr);padding:12px}
+  .lr-vs{grid-column:1/-1;min-width:0}
+  .lv{grid-template-columns:minmax(62px,auto) 1fr auto;gap:8px}
+  .lv .step button{width:36px}
+}
+.b-dn{background:#e3f6e9;color:#13803a}
+.b-up{background:#fff1d6;color:#8a5a00}
+.b-eol{background:#ffb400;color:var(--ink)}
+/* one tap adds a whole box */
+.box{display:inline-flex;align-items:center;gap:3px;margin-top:4px;height:25px;padding:0 8px;border-radius:6px;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+.box:hover{background:rgba(255,255,255,.16)}
+.box small{font-weight:500;opacity:.85}
+.lv .box{border-color:#d4d7db;color:var(--ink);margin-top:3px}
+.lv .box:hover{background:var(--soft)}
+/* analogs */
+.c-ana{padding:0 18px 12px}
+.ana{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px 0 10px;border-radius:999px;border:1px solid #d4d7db;background:#fff;font-weight:700;font-size:13.5px;cursor:pointer;color:var(--ink);white-space:nowrap}
+.ana svg{width:17px;height:17px;color:var(--red);flex:none}
+.ana b{min-width:22px;height:22px;border-radius:999px;background:var(--soft);display:inline-grid;place-items:center;font-size:12px;padding:0 6px}
+.ana i{font-style:normal;font-size:11.5px;font-weight:700;color:#5c3d00;background:#ffe1a1;border-radius:999px;padding:3px 7px}
+.ana:hover{border-color:var(--ink)}
+.lr .ana{height:32px;margin-top:8px;font-size:12.5px}
+@container (max-width:329px){
+  .c-ana{padding:0 12px 10px}
+  .ana{width:100%;justify-content:center;height:34px;font-size:12.5px;padding:0 8px}
+  .ana i{display:none}
+  .box{height:24px;font-size:11.5px;padding:0 7px}
+}
+#dAna{width:min(760px,calc(100% - 20px))}
+@media(max-width:600px){#dAna{width:100%}}
+#dAna .dlg-b{padding:4px 16px 16px;background:var(--bg)}
+.a-sub{color:var(--muted);font-size:14px;padding:12px 2px 0}
+.a-sub b{color:var(--ink)}
+.a-h{display:flex;gap:8px;align-items:center;font-weight:800;font-stretch:115%;font-size:16px;margin:16px 2px 8px}
+.a-h span{color:var(--muted);font-weight:600;font-size:13px;font-stretch:100%}
+.a-h.eol::before{content:"";width:10px;height:10px;border-radius:50%;background:#ffb400;flex:none}
+.a-h small{display:block;font-weight:500;font-stretch:100%;color:var(--muted);font-size:12.5px}
+.a-f{display:flex;align-items:center;gap:10px;padding:12px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.a-f span{flex:1;min-width:0;color:var(--muted);font-size:14px}
+.a-f span b{display:block;color:var(--ink);font-weight:800;font-stretch:120%;font-size:19px;font-variant-numeric:tabular-nums}
+.a-f .btn{height:46px}
+/* repeat the last order */
+.again{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding:10px 10px 10px 14px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.again > svg{width:22px;height:22px;color:var(--red);flex:none}
+.again div{flex:1 1 200px;min-width:0;font-size:13.5px;line-height:1.35;color:var(--muted)}
+.again div b{color:var(--ink);display:block;font-size:15px}
+.again .btn{height:42px}
+.ag-b{display:flex;gap:8px;flex:none}
+@media(max-width:560px){.ag-b{flex:1 1 100%}.ag-b .btn{flex:1}}
+.hist{list-style:none;display:grid;gap:10px}
+.hist li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.hist li b{font-weight:800;font-stretch:112%;font-size:16px}
+.hist li small{grid-column:1;color:var(--muted);font-size:13px;line-height:1.35}
+.hist li .btn{grid-row:1/3;grid-column:2;height:42px}
+.tot-d{display:flex;justify-content:space-between;padding-top:10px;font-size:15px;color:#13803a;font-weight:700}
+.tot-n{padding-top:8px;font-size:13.5px;color:var(--muted)}
+.tot-n b{color:var(--ink)}
+
 /* ---------- print: catalog ---------- */
 .p-only{display:none}
 @media print{
   @page{size:A4;margin:10mm}
   body{background:#fff;padding:0!important;font-size:11px}
-  .hdr,.obar,.step,.zoom .zi,dialog,.toast,.lb,.count,.foot .np{display:none!important}
+  .hdr,.obar,.step,.zoom .zi,dialog,.toast,.lb,.count,.foot .np,.views,.again,.c-ana,.box,.lr .ana{display:none!important}
   main{padding-top:0!important}
   .p-only{display:flex!important;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--red);padding-bottom:6px;margin-bottom:4px}
   .p-only b{font-weight:800;font-stretch:125%;font-size:20px}
@@ -395,7 +497,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
       <div class="seg" id="brands" role="tablist" aria-label="Brend"></div>
       <div class="search" id="search">
         <button class="s-btn" id="qBtn" type="button" aria-label="Qidirish" title="Qidirish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
-        <input id="q" type="search" placeholder="5W-30, Dexron, Cobalt, DF581…" autocomplete="off" enterkeyhint="search" aria-label="Qidirish" tabindex="-1">
+        <input id="q" type="search" placeholder="5W-30, DF581, MANN W 7030…" autocomplete="off" enterkeyhint="search" aria-label="Qidirish" tabindex="-1">
         <button class="clr" id="qClr" type="button" aria-label="Qidiruvni yopish">×</button>
       </div>
       <div class="sel-row"><select class="car" id="cat" aria-label="Turkum"></select><select class="car" id="visc" aria-label="Qovushqoqlik"></select><select class="car" id="car" aria-label="Mashina"></select></div>
@@ -406,6 +508,8 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 
 <main class="wrap" id="main">
   <div class="p-only"><b id="pCompany"></b><span id="pDate"></span></div>
+  <div class="views" id="views" hidden></div>
+  <div id="again"></div>
   <p class="count" id="count"></p>
   <div id="list"><div class="loading">Katalog yuklanmoqda…</div></div>
   <div class="foot" id="foot"></div>
@@ -431,12 +535,29 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
       </div>
       <div class="f-err" id="fErr" role="alert"></div>
       <ul class="lines" id="lines"></ul>
+      <div class="tot-d" id="dDisc" hidden></div>
       <div class="tot"><span>Jami</span><span id="dTot"></span></div>
+      <div class="tot-n" id="dNext" hidden></div>
     </div>
     <div class="dlg-f">
       <button class="btn" id="invBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>Nakladnoy</button>
       <button class="btn btn-red" id="tgBtn" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.6 1.1 12c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3Z"/></svg>Telegram</button>
     </div>
+  </div>
+</dialog>
+
+<dialog id="dAna" aria-labelledby="anaT">
+  <div class="dlg">
+    <div class="dlg-h"><h2 id="anaT">Analoglar</h2><button class="x" type="button" data-close aria-label="Yopish">×</button></div>
+    <div class="dlg-b" id="anaB"></div>
+    <div class="a-f"><span id="anaSum"></span><button class="btn btn-ink" type="button" data-close>Tayyor</button></div>
+  </div>
+</dialog>
+
+<dialog id="dHist" aria-labelledby="histT">
+  <div class="dlg">
+    <div class="dlg-h"><h2 id="histT">Oldingi buyurtmalar</h2><button class="x" type="button" data-close aria-label="Yopish">×</button></div>
+    <div class="dlg-b"><ul class="hist" id="histL"></ul></div>
   </div>
 </dialog>
 
@@ -470,8 +591,10 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 (() => {
 const $ = s => document.querySelector(s);
 const {esc, norm, CATS, BADGES, fmtDate, isNew, discount, ask, note, COUNTRIES, flag} = window.KAT;
-let CFG = {}, ALL = [], VIS = [];
-const st = {brand: "all", cat: "all", car: "", visc: "", q: "", cur: "USD", lit: false};
+// ALL: everything that can be ordered; MAIN: the catalog; EOL: being discontinued, sold off in their own section
+let CFG = {}, ALL = [], MAIN = [], EOL = [], VIS = [], BYID = new Map();
+const st = {view: "main", brand: "all", cat: "all", car: "", visc: "", q: "", cur: "USD", lit: false};
+const base = () => st.view === "eol" ? EOL : MAIN;
 let cart = {};
 try { cart = JSON.parse(localStorage.getItem("kat-cart") || "{}"); } catch (e) {}
 // the catalog always opens in dollars; so'm is a per-visit switch
@@ -537,8 +660,12 @@ document.addEventListener("visibilitychange", () => {
 function init(data, refresh) {
   stamp = JSON.stringify(data);
   CFG = data.config || {};
-  ALL = (data.products || []).filter(p => p.img && !p.hidden);
-  ALL.forEach(p => { p.line = p.line || ""; p._visc = visc(p.name); });
+  // the catalog needs a photo; stock being sold off may go without one (it is shown as a list)
+  ALL = (data.products || []).filter(p => !p.hidden && (p.img || p.eol));
+  ALL.forEach(p => { p.line = p.line || ""; p._visc = visc(p.name); p.oem = p.oem || []; p.analogs = p.analogs || []; p.spec = p.spec || []; p.fits = p.fits || []; p.badges = p.badges || []; });
+  MAIN = ALL.filter(p => !p.eol); EOL = ALL.filter(p => p.eol);
+  BYID = new Map(ALL.map(p => [p.id, p]));
+  buildAnalogs();
   // drop cart lines for items that are gone; note lines whose price changed
   let gone = 0, changed = 0;
   for (const k of Object.keys(cart)) {
@@ -551,7 +678,8 @@ function init(data, refresh) {
   saveCart();
   if (!(CFG.rate > 0)) st.cur = "USD";
   if (!refresh) readUrl();
-  if (!ALL.some(p => p.brand === st.brand)) st.brand = "all";
+  if (!EOL.length) st.view = "main";
+  if (!base().some(p => p.brand === st.brand)) st.brand = "all";
   brandUI(); applyCfg(); buildFilters(); render(); updateBar();
   if (changed || gone) toast([changed && `Savatdagi ${changed} ta mahsulot narxi yangilandi`, gone && `${gone} ta mahsulot savatdan olindi (sotuvda yo'q)`].filter(Boolean).join(". "));
   else if (refresh) toast("Narxlar yangilandi");
@@ -559,6 +687,52 @@ function init(data, refresh) {
 // SAE grade from the product name, e.g. "5W-30", "75W-90"
 function visc(name) { const m = /\b(\d{1,2})W-?(\d{2,3})\b/i.exec(name || ""); return m ? m[1] + "W-" + m[2] : ""; }
 const viscRank = v => { const m = /^(\d+)W-(\d+)$/.exec(v); return m ? (+m[1]) * 1000 + (+m[2]) : 1e9; };
+
+/* ---------- analogs ----------
+   linked in admin (either side counts), plus found by themselves:
+   oils of one category with the same SAE grade, filters sharing a cross-reference number */
+const ANA = new Map();
+const ncode = s => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+function buildAnalogs() {
+  ANA.clear();
+  const link = (a, b, w) => {
+    if (a === b) return;
+    for (const [x, y] of [[a, b], [b, a]]) { if (!ANA.has(x)) ANA.set(x, new Map()); const m = ANA.get(x); m.set(y, Math.max(m.get(y) || 0, w)); }
+  };
+  ALL.forEach(p => p.analogs.forEach(id => BYID.has(id) && link(p.id, id, 3)));
+  const by = new Map(), add = (k, id) => { if (!by.has(k)) by.set(k, []); by.get(k).push(id); };
+  ALL.forEach(p => {
+    if (p._visc && p.cat !== "filter") add("v|" + p.cat + "|" + p._visc, p.id);
+    p.oem.forEach(c => { const n = ncode(c); if (n.length > 2) add("o|" + n, p.id); });
+    if (p.cat === "filter") p.v.forEach(v => { const n = ncode(v.code); if (n.length > 2) add("o|" + n, p.id); });
+  });
+  for (const [k, ids] of by) for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) link(ids[i], ids[j], k[0] === "o" ? 2 : 1);
+}
+// closest first: linked by hand, then same cross number, then more shared standards
+function analogsOf(p) {
+  const m = ANA.get(p.id); if (!m) return [];
+  const sp = new Set(p.spec.map(norm));
+  const score = x => m.get(x.id) * 100 + x.spec.filter(s => sp.has(norm(s))).length;
+  return [...m.keys()].map(id => BYID.get(id)).filter(Boolean).sort((a, b) => score(b) - score(a) || a.name.localeCompare(b.name));
+}
+
+/* ---------- price changes: the admin keeps the previous price ("was") and the day it changed ("chg") ---------- */
+function priceMove(v) {
+  if (!(v.was > 0 && v.price > 0 && v.chg) || v.was === v.price) return 0;
+  const days = (Date.now() - new Date(v.chg + "T00:00:00")) / 864e5;
+  if (!(days >= 0 && days < (CFG.priceDays ?? 14))) return 0;
+  return Math.round((v.price / v.was - 1) * 1000) / 10;   // % with one decimal; minus = cheaper
+}
+const pMove = p => { const m = p.v.map(priceMove).filter(Boolean); return m.length ? (m.some(x => x < 0) ? -1 : 1) : 0; };
+
+/* ---------- volume discount: tiers by order sum, set in admin; none by default ---------- */
+function totals(L = cartLines()) {
+  const sum = L.reduce((a, l) => a + l.sum, 0), n = L.reduce((a, l) => a + l.q, 0);
+  const T = (CFG.tiers || []).filter(t => t.from > 0 && t.pct > 0).sort((a, b) => a.from - b.from);
+  const cur = T.filter(t => sum >= t.from).pop(), next = T.find(t => sum < t.from);
+  const pct = cur ? cur.pct : 0, disc = Math.round(sum * pct) / 100;
+  return {L, sum, n, pct, disc, pay: Math.round((sum - disc) * 100) / 100, next};
+}
 
 function applyCfg() {
   const name = CFG.company || "Narxlar katalogi";
@@ -592,12 +766,12 @@ function applyCfg() {
 }
 
 function brandUI() {
-  const brands = [...new Set(ALL.map(p => p.brand))];
+  const brands = [...new Set(base().map(p => p.brand))];
   $("#brands").innerHTML = ["all", ...brands].map(b => `<button type="button" role="tab" data-b="${esc(b)}" class="${b === st.brand ? "on" : ""}">${b === "all" ? "Hammasi" : esc(b)}</button>`).join("");
 }
 
-function pool(skip) {
-  return ALL.filter(p =>
+function pool(skip, set = base()) {
+  return set.filter(p =>
     (skip === "brand" || st.brand === "all" || p.brand === st.brand) &&
     (skip === "car" || !st.car || p.fits.includes(st.car)) &&
     (skip === "visc" || !st.visc || p._visc === st.visc) &&
@@ -607,24 +781,26 @@ function catMatch(p, c) {
   if (c === "all") return true;
   if (c === "new") return isNew(p, CFG);
   if (c === "sale") return p.badges.includes("sale") || p.v.some(v => discount(v));
+  if (c === "chg") return !!pMove(p);
   return p.cat === c;
 }
 
 function buildFilters() {
-  ALL.forEach(p => p._s = norm([p.brand, p.name, p.line, p.spec.join(" "), p.fits.join(" "), p.v.map(v => v.code + " " + v.size).join(" "), (CATS[p.cat] || {}).name, (COUNTRIES[p.origin] || {}).full].join(" ")));
-  const cars = [...new Set(ALL.flatMap(p => p.fits))].sort((a, b) => a.localeCompare(b));
+  ALL.forEach(p => p._s = norm([p.brand, p.name, p.line, p.spec.join(" "), p.fits.join(" "), p.oem.join(" "), p.v.map(v => v.code + " " + v.size).join(" "), (CATS[p.cat] || {}).name, (COUNTRIES[p.origin] || {}).full].join(" ")));
+  const B = base();
+  const cars = [...new Set(B.flatMap(p => p.fits))].sort((a, b) => a.localeCompare(b));
   if (st.car && !cars.includes(st.car)) st.car = "";
   $("#car").innerHTML = `<option value="">Mashina</option>` + cars.map(c => `<option${c === st.car ? " selected" : ""}>${esc(c)}</option>`).join("");
   $("#car").hidden = !cars.length; $("#car").classList.toggle("on", !!st.car);
-  const vs = [...new Set(ALL.map(p => p._visc).filter(Boolean))].sort((a, b) => viscRank(a) - viscRank(b));
+  const vs = [...new Set(B.map(p => p._visc).filter(Boolean))].sort((a, b) => viscRank(a) - viscRank(b));
   if (st.visc && !vs.includes(st.visc)) st.visc = "";
-  $("#visc").innerHTML = `<option value="">Qovushqoqlik</option>` + vs.map(v => `<option value="${v}"${v === st.visc ? " selected" : ""}>${v} (${ALL.filter(p => p._visc === v).length})</option>`).join("");
+  $("#visc").innerHTML = `<option value="">Qovushqoqlik</option>` + vs.map(v => `<option value="${v}"${v === st.visc ? " selected" : ""}>${v} (${B.filter(p => p._visc === v).length})</option>`).join("");
   $("#visc").hidden = !vs.length; $("#visc").classList.toggle("on", !!st.visc);
 }
 
 function catsUI() {
   const base = pool("cat");
-  const list = [["all", "Turkum"], ...Object.entries(CATS).map(([k, c]) => [k, c.name]), ["new", "★ Yangi"], ["sale", "% Aksiya"]];
+  const list = [["all", "Turkum"], ...Object.entries(CATS).map(([k, c]) => [k, c.name]), ["new", "★ Yangi"], ["sale", "% Aksiya"], ["chg", "↕ Narxi o'zgargan"]];
   $("#cat").innerHTML = list.map(([k, n]) => {
     const c = base.filter(p => catMatch(p, k)).length;
     if (k !== "all" && !c && st.cat !== k) return "";
@@ -645,11 +821,27 @@ function badgesHTML(p) {
   if (isNew(p, CFG) && !p.badges.includes("new")) out.push("new");
   out.push(...p.badges);
   if (!out.includes("sale") && p.v.some(v => discount(v))) out.push("sale");
-  return out.map(b => BADGES[b] ? `<span class="bdg b-${b}">${BADGES[b]}</span>` : "").join("");
+  const mv = pMove(p);
+  return out.map(b => BADGES[b] ? `<span class="bdg b-${b}">${BADGES[b]}</span>` : "").join("") +
+    (mv < 0 ? `<span class="bdg b-dn">↓ Narx tushdi</span>` : mv > 0 ? `<span class="bdg b-up">↑ Narx oshdi</span>` : "");
+}
+// "avval $12.40" under a price that changed lately
+function moveHTML(v, cls) {
+  const m = priceMove(v); if (!m) return "";
+  return `<span class="${cls} ${m < 0 ? "dn" : "up"}" title="${m < 0 ? "Narx tushdi" : "Narx oshdi"}">${m < 0 ? "↓" : "↑"} ${Math.abs(m)}% · avval ${money(v.was)}</span>`;
+}
+// a pack sold in boxes gets a "+1 karobka" button
+const boxBtn = (k, v) => v.pack > 1 && v.price > 0 ? `<button type="button" class="box" data-k="${k}" data-d="${v.pack}" title="Bir karobka (${v.pack} dona) qo'shish">+1 karobka <small>${v.pack}</small></button>` : (v.pack ? `<small>${v.pack}× karobka</small>` : "");
+const stepHTML = (k, q) => `<div class="step"><button type="button" data-k="${k}" data-d="-1" aria-label="Kamaytirish">−</button><input type="number" inputmode="numeric" min="0" value="${q || ""}" placeholder="0" data-k="${k}" aria-label="Soni"><button type="button" data-k="${k}" data-d="1" aria-label="Ko'paytirish">+</button></div>`;
+const ICON_ANA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h13a4 4 0 0 1 4 4"/><path d="m17 20 4-4-4-4"/><path d="M21 16H8a4 4 0 0 1-4-4"/></svg>';
+function anaBtn(p) {
+  const A = analogsOf(p); if (!A.length) return "";
+  const e = A.filter(x => x.eol).length;
+  return `<button type="button" class="ana" data-ana="${p.id}">${ICON_ANA}Analoglar <b>${A.length}</b>${e && !p.eol ? `<i>${e} tasi zaxirada</i>` : ""}</button>`;
 }
 function rowHTML(p, v, i, best) {
   const k = vkey(p, v, i), q = cart[k] || 0, d = discount(v), a = amount(v);
-  const sub = v.pack ? `${v.pack}× karobka` : "";
+  const sub = boxBtn(k, v);
   let price;
   if (!(v.price > 0)) price = `<b class="ask">Narxini so'rang</b>`;
   else if (st.lit && a && !v.perL) price = (d ? `<s>${money(perUnit(v, v.old))}</s><em>−${d}%</em>` : "") +
@@ -658,8 +850,22 @@ function rowHTML(p, v, i, best) {
   else price = (d ? `<s>${money(v.old)}</s><em>−${d}%</em>` : "") +
     `<b>${moneyH(v.price)}${v.perL ? "<small>/L</small>" : ""}</b>` +
     (v.perL ? `<span class="ln">bochka ≈ ${money(unit(v))}</span>` : "");
-  const step = v.price > 0 ? `<div class="step"><button type="button" data-k="${k}" data-d="-1" aria-label="Kamaytirish">−</button><input type="number" inputmode="numeric" min="0" value="${q || ""}" placeholder="0" data-k="${k}" aria-label="Soni"><button type="button" data-k="${k}" data-d="1" aria-label="Ko'paytirish">+</button></div>` : "";
-  return `<div class="pv${q ? " sel" : ""}"><div class="pv-vol"><b>${esc(v.size)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}${st.lit && best === i ? `<i class="best">Arzonroq</i>` : ""}</div><div class="pv-p">${price}</div>${step}</div>`;
+  if (v.price > 0) price += moveHTML(v, "ln");
+  const step = v.price > 0 ? stepHTML(k, q) : "";
+  return `<div class="pv${q ? " sel" : ""}"><div class="pv-vol"><b>${esc(v.size)}</b>${sub}${st.lit && best === i ? `<i class="best">Arzonroq</i>` : ""}</div><div class="pv-p">${price}</div>${step}</div>`;
+}
+// compact row for the discontinued list and the analog panel
+function lrowHTML(p, inDlg) {
+  const im = p.img ? (inDlg ? `<span class="lr-img"><img src="${esc(thumb(p.img))}" alt="" loading="lazy" decoding="async"></span>` : `<button class="lr-img" type="button" data-z="${p.id}" aria-label="${esc(p.name)} rasmini kattalashtirish"><img src="${esc(thumb(p.img))}" data-full="${esc(p.img)}" alt="" loading="lazy" decoding="async" onerror="if(this.src.indexOf(this.dataset.full)<0)this.src=this.dataset.full"></button>`) : `<span class="lr-img no">${esc(p.brand[0] || "")}</span>`;
+  const info = [...p.spec, ...p.fits.slice(0, 6)];
+  const vs = p.v.map((v, i) => {
+    const k = vkey(p, v, i), q = cart[k] || 0, d = discount(v);
+    const price = v.price > 0 ? (d ? `<s>${money(v.old)}</s><em>−${d}%</em>` : "") + `<b>${moneyH(v.price)}${v.perL ? "<small>/L</small>" : ""}</b>` + moveHTML(v, "chg") : `<b class="ask">Narxini so'rang</b>`;
+    return `<div class="lv${q ? " sel" : ""}"><div class="lv-s"><b>${esc(v.size)}</b>${boxBtn(k, v)}</div><div class="lv-p">${price}</div>${v.price > 0 ? stepHTML(k, q) : ""}</div>`;
+  }).join("");
+  return `<div class="lr" id="${inDlg ? "a" : "l"}-${p.id}">${im}
+    <div class="lr-t"><small><span>${esc(p.brand)}</span>${flag(p.origin)}${p.eol && inDlg ? `<span class="bdg b-eol">Zaxira tugaguncha</span>` : ""}${badgesHTML(p)}</small><b>${hi(p.name)}${p.line ? `<span class="ln-tag">${esc(p.line)}</span>` : ""}</b>${info.length || p.oem.length ? `<p>${info.map(hi).join(" · ")}${p.oem.length ? `${info.length ? "<br>" : ""}Kross: ${p.oem.map(hi).join(", ")}` : ""}</p>` : ""}${inDlg ? "" : anaBtn(p)}</div>
+    <div class="lr-vs">${vs}</div></div>`;
 }
 function cardHTML(p) {
   const fits = p.fits.length;
@@ -667,23 +873,27 @@ function cardHTML(p) {
     <div class="c-head"><div class="c-top"><span class="c-brand">${esc(p.brand)}</span>${COUNTRIES[p.origin] ? `<span class="c-org" title="Ishlab chiqarilgan: ${esc(COUNTRIES[p.origin].full)}">${flag(p.origin)}<span>${esc(COUNTRIES[p.origin].name)}</span></span>` : ""}${badgesHTML(p)}</div><h3>${hi(p.name)}${p.line ? `<span class="ln-tag">${esc(p.line)}</span>` : ""}</h3></div>
     <div class="c-mid">
       <div class="c-specs">${p.spec.length ? `<small>${p.cat === "filter" ? "Turi" : "Standartlar"}</small><ul>${p.spec.map(s => `<li>${hi(s)}</li>`).join("")}</ul>` : ""}
-      ${fits ? `<small>Mos mashinalar</small><ul class="fits">${p.fits.map(f => `<li>${hi(f)}</li>`).join("")}${fits > 4 ? `<li class="mo">+${fits - 4}</li>` : ""}</ul>` : ""}</div>
+      ${fits ? `<small>Mos mashinalar</small><ul class="fits">${p.fits.map(f => `<li>${hi(f)}</li>`).join("")}${fits > 4 ? `<li class="mo">+${fits - 4}</li>` : ""}</ul>` : ""}
+      ${p.oem.length ? `<small>Kross raqamlar</small><ul class="fits">${p.oem.map(f => `<li>${hi(f)}</li>`).join("")}${p.oem.length > 4 ? `<li class="mo">+${p.oem.length - 4}</li>` : ""}</ul>` : ""}</div>
       <button class="zoom" type="button" data-z="${p.id}" aria-label="${esc(p.name)} rasmini kattalashtirish"><img src="${esc(thumb(p.img))}" data-full="${esc(p.img)}" alt="${esc(p.brand + " " + p.name)}" loading="lazy" decoding="async" onerror="if(this.src.indexOf(this.dataset.full)<0)this.src=this.dataset.full"><span class="zi">${ICON_Z}</span></button>
     </div>
+    ${(a => a ? `<div class="c-ana">${a}</div>` : "")(anaBtn(p))}
     <div class="c-price">${(b => p.v.map((v, i) => rowHTML(p, v, i, b)).join(""))(bestIdx(p))}</div>
   </article>`;
 }
 /* ---------- filters live in the link, so a shared link opens the same view ---------- */
 function readUrl() {
   const u = new URLSearchParams(location.search);
+  if (u.get("tab") === "eol") st.view = "eol";
   if (u.get("brand")) st.brand = u.get("brand");
-  const c = u.get("cat"); if (c && (CATS[c] || c === "new" || c === "sale")) st.cat = c;
+  const c = u.get("cat"); if (c && (CATS[c] || c === "new" || c === "sale" || c === "chg")) st.cat = c;
   if (u.get("v")) st.visc = u.get("v");
   if (u.get("car")) st.car = u.get("car");
   if (u.get("q")) { $("#q").value = u.get("q"); st.q = norm(u.get("q")); sOpen(true); }
 }
 function writeUrl() {
   const u = new URLSearchParams();
+  if (st.view === "eol") u.set("tab", "eol");
   if (st.brand !== "all") u.set("brand", st.brand);
   if (st.cat !== "all") u.set("cat", st.cat);
   if (st.visc) u.set("v", st.visc);
@@ -692,20 +902,39 @@ function writeUrl() {
   const q = u.toString(), url = location.pathname + (q ? "?" + q : "") + location.hash;
   if (url !== location.pathname + location.search + location.hash) history.replaceState(history.state, "", url);
 }
+function viewsUI() {
+  const v = $("#views"); v.hidden = !EOL.length;
+  if (!EOL.length) return;
+  v.innerHTML = `<button type="button" class="vw${st.view === "main" ? " on" : ""}" data-view="main" aria-pressed="${st.view === "main"}">Asosiy katalog <span>${MAIN.length}</span></button>` +
+    `<button type="button" class="vw eol${st.view === "eol" ? " on" : ""}" data-view="eol" aria-pressed="${st.view === "eol"}"><i></i>Liniyadan chiqadigan <span>${EOL.length}</span></button>`;
+}
+function setView(v) {
+  if (st.view === v) return;
+  st.view = v; st.cat = "all"; st.car = ""; st.visc = "";
+  if (!base().some(p => p.brand === st.brand)) st.brand = "all";
+  brandUI(); buildFilters(); render(); window.scrollTo({top: 0});
+}
+$("#views").addEventListener("click", e => { const b = e.target.closest("[data-view]"); if (b) setView(b.dataset.view); });
 function render() {
-  catsUI(); writeUrl();
+  catsUI(); writeUrl(); viewsUI(); againUI();
   VIS = pool().filter(p => catMatch(p, st.cat));
+  const eol = st.view === "eol";
   const filtered = st.brand !== "all" || st.cat !== "all" || st.car || st.visc || st.q;
-  $("#count").innerHTML = `<span><b>${VIS.length}</b> ta mahsulot</span>${filtered ? `<button type="button" id="reset2">Filtrlarni tozalash</button>` : ""}`;
+  // a search in one section tells how many it found in the other
+  const other = st.q && EOL.length ? pool(null, eol ? MAIN : EOL).length : 0;
+  $("#count").innerHTML = `<span><b>${VIS.length}</b> ta mahsulot${eol ? " liniyadan chiqmoqda" : ""}</span>${filtered ? `<button type="button" id="reset2">Filtrlarni tozalash</button>` : ""}` +
+    (other ? `<button type="button" class="${eol ? "" : "eolhit"}" data-view="${eol ? "main" : "eol"}">${eol ? "Asosiy katalogda" : "Liniyadan chiqadiganlarda"} yana ${other} ta</button>` : "");
   if (!VIS.length) {
     $("#list").innerHTML = `<div class="empty"><b>Hech narsa topilmadi</b>Qidiruvni qisqartiring yoki filtrlarni tozalang.<br><br><button class="btn" type="button" id="reset">Filtrlarni tozalash</button></div>`;
     return;
   }
-  let html = "";
+  let html = eol ? `<div class="eol-note"><b>Bu tovarlar ishlab chiqarishdan olinmoqda.</b> Ombordagi zaxira tugaguncha sotiladi. Kerakli miqdorni hozir oling — keyin bo'lmaydi.</div>` : "";
   for (const [k, c] of Object.entries(CATS)) {
-    const g = VIS.filter(p => p.cat === k).sort((a, b) => viscRank(a._visc) - viscRank(b._visc));
+    const g = VIS.filter(p => p.cat === k).sort((a, b) => viscRank(a._visc) - viscRank(b._visc) || a.name.localeCompare(b.name));
     if (!g.length) continue;
-    html += `<section class="group"><h2>${c.name} <span>${g.length}</span></h2><div class="grid">${g.map(cardHTML).join("")}</div></section>`;
+    html += eol
+      ? `<section class="group"><h2>${c.name} <span>${g.length}</span></h2><div class="lgrp">${g.map(p => lrowHTML(p)).join("")}</div></section>`
+      : `<section class="group"><h2>${c.name} <span>${g.length}</span></h2><div class="grid">${g.map(cardHTML).join("")}</div></section>`;
   }
   $("#list").innerHTML = html;
 }
@@ -789,7 +1018,7 @@ document.querySelectorAll(".sel-row select").forEach(sel => {
     if (e.key === "Tab") ddClose();
   });
 });
-$("#count").addEventListener("click", e => { if (e.target.id === "reset2") resetAll(); });
+$("#count").addEventListener("click", e => { if (e.target.id === "reset2") resetAll(); const v = e.target.closest("[data-view]"); if (v) setView(v.dataset.view); });
 function resetAll() { st.brand = "all"; st.cat = "all"; st.car = ""; st.visc = ""; st.q = ""; $("#q").value = ""; $("#car").value = ""; $("#visc").value = ""; $("#car").classList.remove("on"); $("#visc").classList.remove("on"); sOpen(false); brandUI(); render(); }
 $("#list").addEventListener("click", e => {
   if (e.target.id === "reset") resetAll();
@@ -811,15 +1040,18 @@ function setQty(k, n) {
   n = Math.max(0, Math.min(9999, n | 0));
   if (n) { cart[k] = n; const f = findKey(k); if (f) cartP[k] = f.v.price; } else { delete cart[k]; delete cartP[k]; }
   saveCart();
-  document.querySelectorAll(`input[data-k="${CSS.escape(k)}"]`).forEach(inp => { inp.value = n || ""; inp.closest(".pv").classList.toggle("sel", !!n); });
+  document.querySelectorAll(`input[data-k="${CSS.escape(k)}"]`).forEach(inp => { inp.value = n || ""; inp.closest(".pv,.lv")?.classList.toggle("sel", !!n); });
   updateBar();
 }
-$("#list").addEventListener("click", e => {
+// steppers live on cards, list rows and in the analog panel
+document.addEventListener("click", e => {
   const b = e.target.closest("button[data-d]"); if (!b) return;
-  setQty(b.dataset.k, (cart[b.dataset.k] || 0) + +b.dataset.d);
+  const before = cart[b.dataset.k] || 0;
+  setQty(b.dataset.k, before + +b.dataset.d);
+  if (b.classList.contains("box")) toast(`+${b.dataset.d} dona (1 karobka). Jami: ${cart[b.dataset.k] || 0}`);
 });
-$("#list").addEventListener("change", e => { if (e.target.matches("input[data-k]")) setQty(e.target.dataset.k, +e.target.value); });
-$("#list").addEventListener("focusin", e => { if (e.target.matches("input[data-k]")) e.target.select(); });
+document.addEventListener("change", e => { if (e.target.matches("input[data-k]")) setQty(e.target.dataset.k, +e.target.value); });
+document.addEventListener("focusin", e => { if (e.target.matches("input[data-k]")) e.target.select(); });
 
 function cartLines() {
   return Object.entries(cart).map(([k, q]) => {
@@ -827,13 +1059,81 @@ function cartLines() {
     return {k, p: f.p, v: f.v, q, sum: unit(f.v) * q};
   }).filter(Boolean);
 }
+// "2 karobka" / "1 karobka + 4" when a line is ordered in boxes
+const boxTxt = l => l.v.pack > 1 && l.q >= l.v.pack ? `${Math.floor(l.q / l.v.pack)} karobka${l.q % l.v.pack ? " + " + (l.q % l.v.pack) : ""}` : "";
 function updateBar() {
-  const L = cartLines(), n = L.reduce((a, l) => a + l.q, 0), s = L.reduce((a, l) => a + l.sum, 0);
-  $("#obar").classList.toggle("off", !L.length);
-  $("#oInfo").textContent = L.length ? `${L.length} xil · ${n} dona` : "Savat bo'sh";
-  $("#oSum").textContent = money(s);
+  const T = totals();
+  $("#obar").classList.toggle("off", !T.L.length);
+  $("#oInfo").textContent = T.L.length ? [`${T.L.length} xil · ${T.n} dona`, T.pct ? `−${T.pct}% chegirma` : T.next ? `yana ${money(T.next.from - T.sum)} → −${T.next.pct}%` : ""].filter(Boolean).join(" · ") : "Savat bo'sh";
+  $("#oSum").textContent = money(T.pay);
+  if ($("#dAna").open) anaSum();
+  againUI();
 }
 $("#oClear").addEventListener("click", async () => { if (!(await ask({title: "Savatni tozalash", text: "Tanlangan barcha mahsulotlar savatdan olib tashlanadi.", ok: "Tozalash", danger: true}))) return; Object.keys(cart).forEach(k => delete cart[k]); cartP = {}; saveCart(); render(); updateBar(); });
+
+/* ---------- analog panel ---------- */
+const dAna = $("#dAna");
+let anaFor = null;
+function anaSum() {
+  const T = totals();
+  $("#anaSum").innerHTML = T.L.length ? `Savatda ${T.L.length} xil, ${T.n} dona<b>${money(T.pay)}</b>` : "Savat bo'sh";
+}
+function openAna(p) {
+  anaFor = p.id;
+  const A = analogsOf(p), m = A.filter(x => !x.eol), e = A.filter(x => x.eol);
+  $("#anaT").textContent = "Analoglar";
+  $("#anaB").innerHTML = `<p class="a-sub"><b>${esc(p.brand + " " + p.name + (p.line ? " " + p.line : ""))}</b> o'rniga olish mumkin bo'lgan tovarlar</p>` +
+    (m.length ? `<h3 class="a-h">Asosiy katalogda <span>${m.length}</span></h3><div class="lgrp">${m.map(x => lrowHTML(x, true)).join("")}</div>` : "") +
+    (e.length ? `<h3 class="a-h eol">Liniyadan chiqadigan <span>${e.length} · zaxira tugaguncha</span></h3><div class="lgrp">${e.map(x => lrowHTML(x, true)).join("")}</div>` : "");
+  anaSum();
+  if (!dAna.open) dAna.showModal();
+  $("#anaB").scrollTop = 0;
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-ana]"); if (b && BYID.get(b.dataset.ana)) openAna(BYID.get(b.dataset.ana)); });
+dAna.addEventListener("click", e => { if (e.target === dAna || e.target.closest("[data-close]")) dAna.close(); });
+
+/* ---------- repeat an earlier order ---------- */
+let orders = [];
+try { orders = JSON.parse(localStorage.getItem("kat-orders") || "[]"); if (!Array.isArray(orders)) orders = []; } catch (e) {}
+// called when an order is sent or its invoice saved; the last 6 are kept on this device
+function remember() {
+  const T = totals(); if (!T.L.length) return;
+  const o = {at: new Date().toISOString(), sum: T.pay, n: T.n, lines: T.L.map(l => [l.k, l.q, lineName(l), l.v.size])};
+  const same = orders[0] && JSON.stringify(orders[0].lines.map(x => [x[0], x[1]])) === JSON.stringify(o.lines.map(x => [x[0], x[1]]));
+  if (same) orders[0] = o; else orders.unshift(o);
+  orders = orders.slice(0, 6);
+  try { localStorage.setItem("kat-orders", JSON.stringify(orders)); } catch (e) {}
+}
+const fmtD = iso => { const d = new Date(iso); return isNaN(d) ? "" : fmtDT(d); };
+function againUI() {
+  const o = orders[0], el = $("#again");
+  if (!o || Object.keys(cart).length || st.view !== "main") { el.innerHTML = ""; return; }
+  el.innerHTML = `<div class="again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg>` +
+    `<div><b>Oldingi buyurtmangiz</b>${esc(fmtD(o.at))} · ${o.lines.length} xil, ${o.n} dona · ${USD(o.sum)}</div>` +
+    `<span class="ag-b">${orders.length > 1 ? `<button class="btn" type="button" data-hist>Tarix</button>` : ""}<button class="btn btn-ink" type="button" data-again="0">Takrorlash</button></span></div>`;
+}
+function repeat(i) {
+  const o = orders[i]; if (!o) return;
+  let ok = 0, miss = 0, eol = 0;
+  for (const [k, q] of o.lines) {
+    const f = findKey(k);
+    if (!f || !(f.v.price > 0)) { miss++; continue; }
+    cart[k] = (cart[k] || 0) + q; cartP[k] = f.v.price; ok++;
+    if (f.p.eol) eol++;
+  }
+  saveCart(); render(); updateBar();
+  if ($("#dHist").open) $("#dHist").close();
+  toast(ok ? `${ok} xil savatga qo'shildi. Miqdorlarni tekshirib, «Buyurtma» ni bosing.` + (miss ? ` ${miss} xil hozir sotuvda yo'q.` : "") : "Bu buyurtmadagi tovarlar hozir sotuvda yo'q");
+}
+function histUI() {
+  $("#histL").innerHTML = orders.map((o, i) => `<li><b>${esc(fmtD(o.at))} · ${USD(o.sum)}</b><small>${o.lines.length} xil, ${o.n} dona: ${esc(o.lines.slice(0, 4).map(x => x[2] + " " + x[3] + " ×" + x[1]).join("; "))}${o.lines.length > 4 ? "…" : ""}</small><button class="btn btn-ink" type="button" data-again="${i}">Savatga</button></li>`).join("");
+  $("#dHist").showModal();
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-again]"); if (a) return repeat(+a.dataset.again);
+  if (e.target.closest("[data-hist]")) histUI();
+});
+$("#dHist").addEventListener("click", e => { if (e.target === $("#dHist") || e.target.closest("[data-close]")) $("#dHist").close(); });
 
 /* ---------- order dialog ---------- */
 const dlg = $("#dlg");
@@ -852,10 +1152,13 @@ $("#cNote").value = "";
 const lineName = l => `${l.p.brand} ${l.p.name}${l.p.line ? " " + l.p.line : ""}`;
 const lineSize = l => [l.v.size, l.v.pack ? l.v.pack + "× karobka" : ""].filter(Boolean).join(" · ");
 function fillDlg() {
-  const L = cartLines();
-  $("#lines").innerHTML = L.map(l => `<li><b>${esc(lineName(l))}</b><small>${esc(lineSize(l))} · ${l.q} × ${money(unit(l.v))}</small><span class="t">${money(l.sum)}</span><button class="rm" type="button" data-rm="${l.k}">Olib tashlash</button></li>`).join("");
-  const s = L.reduce((a, l) => a + l.sum, 0);
-  $("#dTot").innerHTML = money(s) + (st.cur === "USD" && CFG.rate > 0 ? `<small>≈ ${money(s, "UZS")}</small>` : "");
+  const T = totals(), L = T.L;
+  $("#lines").innerHTML = L.map(l => `<li><b>${esc(lineName(l))}</b><small>${esc(lineSize(l))} · ${l.q}${boxTxt(l) ? " dona (" + boxTxt(l) + ")" : ""} × ${money(unit(l.v))}</small><span class="t">${money(l.sum)}</span><button class="rm" type="button" data-rm="${l.k}">Olib tashlash</button></li>`).join("");
+  $("#dDisc").hidden = !T.pct;
+  $("#dDisc").innerHTML = T.pct ? `<span>Hajm uchun chegirma −${T.pct}%</span><span>−${money(T.disc)}</span>` : "";
+  $("#dTot").innerHTML = money(T.pay) + (st.cur === "USD" && CFG.rate > 0 ? `<small>≈ ${money(T.pay, "UZS")}</small>` : "");
+  $("#dNext").hidden = !T.next;
+  $("#dNext").innerHTML = T.next ? `Yana <b>${money(T.next.from - T.sum)}</b> lik tovar qo'shsangiz, <b>−${T.next.pct}%</b> chegirma bo'ladi.` : "";
   if (!L.length) dlg.close();
 }
 $("#oOpen").addEventListener("click", () => { fillDlg(); $("#fErr").textContent = ""; dlg.showModal(); });
@@ -869,11 +1172,11 @@ const pad2 = n => String(n).padStart(2, "0");
 const fmtDT = d => `${pad2(d.getDate())}.${pad2(d.getMonth() + 1)}.${d.getFullYear()}, ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
 const fileStamp = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}_${pad2(d.getHours())}-${pad2(d.getMinutes())}`;
 function orderText(d) {
-  const c = cust(), L = cartLines(), s = L.reduce((a, l) => a + l.sum, 0);
+  const c = cust(), T = totals(), L = T.L;
   return [`Buyurtma — ${CFG.company || ""}`, fmtDT(d || new Date()),
     c.name && "Mijoz: " + c.name, c.phone && "Tel: " + c.phone, c.addr && "Manzil: " + c.addr, c.note && "Izoh: " + c.note, "",
-    ...L.map((l, i) => `${i + 1}) ${lineName(l)}, ${lineSize(l)}${l.v.code ? " [" + l.v.code + "]" : ""}\n    ${l.q} × ${USD(unit(l.v))} = ${USD(l.sum)}`),
-    "", "Jami: " + USD(s),
+    ...L.map((l, i) => `${i + 1}) ${lineName(l)}, ${lineSize(l)}${l.v.code ? " [" + l.v.code + "]" : ""}\n    ${l.q}${boxTxt(l) ? " (" + boxTxt(l) + ")" : ""} × ${USD(unit(l.v))} = ${USD(l.sum)}`),
+    "", T.pct ? `Summa: ${USD(T.sum)}` : false, T.pct ? `Chegirma −${T.pct}%: −${USD(T.disc)}` : false, "Jami: " + USD(T.pay),
     `Narxlar ${fmtDate(CFG.updated)} holatiga`].filter(x => x !== false && x !== "").join("\n");
 }
 function validate() {
@@ -970,7 +1273,7 @@ const INK = "#111318", MUTED = "#646a73", LINE = "#e2e4e7", RED = "#e31e24";
 let invAt = new Date();
 async function invoicePages() {
   await fontsReady();
-  const logo = await loadImg(CFG.logo), c = cust(), L = cartLines(), s = L.reduce((a, l) => a + l.sum, 0), M = 80;
+  const logo = await loadImg(CFG.logo), c = cust(), T = totals(), L = T.L, M = 80;
   const pages = []; let P, y;
   const COL = {n: M, name: M + 56, qty: PW - M - 340, price: PW - M - 180, sum: PW - M};
   const head = () => {
@@ -1024,12 +1327,17 @@ async function invoicePages() {
     x.font = F(700, 24); x.fillText(USD(l.sum), COL.sum, y);
     y += h - 26; x.fillStyle = LINE; x.fillRect(M, y, PW - 2 * M, 1.5); y += 38;
   });
-  if (y + 330 > PH - M) newPage(false);
+  if (y + 420 > PH - M) newPage(false);
   const x = P.x; y += 10;
   x.textAlign = "right"; x.font = F(400, 22); x.fillStyle = MUTED;
-  x.fillText(`${L.length} xil, ${L.reduce((a, l) => a + l.q, 0)} dona`, PW - M, y); y += 22;
+  x.fillText(`${L.length} xil, ${T.n} dona`, PW - M, y); y += 22;
+  if (T.pct) {
+    y += 34; x.font = F(600, 24); x.fillStyle = INK; x.fillText(USD(T.sum), PW - M, y); x.textAlign = "left"; x.fillText("Summa", PW - M - 460, y);
+    y += 38; x.fillStyle = "#13803a"; x.fillText(`Chegirma −${T.pct}%`, PW - M - 460, y); x.textAlign = "right"; x.fillText("−" + USD(T.disc), PW - M, y);
+    y += 18;
+  }
   x.fillStyle = INK; x.fillRect(PW - M - 460, y, 460, 2); y += 52;
-  x.font = F(800, 40); x.fillText(USD(s), PW - M, y);
+  x.font = F(800, 40); x.fillText(USD(T.pay), PW - M, y);
   x.textAlign = "left"; x.font = F(800, 30); x.fillText("Jami", PW - M - 460, y);
   y += 56; x.font = F(400, 20); x.fillStyle = MUTED; x.fillText(`Narxlar ${fmtDate(CFG.updated)} holatidagi katalog bo'yicha, AQSh dollarida.`, M, y);
   y += 110; x.fillStyle = INK;
@@ -1057,7 +1365,7 @@ async function invPdf() { return makePdf((await invoicePages()).map(p => p.c)); 
 
 /* HTML preview of the same invoice */
 function renderInv() {
-  const c = cust(), L = cartLines(), s = L.reduce((a, l) => a + l.sum, 0);
+  const c = cust(), T = totals(), L = T.L;
   $("#paper").innerHTML = `
   <div class="p-head">
     <div class="p-org">${CFG.logo ? `<div class="logo-w"><img src="${esc(CFG.logo)}" alt="${esc(CFG.company || "")}"></div><div><span>${esc(CFG.phone || "")}</span></div>` : `<div class="mark">${esc((CFG.company || "K")[0])}</div><div><b>${esc(CFG.company || "")}</b><span>${esc(CFG.phone || "")}</span></div>`}</div>
@@ -1073,8 +1381,9 @@ function renderInv() {
   ${L.map((l, i) => `<tr><td>${i + 1}</td><td>${esc(lineName(l))}<small>${esc([lineSize(l), l.v.code].filter(Boolean).join(" · "))}${l.v.perL ? " · " + USD(l.v.price) + "/L" : ""}</small></td><td class="r">${l.q}</td><td class="r">${USD(unit(l.v))}</td><td class="r">${USD(l.sum)}</td></tr>`).join("")}
   </tbody></table>
   <div class="p-sum"><table>
-    <tr><td>Pozitsiyalar</td><td class="r">${L.length} xil, ${L.reduce((a, l) => a + l.q, 0)} dona</td></tr>
-    <tr class="big"><td>Jami</td><td class="r">${USD(s)}</td></tr>
+    <tr><td>Pozitsiyalar</td><td class="r">${L.length} xil, ${T.n} dona</td></tr>
+    ${T.pct ? `<tr><td>Summa</td><td class="r">${USD(T.sum)}</td></tr><tr style="color:#13803a"><td>Chegirma −${T.pct}%</td><td class="r">−${USD(T.disc)}</td></tr>` : ""}
+    <tr class="big"><td>Jami</td><td class="r">${USD(T.pay)}</td></tr>
   </table></div>
   <div class="p-words">Narxlar ${fmtDate(CFG.updated)} holatidagi katalog bo'yicha, AQSh dollarida.</div>
   <div class="p-sign"><div>Topshirdi (imzo)</div><div>Qabul qildi (imzo)</div></div>`;
@@ -1085,11 +1394,11 @@ $("#invBtn").addEventListener("click", () => {
   $("#inv").hidden = false; document.body.style.overflow = "hidden"; $("#inv").scrollTop = 0;
 });
 $("#invClose").addEventListener("click", () => { $("#inv").hidden = true; document.body.style.overflow = ""; });
-$("#invPdf").addEventListener("click", e => busy(e.currentTarget, async () => { saveBlob(await invPdf(), invName("pdf")); toast("PDF yuklab olindi"); }));
-$("#invShare").addEventListener("click", e => busy(e.currentTarget, async () => shareFile(await invPng(), invName("png"), orderText(invAt))));
+$("#invPdf").addEventListener("click", e => busy(e.currentTarget, async () => { remember(); saveBlob(await invPdf(), invName("pdf")); toast("PDF yuklab olindi"); }));
+$("#invShare").addEventListener("click", e => busy(e.currentTarget, async () => { remember(); await shareFile(await invPng(), invName("png"), orderText(invAt)); }));
 $("#tgBtn").addEventListener("click", e => {
   if (!validate()) return;
-  invAt = new Date();
+  invAt = new Date(); remember();
   busy(e.currentTarget, async () => shareFile(await invPng(), invName("png"), orderText(invAt)));
 });
 
