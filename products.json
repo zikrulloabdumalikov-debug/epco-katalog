@@ -5,7 +5,7 @@
   "phone": "+998 90 556 90 60",
   "telegram": "",
   "logo": "img/logo.png",
-  "updated": "2026-12-07",
+  "updated": "2026-12-17",
   "newDays": 30,
   "rate": 12000,
   "currency": "USD"
@@ -2879,7 +2879,7 @@
      "size": "20 L",
      "pack": null,
      "line": "",
-     "price": 272.0,
+     "price": 272,
      "old": null,
      "perL": false,
      "litres": null
@@ -2908,7 +2908,7 @@
      "size": "20 L",
      "pack": null,
      "line": "GO",
-     "price": 136.0,
+     "price": 136,
      "old": null,
      "perL": false,
      "litres": null
@@ -3270,7 +3270,7 @@
      "size": "20 L",
      "pack": null,
      "line": "SD",
-     "price": 63.0,
+     "price": 63,
      "old": null,
      "perL": false,
      "litres": null
@@ -3842,7 +3842,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 5.0,
+     "price": 5,
      "old": null,
      "perL": false,
      "litres": null
@@ -4245,7 +4245,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 3.0,
+     "price": 3,
      "old": null,
      "perL": false,
      "litres": null
@@ -4281,7 +4281,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 3.0,
+     "price": 3,
      "old": null,
      "perL": false,
      "litres": null
@@ -4315,7 +4315,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 3.0,
+     "price": 3,
      "old": null,
      "perL": false,
      "litres": null
@@ -4384,7 +4384,7 @@
      "size": "1 dona",
      "pack": null,
      "line": "",
-     "price": 3.0,
+     "price": 3,
      "old": null,
      "perL": false,
      "litres": null
@@ -4531,7 +4531,7 @@
      "size": "5 kg",
      "pack": 3,
      "line": "",
-     "price": 8.0,
+     "price": 8,
      "old": null,
      "perL": false,
      "litres": null
@@ -5093,7 +5093,7 @@
      "size": "5 kg",
      "pack": 3,
      "line": "",
-     "price": 8.0,
+     "price": 8,
      "old": null,
      "perL": false,
      "litres": null
