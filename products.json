@@ -29,7 +29,7 @@
     {
      "code": "EN-110.001",
      "size": "1 L",
-     "pack": null,
+     "pack": 12,
      "line": "",
      "price": 12.86,
      "old": null,
@@ -39,7 +39,7 @@
     {
      "code": "EN-110.004",
      "size": "4 L",
-     "pack": null,
+     "pack": 4,
      "line": "",
      "price": 51.44,
      "old": null,
@@ -68,7 +68,7 @@
     {
      "code": "EN-101.001",
      "size": "1 L",
-     "pack": null,
+     "pack": 12,
      "line": "",
      "price": 11.85,
      "old": null,
@@ -78,7 +78,7 @@
     {
      "code": "EN-101.004",
      "size": "4 L",
-     "pack": null,
+     "pack": 4,
      "line": "",
      "price": 47.4,
      "old": null,
@@ -134,7 +134,7 @@
     {
      "code": "EN-171.003",
      "size": "3 L",
-     "pack": null,
+     "pack": 6,
      "line": "",
      "price": 29.19,
      "old": null,
@@ -144,7 +144,7 @@
     {
      "code": "EN-171.004",
      "size": "4 L",
-     "pack": null,
+     "pack": 4,
      "line": "",
      "price": 38.92,
      "old": null,
@@ -297,7 +297,7 @@
     {
      "code": "EN-010.001",
      "size": "1 L",
-     "pack": null,
+     "pack": 12,
      "line": "",
      "price": 11.96,
      "old": null,
@@ -307,7 +307,7 @@
     {
      "code": "EN-010.004",
      "size": "4 L",
-     "pack": null,
+     "pack": 4,
      "line": "",
      "price": 45.04,
      "old": null,
@@ -336,7 +336,7 @@
     {
      "code": "EN-340.001",
      "size": "1 L",
-     "pack": null,
+     "pack": 12,
      "line": "",
      "price": 15.31,
      "old": null,
@@ -364,7 +364,7 @@
     {
      "code": "EN-350.001",
      "size": "1 L",
-     "pack": null,
+     "pack": 12,
      "line": "",
      "price": 9.54,
      "old": null,
@@ -440,7 +440,7 @@
     {
      "code": "EP-OIL-GB-100.012",
      "size": "3 L",
-     "pack": 4,
+     "pack": 6,
      "line": "GB",
      "price": 22.05,
      "old": null,
@@ -721,7 +721,7 @@
     {
      "code": "EP-OIL-GB-090.012",
      "size": "3 L",
-     "pack": 4,
+     "pack": 6,
      "line": "GB",
      "price": 21.33,
      "old": null,
@@ -2970,7 +2970,7 @@
     {
      "code": "",
      "size": "1 L",
-     "pack": null,
+     "pack": 12,
      "line": "",
      "price": 13.72,
      "old": null,
@@ -3031,7 +3031,7 @@
     {
      "code": "",
      "size": "1 L",
-     "pack": null,
+     "pack": 12,
      "line": "",
      "price": 10.52,
      "old": null,
@@ -3164,7 +3164,7 @@
     {
      "code": "",
      "size": "1 L",
-     "pack": null,
+     "pack": 12,
      "line": "",
      "price": 8.77,
      "old": null,
@@ -3771,7 +3771,7 @@
     {
      "code": "",
      "size": "1 L",
-     "pack": null,
+     "pack": 12,
      "line": "",
      "price": 13.72,
      "old": null,
@@ -4561,7 +4561,7 @@
     {
      "code": "",
      "size": "1 L",
-     "pack": null,
+     "pack": 12,
      "line": "",
      "price": 11.85,
      "old": null,
@@ -4571,7 +4571,7 @@
     {
      "code": "",
      "size": "4 L",
-     "pack": null,
+     "pack": 4,
      "line": "",
      "price": 47.4,
      "old": null,
@@ -4601,7 +4601,7 @@
     {
      "code": "",
      "size": "3 L",
-     "pack": 5,
+     "pack": 6,
      "line": "",
      "price": 7.87,
      "old": null,
@@ -4933,7 +4933,7 @@
     {
      "code": "",
      "size": "4 L",
-     "pack": null,
+     "pack": 4,
      "line": "",
      "price": 38.48,
      "old": null,
@@ -4962,7 +4962,7 @@
     {
      "code": "",
      "size": "4 L",
-     "pack": null,
+     "pack": 4,
      "line": "",
      "price": 29.64,
      "old": null,
