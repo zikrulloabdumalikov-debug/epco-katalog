@@ -602,6 +602,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 (() => {
 const pn = p => p ? (p.brand + " " + (p.name || "") + (p.line ? " " + p.line : "")).slice(0, 80) : "";
 let lastQ = "", qtT;
+const trkInv = () => { const T = totals(); trk("inv", {sum: T.pay, n: T.L.length, pcs: T.n, pct: T.pct, it: T.L.map(l => l.p.id + "*" + l.q).join(",")}); };
 const $ = s => document.querySelector(s);
 const {esc, norm, CATS, BADGES, BADGES_RU, fmtDate, isNew, discount, ask, note, COUNTRIES, flag} = window.KAT;
 // ALL: everything that can be ordered; MAIN: the catalog; EOL: being discontinued, sold off in their own section
@@ -1525,7 +1526,7 @@ function renderInv() {
 $("#invBtn").addEventListener("click", () => {
   if (!validate()) return;
   invAt = new Date(); renderInv(); dlg.close();
-  { const T = totals(); trk("inv", {sum: T.pay, n: T.L.length, pcs: T.n}); }
+  trkInv();
   $("#inv").hidden = false; document.body.style.overflow = "hidden"; $("#inv").scrollTop = 0;
 });
 $("#invClose").addEventListener("click", () => { $("#inv").hidden = true; document.body.style.overflow = ""; });
@@ -1533,7 +1534,7 @@ $("#invPdf").addEventListener("click", e => busy(e.currentTarget, async () => { 
 $("#invShare").addEventListener("click", e => busy(e.currentTarget, async () => { remember(); trk("inv_tg", {sum: totals().pay}); await shareFile(await invPng(), invName("png"), orderText(invAt)); }));
 $("#tgBtn").addEventListener("click", e => {
   if (!validate()) return;
-  invAt = new Date(); remember(); trk("inv", {sum: totals().pay, n: totals().L.length, pcs: totals().n}); trk("inv_tg", {sum: totals().pay});
+  invAt = new Date(); remember(); trkInv(); trk("inv_tg", {sum: totals().pay});
   busy(e.currentTarget, async () => shareFile(await invPng(), invName("png"), orderText(invAt)));
 });
 
