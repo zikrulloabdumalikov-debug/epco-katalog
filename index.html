@@ -597,8 +597,11 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 
 
 <script src="assets/common.js?v=20261216b"></script>
+<script src="assets/trk.js?v=20261218"></script>
 <script>
 (() => {
+const pn = p => p ? (p.brand + " " + (p.name || "") + (p.line ? " " + p.line : "")).slice(0, 80) : "";
+let lastQ = "", qtT;
 const $ = s => document.querySelector(s);
 const {esc, norm, CATS, BADGES, BADGES_RU, fmtDate, isNew, discount, ask, note, COUNTRIES, flag} = window.KAT;
 // ALL: everything that can be ordered; MAIN: the catalog; EOL: being discontinued, sold off in their own section
@@ -1023,7 +1026,7 @@ function viewsUI() {
 }
 function setView(v) {
   if (st.view === v) return;
-  st.view = v; st.cat = "all"; st.car = ""; st.visc = "";
+  st.view = v; trk("view", {v}); st.cat = "all"; st.car = ""; st.visc = "";
   if (!base().some(p => p.brand === st.brand)) st.brand = "all";
   brandUI(); buildFilters(); render(); window.scrollTo({top: 0});
 }
@@ -1053,17 +1056,18 @@ function render() {
 }
 
 /* ---------- filters events ---------- */
-$("#brands").addEventListener("click", e => { const b = e.target.closest("[data-b]"); if (!b) return; st.brand = b.dataset.b; brandUI(); render(); });
-$("#cat").addEventListener("change", e => { st.cat = e.target.value; render(); window.scrollTo({top: 0}); });
-$("#car").addEventListener("change", e => { st.car = e.target.value; e.target.classList.toggle("on", !!st.car); render(); });
-$("#visc").addEventListener("change", e => { st.visc = e.target.value; e.target.classList.toggle("on", !!st.visc); render(); });
+$("#brands").addEventListener("click", e => { const b = e.target.closest("[data-b]"); if (!b) return; st.brand = b.dataset.b; brandUI(); render(); trk("filter", {k: "brand", v: st.brand}); });
+$("#cat").addEventListener("change", e => { st.cat = e.target.value; render(); trk("filter", {k: "cat", v: st.cat}); window.scrollTo({top: 0}); });
+$("#car").addEventListener("change", e => { st.car = e.target.value; e.target.classList.toggle("on", !!st.car); render(); if (st.car) trk("filter", {k: "car", v: st.car}); });
+$("#visc").addEventListener("change", e => { st.visc = e.target.value; e.target.classList.toggle("on", !!st.visc); render(); if (st.visc) trk("filter", {k: "visc", v: st.visc}); });
 let qt;
 const sOpen = on => {
   $("#search").classList.toggle("open", on); $("#fRow").classList.toggle("s-open", on);
   $("#q").tabIndex = on ? 0 : -1; $("#qBtn").classList.toggle("dot", !on && !!st.q);
 };
 $("#qBtn").addEventListener("click", () => { sOpen(true); $("#q").focus(); });
-$("#q").addEventListener("input", e => { clearTimeout(qt); qt = setTimeout(() => { st.q = norm(e.target.value); render(); }, 120); });
+$("#q").addEventListener("input", e => { clearTimeout(qt); qt = setTimeout(() => { st.q = norm(e.target.value); render(); }, 120);
+  clearTimeout(qtT); qtT = setTimeout(() => { const v = e.target.value.trim().toLowerCase(); if (v.length >= 2 && v !== lastQ && !lastQ.startsWith(v)) { lastQ = v; trk("search", {q: v, r: VIS.length}); } }, 1500); });
 $("#q").addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropagation(); $("#qClr").click(); } if (e.key === "Enter") e.target.blur(); });
 $("#q").addEventListener("blur", () => setTimeout(() => { if (!$("#q").value && document.activeElement !== $("#q")) sOpen(false); }, 150));
 $("#qClr").addEventListener("click", () => { $("#q").value = ""; st.q = ""; render(); sOpen(false); $("#qBtn").focus(); });
@@ -1138,12 +1142,12 @@ $("#list").addEventListener("click", e => {
   if (e.target.id === "reset") resetAll();
 });
 $("#curBtn").addEventListener("click", () => {
-  st.cur = st.cur === "USD" ? "UZS" : "USD";
+  st.cur = st.cur === "USD" ? "UZS" : "USD"; trk("cur", {v: st.cur});
   applyCfg(); render(); updateBar();
 });
 
 $("#langBtn").addEventListener("click", () => {
-  st.lang = st.lang === "ru" ? "uz" : "ru";
+  st.lang = st.lang === "ru" ? "uz" : "ru"; trk("lang", {v: st.lang});
   try { localStorage.setItem("kat-lang", st.lang); } catch (e) {}
   i18nStatic(); applyCfg(); brandUI(); buildFilters(); render(); updateBar();
   if (dlg.open) fillDlg();
@@ -1171,9 +1175,10 @@ document.addEventListener("click", e => {
   const b = e.target.closest("button[data-d]"); if (!b) return;
   const before = cart[b.dataset.k] || 0;
   setQty(b.dataset.k, before + +b.dataset.d);
+  if (+b.dataset.d > 0) { const f = findKey(b.dataset.k); if (f) trk("add", {id: f.p.id, n: pn(f.p), s: f.v.size, q: +b.dataset.d, box: b.classList.contains("box")}); }
   if (b.classList.contains("box")) toast(tr(`+${b.dataset.d} dona (1 karobka). Jami: ${cart[b.dataset.k] || 0}`, `+${b.dataset.d} шт (1 коробка). Всего: ${cart[b.dataset.k] || 0}`));
 });
-document.addEventListener("change", e => { if (e.target.matches("input[data-k]")) setQty(e.target.dataset.k, +e.target.value); });
+document.addEventListener("change", e => { if (!e.target.matches("input[data-k]")) return; const k = e.target.dataset.k, was = cart[k] || 0; setQty(k, +e.target.value); const d = (cart[k] || 0) - was, f = findKey(k); if (d > 0 && f) trk("add", {id: f.p.id, n: pn(f.p), s: f.v.size, q: d, box: false}); });
 document.addEventListener("focusin", e => { if (e.target.matches("input[data-k]")) e.target.select(); });
 
 function cartLines() {
@@ -1218,7 +1223,7 @@ function openAna(p) {
   if (!dAna.open) dAna.showModal();
   $("#anaB").scrollTop = 0;
 }
-document.addEventListener("click", e => { const b = e.target.closest("[data-ana]"); if (b && BYID.get(b.dataset.ana)) openAna(BYID.get(b.dataset.ana)); });
+document.addEventListener("click", e => { const b = e.target.closest("[data-ana]"); if (b && BYID.get(b.dataset.ana)) { const p = BYID.get(b.dataset.ana); trk("analog", {id: p.id, n: pn(p)}); openAna(p); } });
 dAna.addEventListener("click", e => { if (e.target === dAna || e.target.closest("[data-close]")) dAna.close(); });
 
 /* ---------- repeat an earlier order ---------- */
@@ -1520,14 +1525,15 @@ function renderInv() {
 $("#invBtn").addEventListener("click", () => {
   if (!validate()) return;
   invAt = new Date(); renderInv(); dlg.close();
+  { const T = totals(); trk("inv", {sum: T.pay, n: T.L.length, pcs: T.n}); }
   $("#inv").hidden = false; document.body.style.overflow = "hidden"; $("#inv").scrollTop = 0;
 });
 $("#invClose").addEventListener("click", () => { $("#inv").hidden = true; document.body.style.overflow = ""; });
-$("#invPdf").addEventListener("click", e => busy(e.currentTarget, async () => { remember(); saveBlob(await invPdf(), invName("pdf")); toast(tr("PDF yuklab olindi", "PDF скачан")); }));
-$("#invShare").addEventListener("click", e => busy(e.currentTarget, async () => { remember(); await shareFile(await invPng(), invName("png"), orderText(invAt)); }));
+$("#invPdf").addEventListener("click", e => busy(e.currentTarget, async () => { remember(); trk("inv_pdf", {sum: totals().pay}); saveBlob(await invPdf(), invName("pdf")); toast(tr("PDF yuklab olindi", "PDF скачан")); }));
+$("#invShare").addEventListener("click", e => busy(e.currentTarget, async () => { remember(); trk("inv_tg", {sum: totals().pay}); await shareFile(await invPng(), invName("png"), orderText(invAt)); }));
 $("#tgBtn").addEventListener("click", e => {
   if (!validate()) return;
-  invAt = new Date(); remember();
+  invAt = new Date(); remember(); trk("inv", {sum: totals().pay, n: totals().L.length, pcs: totals().n}); trk("inv_tg", {sum: totals().pay});
   busy(e.currentTarget, async () => shareFile(await invPng(), invName("png"), orderText(invAt)));
 });
 
@@ -1596,13 +1602,14 @@ async function catalogPages() {
 $("#pdfBtn").addEventListener("click", e => {
   if (!VIS.length) { toast(tr("Katalogda mahsulot yo'q", "В каталоге нет товаров")); return; }
   const b = e.currentTarget; if (b.disabled) return;
-  b.disabled = true; toast(tr("PDF tayyorlanmoqda…", "PDF готовится…"));
+  b.disabled = true; trk("cat_pdf", {n: VIS.length}); toast(tr("PDF tayyorlanmoqda…", "PDF готовится…"));
   catalogPages().then(ps => makePdf(ps.map(p => p.c))).then(blob => {
     const d = new Date(); saveBlob(blob, `${(CFG.company || "Katalog").replace(/\s+/g, "-")}${tr("-narxlar-", "-ceny-")}${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}.pdf`);
     toast(tr("Katalog PDF yuklab olindi", "Каталог в PDF скачан"));
   }).catch(err => toast(tr("PDF bo'lmadi: ", "Не удалось создать PDF: ") + err.message)).finally(() => b.disabled = false);
 });
 $("#shareBtn").addEventListener("click", async () => {
+  trk("share", {});
   const url = location.href.split("#")[0], text = tr(`${CFG.company || "Narxlar katalogi"} — narxlar ${fd()} holatiga`, `${CFG.company || "Каталог цен"} — цены на ${fd()}`);
   if (navigator.share) { try { await navigator.share({title: document.title, text, url}); return; } catch (e) { if (e.name === "AbortError") return; } }
   window.open(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`, "_blank", "noopener");
@@ -1664,7 +1671,7 @@ function closeLB(fromPop) {
   if (!fromPop && history.state && history.state.lb) history.back();
 }
 window.addEventListener("popstate", () => closeLB(true));
-$("#list").addEventListener("click", e => { const b = e.target.closest("[data-z]"); if (b) openLB(ALL.find(p => p.id === b.dataset.z)); });
+$("#list").addEventListener("click", e => { const b = e.target.closest("[data-z]"); if (b) { const p = ALL.find(p => p.id === b.dataset.z); trk("zoom", {id: b.dataset.z, n: pn(p)}); openLB(p); } });
 $("#lbX").addEventListener("click", () => closeLB());
 const mid = () => { const r = stage.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
 $("#lbIn").addEventListener("click", () => zoomAt(...mid(), z.s * 1.6, true));
