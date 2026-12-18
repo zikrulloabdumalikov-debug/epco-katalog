@@ -6,7 +6,7 @@
   const $ = s => document.querySelector(s), root = $("#p-an");
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
   const nf = n => String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-  const usd = n => "$" + (Math.round((n || 0) * 100) / 100).toLocaleString("en-US", {minimumFractionDigits: 0, maximumFractionDigits: 2}).replace(/,/g, " ");
+  const usd = n => { n = Math.round((n || 0) * 100) / 100; const d = n % 1 ? 2 : 0; return "$" + n.toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d}).replace(/,/g, " "); };
   const dur = s => { s = Math.round(s || 0); return s < 60 ? s + " s" : s < 3600 ? Math.floor(s / 60) + " daq " + (s % 60 ? s % 60 + " s" : "") : Math.floor(s / 3600) + " soat " + Math.floor(s % 3600 / 60) + " daq"; };
   const tok = () => { try { return (JSON.parse(localStorage.getItem("kat-gh") || "{}").token) || ""; } catch (e) { return ""; } };
 
@@ -98,13 +98,13 @@
   }
   function table(title, rows, cols, opts = {}) {
     const max = Math.max(1, ...rows.map(r => +r[cols[1][0]] || 0));
-    const body = rows.length ? rows.slice(0, opts.limit || 15).map((r, i) => `<tr><td class="rk">${i + 1}</td><td class="nm">${cols[0][1](r)}${opts.bar ? `<i class="br" style="width:${(+r[cols[1][0]] || 0) / max * 100}%"></i>` : ""}</td>${cols.slice(1).map(c => `<td class="num">${c[1](r)}</td>`).join("")}</tr>`).join("")
+    const body = rows.length ? rows.slice(0, opts.limit || 15).map((r, i) => `<tr><td class="rk">${i + 1}</td><td class="nm">${cols[0][1](r)}${opts.bar ? `<i class="br" style="width:${(+r[cols[1][0]] || 0) / max * 100}%"></i>` : ""}</td>${cols.slice(1).map(c => `<td class="an-n">${c[1](r)}</td>`).join("")}</tr>`).join("")
       : `<tr><td colspan="${cols.length + 1}" class="none">${opts.empty || "Hozircha ma'lumot yo'q"}</td></tr>`;
     return `<div class="an-c${opts.wide ? " wide" : ""}"><h3>${title}${opts.note ? `<small>${opts.note}</small>` : ""}</h3><table><thead><tr><th></th>${cols.map(c => `<th>${c[2] || ""}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>`;
   }
   function bars(vals, labels, opt = {}) {
     const max = Math.max(1, ...vals);
-    return `<div class="hb${opt.cls ? " " + opt.cls : ""}">${vals.map((v, i) => `<div class="hb-i" title="${esc(labels[i])}: ${nf(v)}"><i style="height:${v / max * 100}%"></i><span>${labels[i]}</span></div>`).join("")}</div>`;
+    return `<div class="hb${opt.cls ? " " + opt.cls : ""}">${vals.map((v, i) => `<div class="hb-i" title="${esc(labels[i])}: ${nf(v)}">${opt.vals ? `<b>${nf(v)}</b>` : ""}<i style="height:${v / max * 100}%"></i><span>${labels[i]}</span></div>`).join("")}</div>`;
   }
   function chart(S, hourly) {
     if (!S.length) return "";
@@ -156,9 +156,9 @@
       <div class="an-g">
         <div class="an-c"><h3>Xaridorlar yo'li<small>har bosqichga nechta tashrif yetdi</small></h3>
           <div class="fn">${fun.map((n, i) => `<div class="fn-r"><span>${FL[i]}</span><div><i style="width:${pct(n, fun[0] || 1)}%"></i></div><b>${nf(n)}</b><em>${i ? pct(n, fun[0]) + "%" : ""}</em></div>`).join("")}</div></div>
-        <div class="an-c"><h3>Saytda qancha vaqt qolishdi</h3>${bars(D.durs, DL, {cls: "wide-l"})}</div>
+        <div class="an-c"><h3>Saytda qancha vaqt qolishdi</h3>${bars(D.durs, DL, {cls: "wide-l", vals: true})}</div>
         <div class="an-c"><h3>Qaysi soatda kirishadi<small>Toshkent vaqti</small></h3>${bars(D.hours, hours, {cls: "h24"})}</div>
-        <div class="an-c"><h3>Hafta kunlari</h3>${bars(D.wdays, WD)}</div>
+        <div class="an-c"><h3>Hafta kunlari</h3>${bars(D.wdays, WD, {vals: true})}</div>
       </div>
       <div class="an-g">
         ${table("Viloyatlar", D.regions, [["region", r => esc(regionName(r.region)), "Viloyat"], ["n", r => nf(r.n), "Tashrif"], ["m1", r => nf(r.m1), "1 daq+"]], {bar: true, note: "IP manzil bo'yicha, taxminiy"})}

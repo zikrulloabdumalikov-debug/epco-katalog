@@ -172,7 +172,7 @@ body.locked{overflow:hidden}
 .an-c td.nm{position:relative;font-weight:600;word-break:break-word}
 .an-c td.nm small{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
 .an-c td.nm .br{position:absolute;left:0;bottom:2px;height:3px;border-radius:2px;background:var(--red);opacity:.75}
-.an-c td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700;width:1%}
+.an-c td.an-n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700;width:1%}
 .none{color:var(--muted);text-align:center;padding:14px!important;margin:0}
 .red{color:var(--red)}.muted{color:var(--muted)}
 .ch{width:100%;height:auto;display:block}
@@ -186,6 +186,7 @@ body.locked{overflow:hidden}
 .hb-i{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;min-width:0}
 .hb-i i{display:block;width:100%;background:var(--ink);border-radius:3px 3px 0 0;min-height:2px}
 .hb-i:hover i{background:var(--red)}
+.hb-i b{font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:3px;font-variant-numeric:tabular-nums}
 .hb-i span{position:absolute;bottom:-19px;font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap}
 .hb.h24 .hb-i:nth-child(odd) span{visibility:hidden}
 .hb.wide-l .hb-i span{font-size:10.5px}
@@ -942,6 +943,6 @@ async function watchLive(json) {
 const toast = (m, err) => note(m, err ? "err" : /yuklab olindi|qo'yildi|almashtirildi|tiklandi|yangilandi/.test(m) ? "ok" : "info");
 })();
 </script>
-<script src="assets/analytics.js?v=20261218"></script>
+<script src="assets/analytics.js?v=20261218b"></script>
 </body>
 </html>
