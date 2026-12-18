@@ -152,8 +152,8 @@
   const T = (id, cols, rows, opt) => { TABLES[id] = {cols, rows}; return table(id, cols, rows, opt); };
 
   /* ---------- labels ---------- */
-  const ACT = {search: "Qidirdi", add: "Savatga qo'shdi", analog: "Analoglarini ochdi", zoom: "Rasmni kattalashtirdi", inv: "Nakladnoy tuzdi", inv_pdf: "Nakladnoy PDF yukladi", inv_tg: "Nakladnoyni Telegramga yubordi", cat_pdf: "Katalog PDF yukladi", share: "Katalog havolasini ulashdi", lang: "Tilni almashtirdi", cur: "Valyutani almashtirdi", view: "Bo'limni almashtirdi", filter: "Filtr tanladi"};
-  const actTxt = (t, d) => t === "search" ? `«${esc(d.q)}» — ${d.r === 0 ? `<b class="red">topilmadi</b>` : nf(d.r) + " ta natija"}` : t === "add" ? `${esc(NAMES.get(d.id) || d.n || d.id)} ${esc(d.s || "")} × ${nf(d.q || 1)}${d.box ? " (karobka)" : ""}` : t === "analog" || t === "zoom" ? esc(NAMES.get(d.id) || d.n || d.id) : t === "inv" ? `${usd(d.sum)}, ${nf(d.n)} xil, ${nf(d.pcs)} dona` : t === "inv_pdf" || t === "inv_tg" ? usd(d.sum) : t === "view" ? (d.v === "eol" ? "liniyadan chiqadigan" : "asosiy katalog") : t === "filter" ? `${esc(d.k)}: ${esc(d.v)}` : esc(d.v || "");
+  const ACT = {search: "Qidirdi", add: "Savatga qo'shdi", analog: "Analoglarini ochdi", zoom: "Rasmni kattalashtirdi", inv: "Nakladnoy tuzdi", inv_pdf: "Nakladnoy PDF yukladi", inv_tg: "Nakladnoyni Telegramga yubordi", cat_pdf: "Katalog PDF yukladi", share: "Katalog havolasini ulashdi", lang: "Tilni almashtirdi", cur: "Valyutani almashtirdi", view: "Bo'limni almashtirdi", filter: "Filtr tanladi", req: "Yo'q mahsulotni so'radi", pwa: "Katalogni telefonga o'rnatdi"};
+  const actTxt = (t, d) => t === "search" ? `«${esc(d.q)}» — ${d.r === 0 ? `<b class="red">topilmadi</b>` : nf(d.r) + " ta natija"}` : t === "add" ? `${esc(NAMES.get(d.id) || d.n || d.id)} ${esc(d.s || "")} × ${nf(d.q || 1)}${d.box ? " (karobka)" : ""}` : t === "analog" || t === "zoom" ? esc(NAMES.get(d.id) || d.n || d.id) : t === "inv" ? `${usd(d.sum)}, ${nf(d.n)} xil, ${nf(d.pcs)} dona` : t === "inv_pdf" || t === "inv_tg" ? usd(d.sum) : t === "view" ? (d.v === "eol" ? "liniyadan chiqadigan" : "asosiy katalog") : t === "filter" ? `${esc(d.k)}: ${esc(d.v)}` : t === "req" ? `«${esc(d.q)}»` : esc(d.v || "");
   const DIM = {source: "Qayerdan keldi", dev: "Qurilma", os: "Operatsion tizim", lang: "Til", region: "Viloyat", ret: "Yangi / qaytgan", search: "Qidiruvdan foydalandimi"};
   const FK = {brand: "Brend", cat: "Turkum", car: "Mashina", visc: "Qovushqoqlik"};
   const CAT = {car: "Yengil avto moylari", diesel: "Dizel moylari", trans: "Transmissiya va ATF", moto: "Mototsikl moylari", filter: "Filtrlar", anti: "Antifrizlar", ind: "Sanoat moylari", chem: "Avtokimyo", all: "Hammasi"};
@@ -181,8 +181,9 @@
       else if (p >= 15) add("good", `Tashriflar ${p}% oshdi`, `${nf(P.visits)} → ${nf(N.visits)}.`, "Qaysi manbadan oshganini «Tahlilchi → Segmentlar»da ko'ring va shu kanalni kuchaytiring.");
     }
     if (N.inv && X.pconv && Math.abs(X.conv - X.pconv) >= 1) add(X.conv > X.pconv ? "good" : "bad", `Nakladnoyga o'tish ${X.conv > X.pconv ? "yaxshilandi" : "pasaydi"}: ${X.conv}%`, `Oldingi davrda ${X.pconv}% edi. Ya'ni har 100 tashrifdan ${Math.round(X.conv)} tasi nakladnoy tuzmoqda.`, X.conv < X.pconv ? "Narxlar o'zgarganmi, tekshiring: mijoz qarab chiqib ketyapti." : "");
-    const zero = (D.searches || []).filter(s => s.r === 0).slice(0, 4);
-    if (zero.length) add("bad", `Mijozlar katalogda yo'q narsani qidirmoqda`, zero.map(z => `«${esc(z.q)}» — ${nf(z.n)} marta`).join(", ") + ".", "Shu mahsulotlarni katalogga qo'shing yoki nomini mijoz yozadigan ko'rinishda qo'shing (masalan, mashina nomi).");
+    const zero = missRows(D).filter(m => m.st !== "hide" && m.st !== "done").slice(0, 4);
+    if (zero.length) add("bad", `Mijozlar katalogda yo'q narsani qidirmoqda`, zero.map(z => `«${esc(z.q)}» — ${z.req ? `<b>${nf(z.req)} ta so'rov</b>, ` : ""}${nf(z.dev)} kishi`).join(", ") + ".", "To'liq ro'yxat: «Batafsil → Yo'q mahsulotlar». Omborga olib keling yoki mahsulot nomiga mijoz yozadigan so'zni qo'shing.");
+    priceInsights(add);
     const leak = prods.filter(p => p.vis >= 3 && p.inv / p.vis < .3).sort((a, b) => b.vis - a.vis)[0];
     if (leak) add("bad", `${esc(leak.name)}: savatga qo'shishadi, lekin nakladnoyga yetmaydi`, `${nf(leak.vis)} ta tashrifda savatga qo'shildi, nakladnoyga faqat ${nf(leak.inv)} tasida o'tdi.`, "Narxini raqobatchilar bilan solishtiring yoki karobka bo'yicha chegirma qo'ying.");
     const star = prods.slice().sort((a, b) => b.val - a.val || b.vis - a.vis)[0];
@@ -241,7 +242,7 @@
   }
 
   /* ---------- Batafsil ---------- */
-  const SUBS = [["prod", "Mahsulotlar"], ["search", "Qidiruvlar"], ["visits", "Tashriflar jurnali"], ["days", "Kunlar"], ["geo", "Hududlar"], ["filter", "Filtrlar"]];
+  const SUBS = [["prod", "Mahsulotlar"], ["miss", "Yo'q mahsulotlar"], ["price", "Narx o'zgarishlari"], ["search", "Qidiruvlar"], ["visits", "Tashriflar jurnali"], ["days", "Kunlar"], ["geo", "Hududlar"], ["filter", "Filtrlar"]];
   function list(D, X) {
     const sub = st.sub, nav = `<div class="subs">${SUBS.map(([k, t]) => `<button type="button" data-sub="${k}" class="${k === sub ? "on" : ""}">${t}</button>`).join("")}</div>`;
     let h = "";
@@ -272,6 +273,8 @@
       <section class="an-c"><h3>Viloyatlar</h3>${T("reg", [["k", "Viloyat", r => esc(segK("region", r.k))], ["n", "Tashrif", r => nf(r.n), {num: 1, bar: 1}], ["m1", "1 daq+", r => pcs(r.m1, r.n), {num: 1, val: r => r.m1 / r.n}], ["ad", "Savat", r => pcs(r.ad, r.n), {num: 1, val: r => r.ad / r.n}], ["inv", "Nakladnoy", r => nf(r.inv), {num: 1}]], X.seg("region"), {sort: "n", search: false})}</section>
       <section class="an-c"><h3>Shahar va tumanlar</h3>${T("city", [["city", "Joy", r => `${esc(r.city)}<small>${esc(r.region || "")}</small>`], ["n", "Tashrif", r => nf(r.n), {num: 1, bar: 1}], ["inv", "Nakladnoy", r => nf(r.inv), {num: 1}]], D.cities || [], {sort: "n", search: false, empty: "Bu davrda shahar aniqlangan tashrif yo'q"})}</section></div>`;
     if (sub === "filter") h = `<section class="an-c"><h3>Qaysi filtrlarni tanlashadi</h3>${T("filter", [["val", "Tanlov", r => `<small>${FK[r.k] || esc(r.k)}</small>${esc(r.k === "cat" ? CAT[r.val] || r.val : r.val === "all" ? "Hammasi" : r.val)}`], ["n", "Marta", r => nf(r.n), {num: 1, bar: 1}]], D.filters || [], {sort: "n"})}</section>`;
+    if (sub === "miss") h = missView(D);
+    if (sub === "price") h = priceView();
     if (sub === "visits") {
       const VF = [["all", "Hammasi"], ["cart", "Savatga qo'shganlar"], ["inv", "Nakladnoy tuzganlar"], ["ret", "Qaytib kelganlar"], ["long", "10 daqiqadan ko'p"], ["bounce", "10 soniyada chiqib ketganlar"]];
       const f = {all: () => 1, cart: v => v.has_add, inv: v => v.has_inv, ret: v => v.is_return, long: v => v.secs >= 600, bounce: v => v.secs < 10}[st.vf];
@@ -286,6 +289,87 @@
           ${v.acts.length ? `<ol class="tl">${v.acts.map(([s, t, dd]) => `<li class="a-${t}"><time>${mmss(Math.max(0, s))}</time><b>${ACT[t] || t}</b><span>${actTxt(t, dd || {})}</span></li>`).join("")}</ol>` : ""}</details>`; }).join("")}</div>` : `<p class="none">Bu filtr bo'yicha tashrif yo'q</p>`}</section>`;
     }
     return nav + h;
+  }
+
+
+  /* ---------- Yo'q mahsulotlar: searches with no result + explicit requests ---------- */
+  const MS = (() => { try { return JSON.parse(ls("kat-miss") || "{}"); } catch (e) { return {}; } })();
+  const msSave = () => ls("kat-miss", JSON.stringify(MS));
+  const norm = t => String(t || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  function maybe(q) { // a catalog product whose name contains every word of the query (typo-free match the search missed)
+    const w = norm(q).split(" ").filter(x => x.length >= 2); if (!w.length) return "";
+    for (const [id, n] of NAMES) { const t = norm(n + " " + id); if (w.every(x => t.includes(x))) return n; }
+    return "";
+  }
+  function missRows(D) {
+    const src = D.missing || (D.searches || []).filter(s => s.r === 0).map(s => ({k: norm(s.q), q: s.q, n: s.n, req: 0, dev: s.vis, last: null}));
+    return src.map(m => ({...m, st: MS[m.k] || "", hint: maybe(m.q)}));
+  }
+  function missView(D) {
+    const all = missRows(D), showH = !!st.q["miss:h"], rows = all.filter(m => showH || m.st !== "hide");
+    const dd = t => { if (!t) return "—"; const d = new Date(+new Date(t) + TZ); return `${dlab(d)}, ${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")}`; };
+    const hid = all.length - all.filter(m => m.st !== "hide").length;
+    return `<section class="an-c"><h3>Yo'q mahsulotlar<small>katalogdan qidirib topa olmagan so'zlar va «Topmadingizmi?» tugmasi orqali kelgan so'rovlar · ko'p so'ralganini omborga olib keling</small></h3>
+      ${T("miss", [
+        ["q", "Nima qidirishdi", r => `${esc(r.q)}${r.st === "done" ? ` <b class="tag good">qo'shildi</b>` : ""}${r.hint ? `<small>Katalogda bor bo'lishi mumkin: ${esc(r.hint)} — nomiga shu so'zni qo'shing</small>` : ""}`],
+        ["req", "So'rov", r => r.req ? `<b>${nf(r.req)}</b>` : "—", {num: 1, tip: "«Topmadingizmi? Yozing» orqali yuborilgan so'rovlar"}],
+        ["dev", "Kishi", r => nf(r.dev), {num: 1, bar: 1, tip: "Nechta turli qurilmadan qidirildi"}],
+        ["n", "Qidiruv", r => nf(r.n), {num: 1}],
+        ["last", "Oxirgi marta", r => dd(r.last), {num: 1, val: r => r.last ? +new Date(r.last) : 0}],
+        ["st", "Holat", r => `<span class="ms-b"><button type="button" data-ms="${esc(r.k)}" data-to="${r.st === "done" ? "" : "done"}">${r.st === "done" ? "Qaytarish" : "Qo'shildi"}</button><button type="button" data-ms="${esc(r.k)}" data-to="${r.st === "hide" ? "" : "hide"}">${r.st === "hide" ? "Ko'rsatish" : "Yashirish"}</button></span>`, {val: r => r.st}]],
+        rows, {sort: "dev", empty: "Bu davrda topilmagan qidiruv yo'q — mijozlar qidirgan narsani topyapti"})}
+      ${hid ? `<button type="button" class="more" data-msh="1">${showH ? "Yashirilganlarni berkitish" : `Yashirilgan ${nf(hid)} ta so'zni ko'rsatish`}</button>` : ""}
+      <p class="none">«Qo'shildi» va «Yashirish» belgilari shu qurilmada saqlanadi.</p></section>`;
+  }
+
+  /* ---------- Narx o'zgarishlari: demand before vs after each change ---------- */
+  const TRACK0 = Date.UTC(2026, 11, 18) - TZ; // first day with analytics data
+  const WIN = 14;
+  let PLOG = null, PD = null, PDerr = "", PDbusy = false;
+  async function loadPrice() {
+    if (PDbusy) return; PDbusy = true; PDerr = "";
+    try {
+      if (!PLOG) PLOG = await fetch("prices-log.json?an=" + Date.now()).then(r => r.ok ? r.json() : []).catch(() => []);
+      const t0 = Math.max(TRACK0, Math.min(...PLOG.map(c => +new Date(c.t)), Date.now()) - WIN * 86400e3), t1 = Date.now() + 86400e3;
+      PD = PLOG.length ? await fetch(`${EP}?x=pd&from=${encodeURIComponent(new Date(t0).toISOString())}&to=${encodeURIComponent(new Date(t1).toISOString())}`, {headers: {Authorization: "Bearer " + tok()}}).then(r => { if (!r.ok) throw new Error("Server xatosi: " + r.status); return r.json(); }) : [];
+    } catch (e) { PDerr = e.message; }
+    PDbusy = false; if (st.D) draw();
+  }
+  function priceRows() {
+    if (!PLOG || !PD) return null;
+    const byP = new Map(); PD.forEach(r => { if (!byP.has(r.id)) byP.set(r.id, []); byP.get(r.id).push(r); });
+    const now = Date.now();
+    return PLOG.map(c => {
+      const t = +new Date(c.t), list = byP.get(c.id) || [];
+      const sum = (a, b) => { const A = Math.max(a, TRACK0), B = Math.min(b, now), days = Math.max(0, (B - A) / 86400e3); let ad = 0, qty = 0, il = 0;
+        list.forEach(r => { const d = +new Date(r.d + "T00:00:00Z") - TZ; if (d >= A - 43200e3 && d < B) { ad += r.ad; qty += +r.qty; il += r.il; } }); return {days, ad, qty, il}; };
+      const b = sum(t - WIN * 86400e3, t), a = sum(t, t + WIN * 86400e3);
+      const rb = b.days >= 1 ? b.ad / b.days : null, ra = a.days >= 1 ? a.ad / a.days : null;
+      return {...c, ts: t, name: NAMES.get(c.id) || c.id, dp: c.from ? (c.to - c.from) / c.from * 100 : 0, b, a, rb, ra, eff: rb !== null && ra !== null && (rb || ra) ? (ra - rb) / Math.max(rb, .01) * 100 : null};
+    }).sort((x, y) => y.ts - x.ts);
+  }
+  const perDay = v => v === null ? "—" : (Math.round(v * 10) / 10).toString().replace(".", ",") + " / kun";
+  function priceView() {
+    if (!PLOG || !PD) { if (!PDbusy && !PDerr) loadPrice(); return `<section class="an-c"><h3>Narx o'zgarishlari</h3><p class="none">${PDerr ? esc(PDerr) : "Yuklanmoqda…"}</p></section>`; }
+    const R = priceRows();
+    return `<section class="an-c"><h3>Narx o'zgarishlari va talab<small>har bir narx o'zgarishidan ${WIN} kun oldin va keyin: mahsulot necha marta savatga qo'shilgan (kunlik o'rtacha). Admin panelda narx saqlanganda o'zi yoziladi.</small></h3>
+      ${T("price", [
+        ["name", "Mahsulot", r => `${esc(r.name)}<small>${esc(r.s)}</small>`],
+        ["ts", "Sana", r => { const d = new Date(r.ts + TZ); return `${dlab(d)} ${d.getUTCFullYear()}`; }, {num: 1, val: r => r.ts}],
+        ["dp", "Narx", r => `${usd(r.from)} → <b>${usd(r.to)}</b> <i class="${r.dp > 0 ? "ddn" : "dup"}">${r.dp > 0 ? "+" : "−"}${Math.abs(Math.round(r.dp * 10) / 10)}%</i>`, {num: 1, val: r => r.dp}],
+        ["rb", "Savatga: oldin", r => r.rb === null ? `<small>kuzatuv yo'q edi</small>` : perDay(r.rb), {num: 1, val: r => r.rb ?? -1}],
+        ["ra", "Savatga: keyin", r => r.ra === null ? `<small>hali erta</small>` : perDay(r.ra), {num: 1, val: r => r.ra ?? -1}],
+        ["eff", "Talab o'zgarishi", r => r.eff === null ? "—" : `<i class="${r.eff >= 0 ? "dup" : "ddn"}">${r.eff >= 0 ? "+" : "−"}${Math.abs(Math.round(r.eff))}%</i>`, {num: 1, val: r => r.eff ?? -1e9}],
+        ["il", "Nakladnoyda (oldin / keyin)", r => `${nf(r.b.il)} / ${nf(r.a.il)}`, {num: 1, val: r => r.a.il - r.b.il}]],
+        R, {sort: "ts", empty: "Narx hali o'zgartirilmagan"})}
+      <p class="none">Talab o'zgarishi faqat ikkala tomonda kamida 1 kunlik ma'lumot bo'lsa hisoblanadi. Analitika ${dlab(new Date(TRACK0 + TZ))}dan beri yig'ilmoqda, undan oldingi o'zgarishlarda «oldin» bo'sh qoladi.</p></section>`;
+  }
+  function priceInsights(add) {
+    if (!PLOG) { if (!PDbusy && !PDerr) loadPrice(); return; }
+    const R = priceRows() || [];
+    const recent = R.filter(r => r.ts >= +st.from - WIN * 86400e3 && r.eff !== null && (r.b.ad + r.a.ad) >= 3).sort((a, b) => Math.abs(b.eff) - Math.abs(a.eff))[0];
+    if (recent) add(recent.eff < -20 && recent.dp > 0 ? "bad" : recent.eff > 20 ? "good" : "info", `${esc(recent.name)}: narx ${recent.dp > 0 ? "oshgach" : "tushgach"} talab ${recent.eff >= 0 ? "+" : "−"}${Math.abs(Math.round(recent.eff))}%`,
+      `${usd(recent.from)} → ${usd(recent.to)}. Savatga qo'shish ${perDay(recent.rb)} → ${perDay(recent.ra)}.`, recent.eff < -20 && recent.dp > 0 ? "Narxni qayta ko'rib chiqing yoki karobka chegirmasi qo'ying." : "Batafsil: «Batafsil → Narx o'zgarishlari».");
   }
 
   /* ---------- Tahlilchi ---------- */
@@ -346,6 +430,8 @@
     const vf = t.closest("[data-vf]"); if (vf) { st.vf = vf.dataset.vf; draw(); return; }
     const al = t.closest("[data-all]"); if (al) { st.q[al.dataset.all + ":all"] = 1; draw(); return; }
     const cv = t.closest("[data-csv]"); if (cv) csvTable(cv.dataset.csv);
+    const ms = t.closest("[data-ms]"); if (ms) { if (ms.dataset.to) MS[ms.dataset.ms] = ms.dataset.to; else delete MS[ms.dataset.ms]; msSave(); draw(); return; }
+    if (t.closest("[data-msh]")) { st.q["miss:h"] = st.q["miss:h"] ? 0 : 1; draw(); return; }
   });
   root.addEventListener("change", e => {
     if (e.target.id === "anMet") { st.met = e.target.value; draw(); }

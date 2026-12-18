@@ -153,3 +153,9 @@
   .tl li{grid-template-columns:40px 1fr}.tl li span{grid-column:2}
 }
 .an-src{font-size:12.5px;color:var(--muted);margin:6px 0 0}.an-src a{color:var(--muted)}
+.tag.good{background:#e3f6e9;color:#13803a}
+#p-an td.nm small{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-top:2px}
+.ms-b{display:inline-flex;gap:6px;white-space:nowrap}
+.ms-b button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 9px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--ink)}
+.ms-b button:hover{border-color:var(--ink)}
+.ms-b button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}

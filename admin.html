@@ -141,7 +141,7 @@ body.locked{overflow:hidden}
 .out{background:transparent!important}
 
 </style>
-<link rel="stylesheet" href="assets/analytics.css?v=20261218e">
+<link rel="stylesheet" href="assets/analytics.css?v=20261218f">
 </head>
 <body class="locked">
 <div class="gate" id="gate">
@@ -833,6 +833,17 @@ async function save(auto) {
       for (const path of removed) if (have.has(path) && !used.has(path) && !usedT.has(path) && !pending.has(path)) tree.push({path, mode: "100644", type: "blob", sha: null});
     }
     $("#svMsg").textContent = "Narxlar yozilmoqda…";
+    // price history: one line per variant whose unit price changed (used by Analitika → Narxlar)
+    const unit = v => v.perL && v.litres ? Math.round(v.price * v.litres * 100) / 100 : v.price;
+    const was = new Map(); BASE.products.forEach(p => p.v.forEach(v => v.price > 0 && was.set(p.id + "|" + v.size, unit(v))));
+    const stamp = new Date().toISOString(), plog = [];
+    DATA.products.forEach(p => p.v.forEach(v => { const o = was.get(p.id + "|" + v.size); if (o && v.price > 0 && o !== unit(v)) plog.push({t: stamp, id: p.id, s: v.size, from: o, to: unit(v)}); }));
+    if (plog.length) {
+      let old = [];
+      try { old = JSON.parse(await gh(`/contents/prices-log.json?ref=${br}`, {raw: true})); } catch (e) { if (!/^404/.test(e.message)) throw e; }
+      const lb = await gh(`/git/blobs`, {method: "POST", body: JSON.stringify({content: JSON.stringify(old.concat(plog), null, 0) + "\n", encoding: "utf-8"})});
+      tree.push({path: "prices-log.json", mode: "100644", type: "blob", sha: lb.sha});
+    }
     const jb = await gh(`/git/blobs`, {method: "POST", body: JSON.stringify({content: json, encoding: "utf-8"})});
     tree.push({path: "products.json", mode: "100644", type: "blob", sha: jb.sha});
     const nt = await gh(`/git/trees`, {method: "POST", body: JSON.stringify({base_tree: commit.tree.sha, tree})});
@@ -879,6 +890,6 @@ async function watchLive(json) {
 const toast = (m, err) => note(m, err ? "err" : /yuklab olindi|qo'yildi|almashtirildi|tiklandi|yangilandi/.test(m) ? "ok" : "info");
 })();
 </script>
-<script src="assets/analytics.js?v=20261218e"></script>
+<script src="assets/analytics.js?v=20261218f"></script>
 </body>
 </html>
