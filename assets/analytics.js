@@ -340,10 +340,10 @@
     const byP = new Map(); PD.forEach(r => { if (!byP.has(r.id)) byP.set(r.id, []); byP.get(r.id).push(r); });
     const now = Date.now();
     return PLOG.map(c => {
-      const t = +new Date(c.t), list = byP.get(c.id) || [];
+      const t = +new Date(c.t), t0 = +fromYmd(ymd(new Date(t))), list = byP.get(c.id) || []; // whole Tashkent days; the change day counts as "after"
       const sum = (a, b) => { const A = Math.max(a, TRACK0), B = Math.min(b, now), days = Math.max(0, (B - A) / 86400e3); let ad = 0, qty = 0, il = 0;
-        list.forEach(r => { const d = +new Date(r.d + "T00:00:00Z") - TZ; if (d >= A - 43200e3 && d < B) { ad += r.ad; qty += +r.qty; il += r.il; } }); return {days, ad, qty, il}; };
-      const b = sum(t - WIN * 86400e3, t), a = sum(t, t + WIN * 86400e3);
+        list.forEach(r => { const d = +new Date(r.d + "T00:00:00Z") - TZ; if (d >= A && d < B) { ad += r.ad; qty += +r.qty; il += r.il; } }); return {days, ad, qty, il}; };
+      const b = sum(t0 - WIN * 86400e3, t0), a = sum(t0, t0 + WIN * 86400e3);
       const rb = b.days >= 1 ? b.ad / b.days : null, ra = a.days >= 1 ? a.ad / a.days : null;
       return {...c, ts: t, name: NAMES.get(c.id) || c.id, dp: c.from ? (c.to - c.from) / c.from * 100 : 0, b, a, rb, ra, eff: rb !== null && ra !== null && (rb || ra) ? (ra - rb) / Math.max(rb, .01) * 100 : null};
     }).sort((x, y) => y.ts - x.ts);
