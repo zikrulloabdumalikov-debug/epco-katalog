@@ -152,3 +152,4 @@
   .rank li{grid-template-columns:18px 1fr auto}.rank li em{display:none}
   .tl li{grid-template-columns:40px 1fr}.tl li span{grid-column:2}
 }
+.an-src{font-size:12.5px;color:var(--muted);margin:6px 0 0}.an-src a{color:var(--muted)}

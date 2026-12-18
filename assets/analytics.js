@@ -64,7 +64,8 @@
       <p class="an-rng" id="anRng"></p>
     </div>
     <div id="anBody"><div class="an-empty">Yuklanmoqda…</div></div>
-    <label class="an-me"><input type="checkbox" id="anMe"> Shu qurilmadagi mening tashriflarim ham hisoblansin</label>`;
+    <label class="an-me"><input type="checkbox" id="anMe"> Shu qurilmadagi mening tashriflarim ham hisoblansin</label>
+    <p class="an-src">Hudud IP manzil bo'yicha taxminan aniqlanadi (mobil internet ko'pincha Toshkent bo'lib ko'rinadi); IP saqlanmaydi. <a href="https://db-ip.com" target="_blank" rel="noopener">IP Geolocation by DB-IP</a></p>`;
 
   $("#anMe").checked = ls("kat-notrack") !== "1";
   $("#anMe").addEventListener("change", e => ls("kat-notrack", e.target.checked ? "0" : "1"));
@@ -156,7 +157,7 @@
   const DIM = {source: "Qayerdan keldi", dev: "Qurilma", os: "Operatsion tizim", lang: "Til", region: "Viloyat", ret: "Yangi / qaytgan", search: "Qidiruvdan foydalandimi"};
   const FK = {brand: "Brend", cat: "Turkum", car: "Mashina", visc: "Qovushqoqlik"};
   const CAT = {car: "Yengil avto moylari", diesel: "Dizel moylari", trans: "Transmissiya va ATF", moto: "Mototsikl moylari", filter: "Filtrlar", anti: "Antifrizlar", ind: "Sanoat moylari", chem: "Avtokimyo", all: "Hammasi"};
-  const segK = (dim, k) => dim === "lang" ? ({uz: "O'zbekcha", ru: "Ruscha"}[k] || k) : k;
+  const segK = (dim, k) => dim === "lang" ? ({uz: "O'zbekcha", ru: "Ruscha"}[k] || k) : dim === "region" && k === "Aniqlanmagan" ? "Aniqlanmagan / chet el" : k;
 
   /* ---------- derived numbers ---------- */
   function derive(D) {
@@ -195,8 +196,6 @@
     const ph = seg("dev").find(s => s.k === "telefon");
     if (ph && pc(ph.n, N.visits) >= 70) add("info", `${Math.round(pc(ph.n, N.visits))}% tashrif telefondan`, "Mijozlaringiz asosan telefonda ko'radi.", "Yangi rasmlar va nomlarni telefonda tekshirib chiqing.");
     if (N.devices && N.ret) add("info", `${nf(N.ret)} ta usta qayta kelgan`, `Bu davrdagi qurilmalarning ${Math.round(pc(N.ret, N.devices))}% avval ham kirgan — katalogdan doimiy foydalanishyapti.`);
-    const reg = seg("region");
-    if (reg.length === 1 && reg[0].k === "Aniqlanmagan") add("info", "Viloyatlar hali aniqlanmayapti", "IP bo'yicha viloyat bazasi hali ulanmagan.", "");
     return out;
   }
   function boss(D, X) {
@@ -227,7 +226,7 @@
         </section>
         <section class="an-c"><h3>Mijozlar yo'li</h3>${funnel(X.F)}</section>
         <section class="an-c"><h3>Hududlar<small>IP bo'yicha, taxminiy</small></h3>
-          ${regs.length ? `<ol class="rank">${regs.slice(0, 6).map(r => `<li><span>${esc(r.k)}</span><b>${nf(r.n)}</b><em>${pcs(r.n, totV)}</em></li>`).join("")}</ol>` : `<p class="none">—</p>`}
+          ${regs.length ? `<ol class="rank">${regs.slice(0, 6).map(r => `<li><span>${esc(segK("region", r.k))}</span><b>${nf(r.n)}</b><em>${pcs(r.n, totV)}</em></li>`).join("")}</ol>` : `<p class="none">—</p>`}
         </section>
         <section class="an-c"><h3>Harakatlar</h3>
           <div class="mini">
@@ -270,8 +269,8 @@
       ["inv", "Nakladnoy", r => nf(r.inv), {num: 1}], ["inv_sum", "Summa", r => usd(r.inv_sum), {num: 1}], ["sent", "Yuborildi", r => nf(r.sent), {num: 1}], ["share", "Ulashish/PDF", r => nf(r.share), {num: 1}]],
       D.series, {sort: "t", limit: 100})}</section>`;
     if (sub === "geo") h = `<div class="an-g">
-      <section class="an-c"><h3>Viloyatlar</h3>${T("reg", [["k", "Viloyat", r => esc(r.k)], ["n", "Tashrif", r => nf(r.n), {num: 1, bar: 1}], ["m1", "1 daq+", r => pcs(r.m1, r.n), {num: 1, val: r => r.m1 / r.n}], ["ad", "Savat", r => pcs(r.ad, r.n), {num: 1, val: r => r.ad / r.n}], ["inv", "Nakladnoy", r => nf(r.inv), {num: 1}]], X.seg("region"), {sort: "n", search: false})}</section>
-      <section class="an-c"><h3>Shahar va tumanlar</h3>${T("city", [["city", "Joy", r => `${esc(r.city)}<small>${esc(r.region || "")}</small>`], ["n", "Tashrif", r => nf(r.n), {num: 1, bar: 1}], ["inv", "Nakladnoy", r => nf(r.inv), {num: 1}]], D.cities || [], {sort: "n", search: false, empty: "Viloyat bazasi ulanmaguncha shaharlar ko'rinmaydi"})}</section></div>`;
+      <section class="an-c"><h3>Viloyatlar</h3>${T("reg", [["k", "Viloyat", r => esc(segK("region", r.k))], ["n", "Tashrif", r => nf(r.n), {num: 1, bar: 1}], ["m1", "1 daq+", r => pcs(r.m1, r.n), {num: 1, val: r => r.m1 / r.n}], ["ad", "Savat", r => pcs(r.ad, r.n), {num: 1, val: r => r.ad / r.n}], ["inv", "Nakladnoy", r => nf(r.inv), {num: 1}]], X.seg("region"), {sort: "n", search: false})}</section>
+      <section class="an-c"><h3>Shahar va tumanlar</h3>${T("city", [["city", "Joy", r => `${esc(r.city)}<small>${esc(r.region || "")}</small>`], ["n", "Tashrif", r => nf(r.n), {num: 1, bar: 1}], ["inv", "Nakladnoy", r => nf(r.inv), {num: 1}]], D.cities || [], {sort: "n", search: false, empty: "Bu davrda shahar aniqlangan tashrif yo'q"})}</section></div>`;
     if (sub === "filter") h = `<section class="an-c"><h3>Qaysi filtrlarni tanlashadi</h3>${T("filter", [["val", "Tanlov", r => `<small>${FK[r.k] || esc(r.k)}</small>${esc(r.k === "cat" ? CAT[r.val] || r.val : r.val === "all" ? "Hammasi" : r.val)}`], ["n", "Marta", r => nf(r.n), {num: 1, bar: 1}]], D.filters || [], {sort: "n"})}</section>`;
     if (sub === "visits") {
       const VF = [["all", "Hammasi"], ["cart", "Savatga qo'shganlar"], ["inv", "Nakladnoy tuzganlar"], ["ret", "Qaytib kelganlar"], ["long", "10 daqiqadan ko'p"], ["bounce", "10 soniyada chiqib ketganlar"]];
