@@ -116,7 +116,7 @@
     if (!n) return "";
     const vs = S.map(s => +s[key] || 0), ps = (P || []).map(s => +s[key] || 0);
     const raw = Math.max(1, ...vs, ...ps), step = Math.pow(10, Math.floor(Math.log10(raw))), top = Math.ceil(raw / step) * step;
-    const x = i => pl + (n === 1 ? (W - pl) / 2 : i / (n - 1) * (W - pl - 10)), y = v => pt + (H - pt - pb) * (1 - v / top);
+    const x = i => pl + (n === 1 ? (W - pl) / 2 : i / (n - 1) * (W - pl - 34)), y = v => pt + (H - pt - pb) * (1 - v / top);
     let g = "";
     for (let i = 0; i <= 4; i++) { const v = top / 4 * i; g += `<line x1="${pl}" x2="${W}" y1="${y(v)}" y2="${y(v)}" class="gl"/><text x="${pl - 8}" y="${y(v) + 4}" class="ax" text-anchor="end">${fmt(v)}</text>`; }
     const every = Math.max(1, Math.ceil(n / (hourly ? 12 : 10)));
@@ -140,7 +140,7 @@
     const barK = cols.find(c => c[3] && c[3].bar), bv = r => +(barK[3].val ? barK[3].val(r) : r[barK[0]]) || 0, max = barK ? Math.max(1, ...R.map(bv)) : 1;
     const lim = st.q[id + ":all"] ? R.length : (opt.limit || 25);
     const head = `<tr>${cols.map(c => `<th data-sort="${id}:${c[0]}" class="${c[3] && c[3].num ? "n" : ""}${s.k === c[0] ? " on" : ""}" ${c[3] && c[3].tip ? `title="${esc(c[3].tip)}"` : ""}>${c[1]}${s.k === c[0] ? (s.d > 0 ? " ↑" : " ↓") : ""}</th>`).join("")}</tr>`;
-    const body = R.length ? R.slice(0, lim).map(r => `<tr>${cols.map((c, i) => `<td class="${c[3] && c[3].num ? "n" : ""}${i === 0 ? " nm" : ""}">${c[2] ? c[2](r) : esc(r[c[0]])}${c === barK ? `<i class="br" style="width:${bv(r) / max * 100}%"></i>` : ""}</td>`).join("")}</tr>`).join("")
+    const body = R.length ? R.slice(0, lim).map(r => `<tr>${cols.map((c, i) => `<td class="${c[3] && c[3].num ? "n" : ""}${i === 0 ? " nm" : ""}">${c[2] ? c[2](r) : esc(r[c[0]])}${i === 0 && barK ? `<i class="br" style="width:${bv(r) / max * 100}%"></i>` : ""}</td>`).join("")}</tr>`).join("")
       : `<tr><td colspan="${cols.length}" class="none">${opt.empty || "Bu davrda ma'lumot yo'q"}</td></tr>`;
     return `<div class="tb">
       ${opt.search !== false ? `<div class="tb-bar"><input type="search" data-tq="${id}" value="${esc(st.q[id] || "")}" placeholder="Jadvaldan qidirish…"><span>${nf(R.length)} qator</span><button type="button" class="lnk" data-csv="${id}">CSV yuklab olish</button></div>` : ""}
@@ -253,7 +253,7 @@
       ["vis", "Savatga (tashrif)", r => nf(r.vis), {num: 1, bar: 1, tip: "Nechta tashrifda savatga qo'shildi"}],
       ["q", "Dona", r => nf(r.q), {num: 1}],
       ["val", "Qiymati", r => r.val ? usd(r.val) : "—", {num: 1, tip: "Savatga qo'shilgan dona × hozirgi narx"}],
-      ["sz", "Hajmlar", r => Object.entries(r.sizes || {}).map(([s, n]) => `${esc(s)}: ${nf(n)}`).join(", ") || "—", {val: r => Object.keys(r.sizes || {}).join(",")}],
+      ["sz", "Hajmlar", r => Object.entries(r.sizes || {}).map(([s, n]) => `<span class="sz">${esc(s)} × ${nf(n)}</span>`).join("") || "—", {val: r => Object.keys(r.sizes || {}).join(",")}],
       ["inv", "Nakladnoyda", r => nf(r.inv), {num: 1, tip: "Nechta nakladnoyga kirdi"}],
       ["cr", "Savat → nakladnoy", r => r.vis ? r.cr + "%" : "—", {num: 1}]], X.prods, {sort: "vis"})}</section>`;
     if (sub === "search") h = `<section class="an-c"><h3>Qidiruvlar<small>«Keyin savatga» — qidirgandan keyin shu tashrifda savatga mahsulot qo'shganlar ulushi</small></h3>${T("search", [
